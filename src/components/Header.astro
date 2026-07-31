@@ -5,7 +5,10 @@ import HeaderLink from './HeaderLink.astro';
 <header>
     <nav>
 		<div class="logo">
-			<a href="/" class="logo-link">nop</a>
+			<a href="/" class="logo-link">
+				<span class="logo-mark" aria-hidden="true"></span>
+				<span class="logo-text">nop</span>
+			</a>
 		</div>
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
@@ -35,84 +38,105 @@ import HeaderLink from './HeaderLink.astro';
 </header>
 <style>
 	header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
 		margin: 0;
-		padding: 0 1em;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
-	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
+		padding: 0 var(--gutter);
+		background: rgba(250, 248, 245, 0.82);
+		backdrop-filter: blur(14px);
+		-webkit-backdrop-filter: blur(14px);
+		border-bottom: 1px solid var(--border);
 	}
 	nav {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		max-width: var(--wrap);
+		margin: 0 auto;
+		/* Height is pinned to --header-h (minus the 1px border) so the hero can
+		   fill exactly the rest of the viewport */
+		min-height: calc(var(--header-h) - 1px);
+		padding: 0.4rem 0;
+		gap: 1rem;
 	}
-	
+
 	.logo {
 		flex: 1;
 	}
-	
+
 	.logo-link {
-		font-size: 1.5rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 1.15rem;
 		font-weight: 700;
+		letter-spacing: -0.01em;
 		color: var(--text);
 		text-decoration: none;
-		padding: 1em 0.5em;
-		border-bottom: 4px solid transparent;
-		transition: all 0.3s ease;
+		padding: 0.3rem 0;
+		transition: color var(--dur) var(--ease);
 	}
-	
+
+	.logo-mark {
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: var(--r-full);
+		background: var(--accent);
+		transition: transform var(--dur) var(--ease);
+	}
+
 	.logo-link:hover {
-		color: var(--accent);
-		border-bottom-color: var(--accent);
+		color: var(--accent-strong);
 	}
-	
+
+	.logo-link:hover .logo-mark {
+		transform: scale(1.35);
+	}
+
 	.internal-links {
-		flex: 1;
+		flex: 0 0 auto;
 		display: flex;
 		justify-content: center;
-		gap: 0.5rem;
+		gap: 0.2rem;
 	}
-	
+
 	.social-links {
 		flex: 1;
+		display: flex;
 		justify-content: flex-end;
+		gap: 0.15rem;
 	}
-	nav a {
-		padding: 1em 0.5em;
-		color: var(--sub-text);
-		border-bottom: 4px solid transparent;
-		text-decoration: none;
-	}
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
-	}
-	.social-links,
+
 	.social-links a {
 		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.1rem;
+		height: 2.1rem;
+		color: var(--muted);
+		border-radius: var(--r-full);
+		transition:
+			color var(--dur) var(--ease),
+			background var(--dur) var(--ease);
 	}
+
+	.social-links a svg {
+		width: 1.05rem;
+		height: 1.05rem;
+	}
+
+	.social-links a:hover {
+		color: var(--text);
+		background: var(--bg-tint);
+	}
+
 	@media (max-width: 720px) {
 		.social-links {
 			display: none;
 		}
-		
 		.logo-link {
-			font-size: 1.2rem;
-			padding: 1em 0.2em;
-		}
-		
-		.internal-links {
-			gap: 0.2rem;
-		}
-		
-		nav a {
-			padding: 1em 0.3em;
+			font-size: 1.08rem;
 		}
 	}
 </style>

@@ -84,546 +84,583 @@ const projects = [
 		<main>
 			<!-- Hero Section -->
 			<section class="hero">
-				<div class="hero-content">
-					<div class="profile-section">
-						<Image src={nopImage} alt="nop" width="300" height="300" class="profile-image"/>
-						<div class="profile-info">
-							<h1 class="hero-title">Hi! I'm nop! 🍤</h1>
-							<p class="hero-subtitle">System Developer & Computer Science Enthusiast</p>
-							<p class="hero-description">
-								Rustを中心とした低レベルプログラミングとハードウェア開発に興味があります。
-							</p>
-							<div class="social-links">
-								<a href="https://github.com/NOPLAB" target="_blank" class="social-link">GitHub</a>
-								<a href="https://x.com/nopp_dev" target="_blank" class="social-link">X</a>
-								<a href="/blog" target="_blank" class="social-link">Blog</a>
-							</div>
+				<div class="wrap hero-inner">
+					<div class="hero-text">
+						<p class="eyebrow" data-reveal>
+							<span class="eyebrow-dot" aria-hidden="true"></span>
+							System Developer &amp; Computer Science Enthusiast
+						</p>
+						<h1 class="hero-title" data-reveal style="--reveal-delay: 0.06s">
+							Hi! I'm <span class="hero-name">nop</span>
+						</h1>
+						<p class="hero-description" data-reveal style="--reveal-delay: 0.12s">
+							Rustを中心とした低レベルプログラミングとハードウェア開発に興味があります。
+						</p>
+						<div class="hero-links" data-reveal style="--reveal-delay: 0.18s">
+							<a href="https://github.com/NOPLAB" target="_blank" class="btn btn-primary">GitHub</a>
+							<a href="https://x.com/nopp_dev" target="_blank" class="btn">X</a>
+							<a href="/blog" class="btn">Blog</a>
 						</div>
 					</div>
+					<div class="hero-portrait" data-reveal>
+						<Image src={nopImage} alt="nop" width="300" height="300" class="portrait-image" />
+					</div>
 				</div>
-			</section>
 
-			<!-- Stats Section -->
-			<section class="stats">
-				<div class="stat-item">
-					<span class="stat-number">60</span>
-					<span class="stat-label">Projects</span>
-				</div>
-				<div class="stat-item">
-					<span class="stat-number">35</span>
-					<span class="stat-label">Followers</span>
-				</div>
-				<div class="stat-item">
-					<span class="stat-number">2.6K</span>
-					<span class="stat-label">X Followers</span>
+				<div class="wrap">
+					<dl class="stats" data-reveal style="--reveal-delay: 0.24s">
+						<div class="stat">
+							<dt class="stat-label">Projects</dt>
+							<dd class="stat-number">60</dd>
+						</div>
+						<div class="stat">
+							<dt class="stat-label">Followers</dt>
+							<dd class="stat-number">35</dd>
+						</div>
+						<div class="stat">
+							<dt class="stat-label">X Followers</dt>
+							<dd class="stat-number">2.6K</dd>
+						</div>
+					</dl>
 				</div>
 			</section>
 
 			<!-- Featured Projects Section -->
-			<section class="projects">
-				<h2 class="section-title">Featured Projects</h2>
-				<div class="projects-grid">
-					{projects.map((project) => (
-						<div class="project-card">
-							<div class="project-header">
-								<h3 class="project-name">{project.name}</h3>
-								<div class="project-stats">
-									<span class="language-tag" data-language={project.language.toLowerCase()}>{project.language}</span>
-									<span class="stars">⭐ {project.stars}</span>
+			<section class="section">
+				<div class="wrap">
+					<div class="section-head" data-reveal>
+						<h2 class="section-title">Featured Projects</h2>
+						<a href="https://github.com/NOPLAB" target="_blank" class="section-link">
+							GitHub <span aria-hidden="true">→</span>
+						</a>
+					</div>
+					<div class="projects-grid">
+						{projects.map((project, i) => (
+							<a
+								href={project.url}
+								target="_blank"
+								class="project-card"
+								data-reveal
+								style={`--reveal-delay: ${(i % 3) * 0.06}s`}
+							>
+								<div class="project-header">
+									<h3 class="project-name">{project.name}</h3>
+									<span class="stars">
+										<svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.2l6.6-.9z"/></svg>
+										{project.stars}<span class="sr-only"> stars</span>
+									</span>
 								</div>
-							</div>
-							<p class="project-description">{project.description}</p>
-							<a href={project.url} target="_blank" class="project-link">View on GitHub →</a>
-						</div>
-					))}
+								<p class="project-description">{project.description}</p>
+								<div class="project-footer">
+									<span class="language">
+										<span class="language-dot" data-language={project.language.toLowerCase()} aria-hidden="true"></span>
+										{project.language}
+									</span>
+									<span class="project-arrow" aria-hidden="true">→</span>
+								</div>
+							</a>
+						))}
+					</div>
 				</div>
 			</section>
 
 			<!-- Skills Section -->
-			<section class="skills">
-				<h2 class="section-title">Tech Stack</h2>
-				<div class="skills-grid">
-					<div class="skill-category">
-						<h3>Languages</h3>
-						<div class="skill-tags">
-							<span class="skill-tag">Rust</span>
-							<span class="skill-tag">C</span>
-							<span class="skill-tag">C++</span>
-							<span class="skill-tag">Python</span>
-							<span class="skill-tag">TypeScript</span>
-							<span class="skill-tag">MATLAB</span>
-							<span class="skill-tag">Lua</span>
-							<span class="skill-tag">TeX</span>
-						</div>
+			<section class="section">
+				<div class="wrap">
+					<div class="section-head" data-reveal>
+						<h2 class="section-title">Tech Stack</h2>
 					</div>
-					<div class="skill-category">
-						<h3>Specialties</h3>
-						<div class="skill-tags">
-							<span class="skill-tag">Systems Programming</span>
-							<span class="skill-tag">Control Systems</span>
-							<span class="skill-tag">Robotics</span>
-							<span class="skill-tag">Emulators</span>
-							<span class="skill-tag">Ray Tracing</span>
-							<span class="skill-tag">OS Development</span>
-							<span class="skill-tag">Machine Design</span>
-							<span class="skill-tag">Hardware Development</span>
+					<div class="skills-grid" data-reveal>
+						<div class="skill-category">
+							<h3 class="skill-heading">Languages</h3>
+							<div class="skill-tags">
+								<span class="skill-tag">Rust</span>
+								<span class="skill-tag">C</span>
+								<span class="skill-tag">C++</span>
+								<span class="skill-tag">Python</span>
+								<span class="skill-tag">TypeScript</span>
+								<span class="skill-tag">MATLAB</span>
+								<span class="skill-tag">Lua</span>
+								<span class="skill-tag">TeX</span>
+							</div>
+						</div>
+						<div class="skill-category">
+							<h3 class="skill-heading">Specialties</h3>
+							<div class="skill-tags">
+								<span class="skill-tag">Systems Programming</span>
+								<span class="skill-tag">Control Systems</span>
+								<span class="skill-tag">Robotics</span>
+								<span class="skill-tag">Emulators</span>
+								<span class="skill-tag">Ray Tracing</span>
+								<span class="skill-tag">OS Development</span>
+								<span class="skill-tag">Machine Design</span>
+								<span class="skill-tag">Hardware Development</span>
+							</div>
 						</div>
 					</div>
 				</div>
 			</section>
 
 			<!-- Latest Blog Posts Section -->
-			<section class="blog-section">
-				<h2 class="section-title">Latest Blog Posts</h2>
-				{latestPosts.length > 0 ? (
-					<div class="blog-posts">
-						{latestPosts.map((post) => (
-							<BlogCard post={post} />
-						))}
+			<section class="section">
+				<div class="wrap">
+					<div class="section-head" data-reveal>
+						<h2 class="section-title">Latest Blog Posts</h2>
+						<a href="/blog" class="section-link">
+							すべての記事 <span aria-hidden="true">→</span>
+						</a>
 					</div>
-					<div class="blog-view-all">
-						<a href="/blog" class="view-all-link">すべての記事を見る →</a>
-					</div>
-				) : (
-					<div class="blog-no-posts">
-						<p>ブログ記事はまだありません。</p>
-						<a href="/blog" class="view-all-link">ブログページを見る →</a>
-					</div>
-				)}
+					{latestPosts.length > 0 ? (
+						<div class="blog-posts">
+							{latestPosts.map((post, i) => (
+								<div data-reveal style={`--reveal-delay: ${i * 0.06}s`}>
+									<BlogCard post={post} />
+								</div>
+							))}
+						</div>
+					) : (
+						<p class="blog-no-posts" data-reveal>ブログ記事はまだありません。</p>
+					)}
+				</div>
 			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
 <style>
-	/* Hero Section */
+	/* ===== Hero =====
+	   Sized to the viewport minus the header so the intro and the stats row
+	   land in the first screen; it still grows if the content needs more. */
 	.hero {
-	padding: 6rem 2rem;
-	text-align: center;
-	background: linear-gradient(135deg, var(--bg) 0%, var(--gray-lightest) 100%);
-	min-height: 85vh;
-	display: flex;
-	align-items: center;
-	position: relative;
-	overflow: hidden;
-}
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		/* Capped so the hero doesn't turn into a field of empty space on tall
+		   or very large displays */
+		min-height: min(calc(100vh - var(--header-h)), 46rem);
+		min-height: min(calc(100svh - var(--header-h)), 46rem);
+		padding: clamp(1.5rem, 5vh, 3.5rem) 0 clamp(1.25rem, 4vh, 2.5rem);
+	}
 
-	.hero::before {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	background: 
-		radial-gradient(circle at 20% 20%, rgba(23, 23, 23, 0.03) 0%, transparent 25%),
-		radial-gradient(circle at 80% 80%, rgba(23, 23, 23, 0.03) 0%, transparent 25%),
-		radial-gradient(circle at 40% 60%, rgba(23, 23, 23, 0.02) 0%, transparent 20%);
-	pointer-events: none;
-}
+	.hero-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 3rem;
+		flex-wrap: wrap-reverse;
+	}
 
-	.hero-content {
-	max-width: 1200px;
-	margin: 0 auto;
-	position: relative;
-	z-index: 1;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 85vh;
-	transform: translateY(-120px);
-}
+	.hero-text {
+		flex: 1 1 24rem;
+		max-width: 34rem;
+	}
 
-	.profile-section {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 3rem;
-	flex-wrap: wrap;
-	width: 100%;
-}
+	.eyebrow {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+		margin: 0 0 1rem;
+		font-size: 0.78rem;
+		font-weight: 500;
+		line-height: 1.6;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
 
-	.profile-image {
-	border-radius: 50%;
-	box-shadow: 0 12px 40px var(--shadow-medium), 0 0 0 6px var(--card-bg);
-	transition: all 0.4s ease;
-	filter: grayscale(20%) contrast(1.1);
-}
-
-	.profile-image:hover {
-	transform: scale(1.05) rotate(2deg);
-	box-shadow: 0 20px 60px var(--shadow-heavy), 0 0 0 8px var(--gray-lightest);
-	filter: grayscale(0%) contrast(1.15);
-}
-
-	.profile-info {
-		text-align: left;
-		max-width: 700px;
+	/* Nudged to sit on the middle of the first line even when the label wraps */
+	.eyebrow-dot {
+		flex-shrink: 0;
+		width: 0.4rem;
+		height: 0.4rem;
+		margin-top: 0.55em;
+		border-radius: var(--r-full);
+		background: var(--mint);
 	}
 
 	.hero-title {
-	font-size: 5.5rem;
-	color: var(--text);
-	margin-bottom: 0.8rem;
-	font-weight: 700;
-	letter-spacing: -0.03em;
-	text-shadow: 0 2px 12px rgba(23, 23, 23, 0.08);
-	line-height: 1.1;
-}
+		font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.25;
+		margin-bottom: 0.9rem;
+	}
 
-	.hero-subtitle {
-	font-size: 1.4rem;
-	color: var(--sub-text);
-	margin-bottom: 1.2rem;
-	font-weight: 500;
-	opacity: 0.9;
-	letter-spacing: 0.01em;
-}
+	.hero-name {
+		color: var(--accent-strong);
+	}
 
 	.hero-description {
-	font-size: 1.1rem;
-	color: var(--sub-text);
-	line-height: 1.7;
-	margin-bottom: 2.5rem;
-	opacity: 0.8;
-	font-weight: 400;
-}
+		font-size: 1rem;
+		color: var(--sub-text);
+		line-height: 1.9;
+		margin-bottom: 2rem;
+		max-width: 30em;
+	}
 
-	.social-links {
+	.hero-links {
 		display: flex;
-		gap: 1rem;
+		gap: 0.6rem;
 		flex-wrap: wrap;
 	}
 
-	.social-link {
-	padding: 0.8rem 2rem;
-	background: var(--text);
-	color: var(--bg);
-	text-decoration: none;
-	border-radius: 30px;
-	font-weight: 500;
-	transition: all 0.3s ease;
-	box-shadow: 0 4px 12px var(--shadow-light);
-	border: 2px solid transparent;
-	letter-spacing: 0.5px;
-}
+	.btn {
+		padding: 0.6rem 1.4rem;
+		background: var(--card-bg);
+		color: var(--text);
+		text-decoration: none;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--r-full);
+		font-weight: 500;
+		font-size: 0.9rem;
+		transition:
+			background var(--dur) var(--ease),
+			border-color var(--dur) var(--ease),
+			color var(--dur) var(--ease);
+	}
 
-	.social-link:hover {
-	background: var(--bg);
-	color: var(--text);
-	transform: translateY(-3px);
-	box-shadow: 0 8px 20px var(--shadow-medium);
-	border-color: var(--text);
-}
+	.btn:hover {
+		background: var(--bg-tint);
+		border-color: var(--border-strong);
+		color: var(--text);
+	}
 
-	/* Stats Section */
+	.btn-primary {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: #fff;
+	}
+
+	.btn-primary:hover {
+		background: var(--accent-strong);
+		border-color: var(--accent-strong);
+		color: #fff;
+	}
+
+	/* ===== Portrait ===== */
+	.hero-portrait {
+		flex: 0 0 auto;
+		margin-inline: auto;
+	}
+
+	/* Thin double ring — the one bit of decoration the hero gets */
+	.portrait-image {
+		display: block;
+		width: clamp(9.4rem, 18vw, 12.5rem);
+		height: clamp(9.4rem, 18vw, 12.5rem);
+		border-radius: var(--r-full);
+		background: var(--card-bg);
+		object-fit: cover;
+		box-shadow:
+			0 0 0 1px var(--border-strong),
+			0 0 0 0.45rem var(--bg),
+			0 0 0 0.5rem var(--border);
+	}
+
+	/* ===== Stats ===== */
 	.stats {
-	display: flex;
-	justify-content: center;
-	gap: 4rem;
-	padding: 4rem 2rem;
-	background: var(--card-bg);
-	margin: 3rem 0;
-	flex-wrap: wrap;
-	border-top: 1px solid var(--border-light);
-	border-bottom: 1px solid var(--border-light);
-}
+		display: flex;
+		gap: 2.6rem;
+		flex-wrap: wrap;
+		margin: clamp(1.6rem, 4.5vh, 3rem) 0 0;
+		padding-top: clamp(1.1rem, 2vh, 1.5rem);
+		border-top: 1px solid var(--border);
+	}
 
-	.stat-item {
-		text-align: center;
+	/* Reversed so the number reads first while the markup keeps the dt → dd order */
+	.stat {
+		display: flex;
+		flex-direction: column-reverse;
 	}
 
 	.stat-number {
-	display: block;
-	font-size: 2.8rem;
-	font-weight: 700;
-	color: var(--text);
-	line-height: 1;
-	margin-bottom: 0.5rem;
-}
-
-	.stat-label {
-	font-size: 1rem;
-	color: var(--sub-text);
-	text-transform: uppercase;
-	letter-spacing: 1px;
-	opacity: 0.8;
-	font-weight: 500;
-}
-
-	/* Projects Section */
-	.projects {
-		padding: 4rem 2rem;
-		max-width: 1200px;
-		margin: 0 auto;
+		display: block;
+		margin: 0;
+		font-size: 1.6rem;
+		font-weight: 700;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		font-feature-settings: 'tnum';
 	}
 
-	.section-title {
-	text-align: center;
-	font-size: 2.2rem;
-	color: var(--text);
-	margin-bottom: 3.5rem;
-	font-weight: 600;
-	letter-spacing: -0.01em;
-}
+	.stat-label {
+		font-size: 0.78rem;
+		color: var(--muted);
+		letter-spacing: 0.04em;
+	}
 
+	/* ===== Sections ===== */
+	.section {
+		padding: 2.6rem 0;
+	}
+
+	.section-link {
+		flex-shrink: 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: var(--sub-text);
+		text-decoration: none;
+		transition: color var(--dur) var(--ease);
+	}
+
+	.section-link span {
+		display: inline-block;
+		transition: transform var(--dur) var(--ease);
+	}
+
+	.section-link:hover {
+		color: var(--accent-strong);
+	}
+
+	.section-link:hover span {
+		transform: translateX(3px);
+	}
+
+	/* ===== Projects ===== */
 	.projects-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-		gap: 2rem;
+		grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+		gap: 0.9rem;
 	}
 
 	.project-card {
-	background: var(--card-bg);
-	border-radius: 16px;
-	padding: 2.5rem;
-	box-shadow: 0 4px 16px var(--shadow-light);
-	transition: all 0.3s ease;
-	border: 1px solid var(--border-light);
-	position: relative;
-}
+		display: flex;
+		flex-direction: column;
+		background: var(--card-bg);
+		border: 1px solid var(--border);
+		border-radius: var(--r-lg);
+		padding: 1.4rem 1.5rem 1.2rem;
+		color: inherit;
+		text-decoration: none;
+		transition:
+			transform var(--dur) var(--ease),
+			border-color var(--dur) var(--ease),
+			box-shadow var(--dur) var(--ease);
+	}
 
 	.project-card:hover {
-	transform: translateY(-8px);
-	box-shadow: 0 12px 32px var(--shadow-medium);
-	border-color: var(--gray-light);
-}
+		transform: translateY(-2px);
+		border-color: var(--border-strong);
+		box-shadow: var(--shadow-md);
+	}
 
 	.project-header {
 		display: flex;
 		justify-content: space-between;
-		align-items: flex-start;
-		margin-bottom: 1rem;
-		flex-wrap: wrap;
-		gap: 1rem;
+		align-items: baseline;
+		margin-bottom: 0.45rem;
+		gap: 0.8rem;
 	}
 
 	.project-name {
-	font-size: 1.4rem;
-	color: var(--text);
-	margin: 0;
-	word-break: break-word;
-	font-weight: 600;
-}
-
-	.project-stats {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		flex-shrink: 0;
-	}
-
-	.language-tag {
-		padding: 0.25rem 0.75rem;
-		border-radius: 20px;
-		font-size: 0.8rem;
-		font-weight: 600;
-		color: white;
-	}
-
-	.language-tag[data-language="rust"] {
-		background: #ce422b;
-	}
-
-	.language-tag[data-language="python"] {
-		background: #3776ab;
-	}
-
-	.language-tag[data-language="c++"] {
-		background: #00599c;
-	}
-
-	.language-tag[data-language="c"] {
-		background: #555555;
-	}
-
-	.language-tag[data-language="lua"] {
-		background: #2c2d72;
-	}
-
-	.language-tag[data-language="shaderlab"] {
-		background: #8e44ad;
+		font-size: 1rem;
+		color: var(--text);
+		margin: 0;
+		word-break: break-word;
+		font-weight: 700;
+		letter-spacing: -0.005em;
+		line-height: 1.5;
 	}
 
 	.stars {
-		font-size: 0.9rem;
-		color: var(--sub-text);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		flex-shrink: 0;
+		font-size: 0.78rem;
+		font-weight: 500;
+		color: var(--muted);
+		white-space: nowrap;
+	}
+
+	.star-icon {
+		width: 0.75rem;
+		height: 0.75rem;
+		fill: #d9ac57;
 	}
 
 	.project-description {
-	font-size: 1rem;
-	color: var(--sub-text);
-	line-height: 1.6;
-	margin-bottom: 1.8rem;
-	opacity: 0.9;
-}
-
-	.project-link {
-	display: inline-flex;
-	align-items: center;
-	color: var(--text);
-	text-decoration: none;
-	font-weight: 500;
-	transition: all 0.3s ease;
-	border-bottom: 1px solid transparent;
-}
-
-	.project-link:hover {
-	color: var(--accent-light);
-	border-bottom-color: var(--accent-light);
-}
-
-	/* Skills Section */
-	.skills {
-	padding: 5rem 2rem;
-	background: var(--gray-lightest);
-	max-width: 1200px;
-	margin: 4rem auto;
-	border-radius: 24px;
-	border: 1px solid var(--border-light);
-}
-
-	.skills-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		gap: 3rem;
+		font-size: 0.88rem;
+		color: var(--sub-text);
+		line-height: 1.75;
+		margin: 0 0 1.3rem;
 	}
 
-	.skill-category h3 {
-	color: var(--text);
-	margin-bottom: 2rem;
-	font-size: 1.4rem;
-	font-weight: 600;
-}
+	.project-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.8rem;
+		margin-top: auto;
+	}
+
+	.language {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.78rem;
+		font-weight: 500;
+		color: var(--sub-text);
+	}
+
+	/* One small dot of language color — cheaper than a full colored pill */
+	.language-dot {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: var(--r-full);
+		background: var(--muted);
+	}
+
+	.language-dot[data-language='rust'] {
+		background: #c9603f;
+	}
+
+	.language-dot[data-language='python'] {
+		background: #4b82b0;
+	}
+
+	.language-dot[data-language='c++'] {
+		background: #6a8fbf;
+	}
+
+	.language-dot[data-language='c'] {
+		background: #8d8d8d;
+	}
+
+	.language-dot[data-language='lua'] {
+		background: #5b5ba8;
+	}
+
+	.project-arrow {
+		font-size: 0.9rem;
+		color: var(--muted);
+		transition:
+			transform var(--dur) var(--ease),
+			color var(--dur) var(--ease);
+	}
+
+	.project-card:hover .project-arrow {
+		color: var(--accent-strong);
+		transform: translateX(3px);
+	}
+
+	/* ===== Skills ===== */
+	.skills-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+		gap: 2.2rem;
+	}
+
+	.skill-heading {
+		color: var(--muted);
+		margin-bottom: 0.9rem;
+		font-size: 0.78rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
 
 	.skill-tags {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1rem;
+		gap: 0.45rem;
 	}
 
 	.skill-tag {
-	padding: 0.8rem 1.5rem;
-	background: var(--card-bg);
-	color: var(--text);
-	border-radius: 30px;
-	font-weight: 500;
-	box-shadow: 0 2px 8px var(--shadow-light);
-	transition: all 0.3s ease;
-	border: 2px solid var(--border-light);
-}
+		padding: 0.38rem 0.9rem;
+		background: var(--bg-tint);
+		color: var(--sub-text);
+		border-radius: var(--r-full);
+		font-weight: 500;
+		font-size: 0.83rem;
+		cursor: default;
+		transition:
+			background var(--dur) var(--ease),
+			color var(--dur) var(--ease);
+	}
 
 	.skill-tag:hover {
-	border-color: var(--text);
-	transform: translateY(-3px);
-	box-shadow: 0 6px 16px var(--shadow-medium);
-	background: var(--bg);
-}
+		background: var(--accent-soft);
+		color: var(--accent-strong);
+	}
 
-	/* Blog Section */
-	.blog-section {
-	padding: 5rem 2rem;
-	max-width: 1200px;
-	margin: 4rem auto;
-	background: var(--card-bg);
-	border-radius: 24px;
-	border: 1px solid var(--border-light);
-}
-
+	/* ===== Blog ===== */
 	.blog-posts {
 		display: flex;
 		flex-direction: column;
-		gap: 1rem;
-		margin-bottom: 2rem;
+		gap: 0.6rem;
 	}
-
-	.blog-view-all {
-		text-align: center;
-	}
-
-	.view-all-link {
-	display: inline-flex;
-	align-items: center;
-	color: var(--text);
-	text-decoration: none;
-	font-weight: 500;
-	font-size: 1.1rem;
-	transition: all 0.3s ease;
-	border-bottom: 1px solid transparent;
-}
-
-	.view-all-link:hover {
-	color: var(--accent-light);
-	border-bottom-color: var(--accent-light);
-}
 
 	.blog-no-posts {
-		text-align: center;
-		padding: 2rem;
+		margin: 0;
 		color: var(--sub-text);
+		font-size: 0.92rem;
 	}
 
-	.blog-no-posts p {
-		margin-bottom: 1rem;
-		font-size: 1.1rem;
-	}
+	/* ===== Responsive ===== */
 
-
-
-	/* Responsive Design */
-	@media (max-width: 768px) {
+	/* Short viewports: tighten the hero so the stats row still makes the fold */
+	@media (max-height: 720px) {
 		.hero {
-			padding: 2rem 1rem;
+			padding: clamp(1rem, 4vh, 2.5rem) 0 clamp(1rem, 3vh, 2rem);
 		}
 
-		.profile-section {
-			flex-direction: column;
-			text-align: center;
-		}
-
-		.profile-info {
-			text-align: center;
+		.eyebrow {
+			margin-bottom: 0.7rem;
 		}
 
 		.hero-title {
-			font-size: 4rem;
+			margin-bottom: 0.6rem;
+		}
+
+		.hero-description {
+			margin-bottom: 1.4rem;
+		}
+
+		.stats {
+			margin-top: clamp(1.1rem, 3.5vh, 3rem);
+			padding-top: clamp(0.9rem, 1.8vh, 1.5rem);
+		}
+	}
+
+	@media (max-width: 768px) {
+		.hero-inner {
+			gap: clamp(1.2rem, 3vh, 2rem);
+		}
+
+		.hero-text {
+			flex: 1 1 auto;
+		}
+
+		.hero-portrait {
+			margin-inline: 0;
 		}
 
 		.stats {
 			gap: 2rem;
 		}
 
+		.section {
+			padding: 2.4rem 0;
+		}
+
 		.projects-grid {
 			grid-template-columns: 1fr;
 		}
 
-		.project-header {
-			flex-direction: column;
-			align-items: flex-start;
-		}
-
 		.skills-grid {
-			grid-template-columns: 1fr;
+			gap: 1.8rem;
 		}
-
-		.blog-section {
-			padding: 3rem 1rem;
-			margin: 2rem auto;
-		}
-
 	}
 
-	@media (max-width: 480px) {
-		.hero-title {
-			font-size: 3rem;
-		}
-
-		.social-links {
-			justify-content: center;
-		}
-
-		.project-card {
-			padding: 1.5rem;
+	/* Small phones in portrait: shrink the avatar too, since the hero stacks */
+	@media (max-height: 720px) and (max-width: 768px) {
+		.portrait-image {
+			width: clamp(6rem, 18vh, 12.5rem);
+			height: clamp(6rem, 18vh, 12.5rem);
 		}
 	}
 </style>

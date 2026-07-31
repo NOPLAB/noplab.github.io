@@ -1,52 +1,125 @@
 :root {
-	/* Monochrome cafe color palette */
-	--bg: #e8e8e3;
-	--text: #171717;
-	--sub-text: #4a4a4a;
-	--accent: #171717;
-	--accent-light: #666666;
-	
-	/* Neutral grays */
-	--gray-lightest: #f5f5f0;
-	--gray-light: #d4d4ce;
-	--gray-medium: #999999;
-	--gray-dark: #333333;
-	
-	/* Card and component colors */
-	--card-bg: #f9f9f6;
-	--border-light: #d4d4ce;
-	--shadow-light: rgba(23, 23, 23, 0.08);
-	--shadow-medium: rgba(23, 23, 23, 0.12);
-	--shadow-heavy: rgba(23, 23, 23, 0.16);
-	
-	/* Legacy variables for compatibility */
-	--black: 23, 23, 23;
-	--gray: 77, 77, 77;
-	--gray-gradient: var(--gray-lightest), var(--card-bg);
-	--box-shadow: 0 2px 8px var(--shadow-light), 0 4px 16px var(--shadow-medium);
+	color-scheme: light;
+
+	/* Warm paper neutrals — the rounded typeface carries the softness, so the
+	   surfaces stay quiet */
+	--bg: #faf8f5;
+	--bg-tint: #f3efe9;
+	--card-bg: #ffffff;
+	--text: #272220;
+	--sub-text: #6e665f;
+	--muted: #9c948c;
+
+	/* A single accent, spent sparingly */
+	--accent: #e8705a;
+	--accent-strong: #cd5540;
+	--accent-soft: #fbeae5;
+	--mint: #67a693;
+	--mint-soft: #e5efeb;
+
+	/* Hairlines */
+	--border: #ece6de;
+	--border-strong: #ddd5cb;
+
+	/* Shadows — warm, and barely there */
+	--shadow-sm: 0 1px 2px rgba(62, 46, 36, 0.04);
+	--shadow-md: 0 6px 18px rgba(62, 46, 36, 0.07);
+	--shadow-lg: 0 14px 36px rgba(62, 46, 36, 0.09);
+
+	/* Radii */
+	--r-sm: 0.5rem;
+	--r-md: 0.75rem;
+	--r-lg: 1rem;
+	--r-xl: 1.375rem;
+	--r-full: 999px;
+
+	/* Motion — smooth, no overshoot */
+	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--dur: 0.22s;
+	--dur-slow: 0.5s;
+
+	/* Layout — kept in rem so everything scales with the root font size below */
+	--wrap: 68rem;
+	--gutter: 1.6rem;
+	/* Fixed so the hero can size itself against the remaining viewport */
+	--header-h: 3.75rem;
 }
+
+/* Fluid root size: the whole page is authored in rem, so this is what keeps the
+   layout from looking tiny on WQHD / 4K displays. The rem values here resolve
+   against the user's own browser font-size setting, so that stays respected. */
+html {
+	font-size: clamp(1rem, 0.54vw + 0.52rem, 1.5rem);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
 /* M PLUS Rounded 1c is loaded via Google Fonts in BaseHead.astro */
 body {
-	font-family: "M PLUS Rounded 1c", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", sans-serif;
+	font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+		"Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", sans-serif;
 	margin: 0;
 	padding: 0;
 	text-align: left;
 	background: var(--bg);
-	background-image: 
-		radial-gradient(circle at 25% 25%, rgba(23, 23, 23, 0.02) 0%, transparent 50%),
-		radial-gradient(circle at 75% 75%, rgba(23, 23, 23, 0.02) 0%, transparent 50%);
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: var(--text);
-	font-size: 18px;
-	line-height: 1.8;
-	letter-spacing: 0.01em;
+	font-size: 1.03rem;
+	font-weight: 400;
+	line-height: 1.85;
+	letter-spacing: 0.02em;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
 }
+
 main {
 	width: auto;
 	margin: auto;
-	padding-top: 2rem;
 }
+
+/* Shared page container */
+.wrap {
+	width: 100%;
+	max-width: var(--wrap);
+	margin: 0 auto;
+	padding: 0 var(--gutter);
+}
+
+/* Section heading: a small accent dot, then the title. Left-aligned so the page
+   reads like a document instead of a stack of centered banners. */
+.section-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.8rem;
+}
+
+.section-title {
+	display: flex;
+	align-items: baseline;
+	gap: 0.6rem;
+	margin: 0;
+	font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+	font-weight: 700;
+	letter-spacing: -0.005em;
+}
+
+.section-title::before {
+	content: "";
+	flex-shrink: 0;
+	width: 0.44rem;
+	height: 0.44rem;
+	border-radius: var(--r-full);
+	background: var(--accent);
+	transform: translateY(-0.12em);
+}
+
 h1,
 h2,
 h3,
@@ -55,98 +128,147 @@ h5,
 h6 {
 	margin: 0 0 0.8rem 0;
 	color: var(--text);
-	line-height: 1.3;
-	font-weight: 600;
+	line-height: 1.45;
+	font-weight: 700;
 	letter-spacing: -0.01em;
 }
 h1 {
-	font-size: 3.052em;
+	font-size: clamp(1.8rem, 1.35rem + 2.2vw, 2.5rem);
 }
 h2 {
-	font-size: 2.441em;
+	font-size: clamp(1.4rem, 1.2rem + 1.2vw, 1.8rem);
 }
 h3 {
-	font-size: 1.953em;
+	font-size: clamp(1.15rem, 1.05rem + 0.6vw, 1.35rem);
 }
 h4 {
-	font-size: 1.563em;
+	font-size: 1.1rem;
 }
 h5 {
-	font-size: 1.25em;
+	font-size: 1rem;
 }
 strong,
 b {
 	font-weight: 700;
 }
 a {
-	color: var(--accent);
+	color: var(--accent-strong);
 	text-decoration: none;
-	border-bottom: 1px solid transparent;
-	transition: all 0.3s ease;
+	transition: color var(--dur) var(--ease);
 }
 a:hover {
-	color: var(--accent-light);
-	border-bottom-color: var(--accent-light);
+	color: var(--accent);
 }
 p {
 	margin-bottom: 1em;
 }
 .prose p {
-	margin-bottom: 2em;
+	margin-bottom: 1.6em;
 }
 textarea {
 	width: 100%;
-	font-size: 16px;
+	font-size: 1rem;
+	font-family: inherit;
 }
 input {
-	font-size: 16px;
+	font-size: 1rem;
+	font-family: inherit;
 }
 table {
 	width: 100%;
+	border-collapse: collapse;
 }
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: var(--r-sm);
 }
 code {
-	padding: 3px 6px;
-	background-color: var(--card-bg);
-	border: 1px solid var(--border-light);
-	border-radius: 4px;
-	font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
-	font-size: 0.9em;
+	padding: 0.15em 0.4em;
+	background-color: var(--bg-tint);
+	border-radius: 0.4rem;
+	font-family: "SFMono-Regular", "Menlo", "Consolas", "Ubuntu Mono", monospace;
+	font-size: 0.88em;
+	color: var(--accent-strong);
 }
 pre {
-	padding: 1.5em;
-	border-radius: 8px;
+	padding: 1.3em 1.5em;
+	border-radius: var(--r-md);
+	background: #2f2b28;
+	color: #f2ece5;
+	overflow-x: auto;
+	line-height: 1.7;
 }
 pre > code {
 	all: unset;
+	font-family: "SFMono-Regular", "Menlo", "Consolas", "Ubuntu Mono", monospace;
+	font-size: 0.9em;
 }
 blockquote {
-	border-left: 3px solid var(--accent);
-	padding: 0 0 0 24px;
-	margin: 1.5rem 0;
-	font-size: 1.1em;
-	font-style: italic;
+	border: none;
+	border-left: 2px solid var(--border-strong);
+	margin: 1.8rem 0;
+	font-size: 1em;
 	color: var(--sub-text);
-	background: var(--card-bg);
-	padding: 1.5rem 0 1.5rem 24px;
-	border-radius: 0 8px 8px 0;
+	padding: 0.2rem 0 0.2rem 1.3rem;
+}
+blockquote p:last-child {
+	margin-bottom: 0;
 }
 hr {
 	border: none;
-	border-top: 1px solid var(--border-light);
-	margin: 2rem 0;
-	opacity: 0.6;
+	height: 1px;
+	background: var(--border);
+	margin: 2.5rem 0;
 }
+::selection {
+	background: var(--accent-soft);
+	color: var(--text);
+}
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 0.4rem;
+}
+
+/* Scroll reveal — only armed when JS is present, so no-JS users see everything */
+.js-reveal [data-reveal] {
+	opacity: 0;
+	transform: translateY(0.75rem);
+}
+.js-reveal [data-reveal].is-revealed {
+	opacity: 1;
+	transform: none;
+	transition:
+		opacity 0.55s var(--ease),
+		transform 0.55s var(--ease);
+	transition-delay: var(--reveal-delay, 0s);
+}
+
 @media (max-width: 720px) {
-	body {
-		font-size: 18px;
+	:root {
+		--gutter: 1.2rem;
 	}
-	main {
-		padding: 1.5rem 1em 1em;
+	body {
+		font-size: 1rem;
+	}
+	.section-head {
+		margin-bottom: 1.4rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+	.js-reveal [data-reveal] {
+		opacity: 1;
+		transform: none;
 	}
 }
 
@@ -167,4 +289,3 @@ hr {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
-

@@ -3,7 +3,7 @@ const today = new Date();
 ---
 
 <footer>
-	&copy; {today.getFullYear()} nop. All rights reserved.
+	<p class="copyright">&copy; {today.getFullYear()} nop</p>
 	<div class="social-links">
 		<a href="https://github.com/NOPLAB" target="_blank">
 			<span class="sr-only">Follow nop on GitHub</span>
@@ -27,29 +27,49 @@ const today = new Date();
 </footer>
 <style>
 	footer {
-	padding: 4em 2em 6em 2em;
-	background: var(--gray-lightest);
-	color: var(--sub-text);
-	text-align: center;
-	border-top: 1px solid var(--border-light);
-	margin-top: 4rem;
-}
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		max-width: var(--wrap);
+		margin: 3.5rem auto 0;
+		padding: 1.5rem var(--gutter) 2.2rem;
+		color: var(--sub-text);
+		border-top: 1px solid var(--border);
+	}
+
+	.copyright {
+		margin: 0;
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+
 	.social-links {
 		display: flex;
-		justify-content: center;
-		gap: 1em;
-		margin-top: 1em;
+		gap: 0.15rem;
 	}
+
 	.social-links a {
-	text-decoration: none;
-	color: var(--sub-text);
-	transition: all 0.3s ease;
-	padding: 0.5rem;
-	border-radius: 8px;
-}
-.social-links a:hover {
-	color: var(--text);
-	background: var(--card-bg);
-	transform: translateY(-2px);
-}
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.1rem;
+		height: 2.1rem;
+		text-decoration: none;
+		color: var(--muted);
+		border-radius: var(--r-full);
+		transition:
+			color var(--dur) var(--ease),
+			background var(--dur) var(--ease);
+	}
+
+	.social-links a svg {
+		width: 1.05rem;
+		height: 1.05rem;
+	}
+
+	.social-links a:hover {
+		color: var(--text);
+		background: var(--bg-tint);
+	}
 </style>
