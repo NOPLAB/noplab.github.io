@@ -1,5 +1,6 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
+import BootIntro from '../components/BootIntro.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import BlogCard from '../components/BlogCard.astro';
@@ -80,6 +81,7 @@ const projects = [
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
+		<BootIntro />
 		<Header />
 		<main>
 			<!-- Hero Section -->
@@ -275,7 +277,7 @@ const projects = [
 		height: 0.4rem;
 		margin-top: 0.55em;
 		border-radius: var(--r-full);
-		background: var(--mint);
+		background: var(--accent);
 	}
 
 	.hero-title {

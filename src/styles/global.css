@@ -11,11 +11,9 @@
 	--muted: #9c948c;
 
 	/* A single accent, spent sparingly */
-	--accent: #e8705a;
-	--accent-strong: #cd5540;
-	--accent-soft: #fbeae5;
-	--mint: #67a693;
-	--mint-soft: #e5efeb;
+	--accent: #3fa2cb;
+	--accent-strong: #217fa4;
+	--accent-soft: #e4f1f7;
 
 	/* Hairlines */
 	--border: #ece6de;
