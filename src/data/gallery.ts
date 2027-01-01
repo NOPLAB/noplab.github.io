@@ -12,6 +12,10 @@ export interface GalleryItem {
 
 /** Newest first */
 export const gallery: GalleryItem[] = [
+	{ file: 'tsukuba-street', year: 2026, caption: 'Tsukuba Challenge robot, out on the street', alt: 'Small wheeled robot seen from behind on a paved street between trees and a glass building', large: true },
+	{ file: 'tsukuba-course', year: 2026, caption: 'Passing a cone at the Tsukuba Challenge', alt: 'Small wheeled robot and a traffic cone casting long shadows on the pavement', top: 3 },
+	{ file: 'tsukuba-pit', year: 2026, caption: 'The same robot, waiting by the table', alt: 'Close view of a wheeled robot with a screen, a gamepad and electronics in a clear case' },
+	{ file: 'leg-stand', year: 2025, caption: 'Test stand for a robot leg, in CAD', alt: 'CAD model of a folded robot leg mounted on an aluminium frame' },
 	{ file: 'small-robot', year: 2025, caption: 'Small robot, driving across the floor', alt: 'Two-wheeled robot with an open circuit board, seen from above', large: true },
 	{ file: 'nv1-goal', year: 2024, caption: 'nv1 pushing the ball', alt: 'Round soccer robot moving towards a ball on a field with white lines', large: true },
 	{ file: 'nv1-floppy', year: 2024, caption: 'nv1, wearing my floppy', alt: 'Round soccer robot with a smiling floppy disk on a round plate in front', top: 1 },
@@ -20,7 +24,7 @@ export const gallery: GalleryItem[] = [
 	{ file: 'training-fields', year: 2024, caption: 'Many soccer fields in Unity, side by side', alt: 'Rows of small soccer fields in a simulator, each with a robot and a ball', top: 2 },
 	{ file: 'drawing-robot', year: 2024, caption: 'Robot drawing a picture, four times as fast', alt: 'Small robot driving over a large sheet of paper and leaving a line', large: true },
 	{ file: 'laptop-drive', year: 2024, caption: 'Laptop on wheels, driven with a gamepad', alt: 'Hands holding a gamepad in front of an open laptop that moves over the floor' },
-	{ file: 'laptop-robot', year: 2024, caption: 'Laptop robot from behind, with its lidar', alt: 'Back of a laptop standing on a small wheeled frame with a laser scanner', top: 3 },
+	{ file: 'laptop-robot', year: 2024, caption: 'Laptop robot from behind, with its lidar', alt: 'Back of a laptop standing on a small wheeled frame with a laser scanner' },
 	{ file: 'lidar-cart', year: 2024, caption: 'Frame of the laptop robot', alt: 'Wheeled aluminium frame with a laser scanner and a circuit board' },
 	{ file: 'pendulum', year: 2023, caption: 'Inverted pendulum, balancing on two wheels', alt: 'Two-wheeled robot with a small screen for a face, standing upright by itself', large: true, top: 0 },
 	{ file: 'pendulum-front', year: 2023, caption: 'The pendulum from the front', alt: 'Black box-shaped robot with two large wheels and a small screen on top' },
