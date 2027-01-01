@@ -1,0 +1,165 @@
+---
+import { timeline } from '../data/profile';
+
+const first = timeline[0].year;
+const span = timeline[timeline.length - 1].year - first;
+---
+
+<ol class="timeline">
+	{timeline.map(({ year, text }, i) => (
+		<li class:list={{ below: i % 2 === 1, last: i === timeline.length - 1 }} style={`--at: ${(year - first) / span}`}>
+			<b>{year}</b>
+			<span class="soft">{text}</span>
+		</li>
+	))}
+</ol>
+
+<style>
+	/* A dimension line: one rule with a dot and an extension line at each year */
+	.timeline {
+		position: relative;
+		height: 244px;
+		margin: 56px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.timeline::before {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: calc(var(--over) * -1);
+		right: calc(var(--over) * -1);
+		height: 1px;
+		background: var(--ink);
+		transform-origin: left;
+	}
+
+	li {
+		position: absolute;
+		bottom: calc(50% + 30px);
+		left: calc(var(--at) * 100%);
+		width: 172px;
+		line-height: 1.5;
+	}
+
+	li.below {
+		top: calc(50% + 30px);
+		bottom: auto;
+	}
+
+	li.last {
+		right: 0;
+		left: auto;
+		text-align: right;
+	}
+
+	li b {
+		display: block;
+	}
+
+	li span {
+		display: block;
+		text-wrap: balance;
+	}
+
+	li::before,
+	li::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		background: var(--ink);
+	}
+
+	/* Extension line */
+	li::before {
+		bottom: -35px;
+		width: 1px;
+		height: 29px;
+	}
+
+	/* Dot on the rule */
+	li::after {
+		bottom: -33px;
+		width: 6px;
+		height: 6px;
+		margin-left: -2.5px;
+		border-radius: 50%;
+	}
+
+	li.below::before {
+		top: -35px;
+		bottom: auto;
+	}
+
+	li.below::after {
+		top: -33px;
+		bottom: auto;
+	}
+
+	li.last::before,
+	li.last::after {
+		right: 0;
+		left: auto;
+	}
+
+	li.last::after {
+		margin-right: -2.5px;
+	}
+
+	@media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+		:global(.js) .timeline::before {
+			transform: scaleX(0);
+			transition: transform 1.6s var(--draw) 0.3s;
+		}
+
+		:global(.js .is-drawn) .timeline::before {
+			transform: none;
+		}
+	}
+
+	/* Upright on narrow screens, still to scale enough to read as one line */
+	@media (max-width: 1000px) {
+		.timeline {
+			height: auto;
+			margin: 36px 0 0 10px;
+		}
+
+		.timeline::before {
+			top: calc(var(--over) * -1);
+			bottom: calc(var(--over) * -1);
+			left: 0;
+			width: 1px;
+			height: auto;
+		}
+
+		li,
+		li.below,
+		li.last {
+			position: relative;
+			inset: auto;
+			width: auto;
+			padding: 0 0 18px 26px;
+			text-align: left;
+		}
+
+		li.last {
+			padding-bottom: 0;
+		}
+
+		li::before,
+		li.below::before,
+		li.last::before {
+			inset: 11px auto auto -5px;
+			width: 20px;
+			height: 1px;
+		}
+
+		li::after,
+		li.below::after,
+		li.last::after {
+			inset: 8px auto auto 0;
+			margin: 0 0 0 -2.5px;
+		}
+	}
+</style>

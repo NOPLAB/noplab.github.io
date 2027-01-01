@@ -60,6 +60,9 @@ The interface is in English. Posts come from Contentful and are mostly Japanese,
 
 - `src/pages/index.astro` — portfolio landing page; pulls the latest 3 Contentful posts. Works come from `src/data/projects.ts`, one column per field.
 - `src/scripts/floppy.ts` — the exploded floppy disk in the hero, drawn on a canvas. Sizes are real millimetres; the dimension lines live in the same plane as the disk, so they follow when the view turns. Scrolling closes the disk.
+- `src/pages/works/[name].astro` — one page per entry in `src/data/cases.ts`. Works listed there link to their page from the index instead of GitHub. Keep the text to what the repository shows.
+- `src/components/WorkDrawing.astro` with `src/scripts/drawings.ts` — the SVG drawings of those works. The geometry and formulas are copied from the repositories (wheel angles, space vector PWM) and shared by the static drawing and its motion.
+- `src/data/profile.ts` — About text, timeline and activities. Name the university, but not the lab or the company of the internship.
 - `src/assets/halftone/` — 1-bit images. Made with ImageMagick: resize to 320x200 (400x250 for the large one), then `-colorspace Gray -normalize -ordered-dither o4x4`. Show them through a plain `<img class="halftone">`, because re-encoding blurs the dots.
 - `src/pages/blog/index.astro` — full post list; renders `SearchBar` plus a list of `BlogCard`s.
 - `src/components/SearchBar.astro` — **client-side only** title filtering, querying `#postsList .post-item`, `.blog-card-title` and `#noResults`. If you rename those, the search breaks.

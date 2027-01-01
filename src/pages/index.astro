@@ -9,6 +9,10 @@ import BlogCard from '../components/BlogCard.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { LINKS, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Timeline from '../components/Timeline.astro';
+import WorkDrawing from '../components/WorkDrawing.astro';
+import { casePath, cases, hasCase } from '../data/cases';
+import { about, activities } from '../data/profile';
 import { projectUrl, works } from '../data/projects';
 
 const client = contentful.createClient({
@@ -53,6 +57,15 @@ const sideFigures = [
 		</section>
 
 		<main>
+			<div class="cases">
+				{cases.map(({ name, summary, alt }) => (
+					<a href={casePath(name)} class="figure">
+						<WorkDrawing name={name} alt={alt} />
+						<span class="soft"><b>{name}</b> {summary}</span>
+					</a>
+				))}
+			</div>
+
 			<div class="works">
 				{works.map(({ field, items }) => (
 					<section class="ruled">
@@ -60,7 +73,7 @@ const sideFigures = [
 						<ul>
 							{items.map(({ name, description, language, year }) => (
 								<li>
-									<a href={projectUrl(name)} class="work invert">
+									<a href={hasCase(name) ? casePath(name) : projectUrl(name)} class="work invert">
 										<b>{name}</b>
 										<span class="soft">{language}, {year}</span>
 										<span class="soft description">{description}</span>
@@ -87,13 +100,35 @@ const sideFigures = [
 				</div>
 			</div>
 
-			<section class="ruled blog">
-				<h2 class="ruled-title">Blog</h2>
-				<ul>
-					{latestPosts.map((post) => <li><BlogCard post={post} /></li>)}
-				</ul>
-				{latestPosts.length === 0 && <p class="soft empty">No posts yet.</p>}
+			<section class="ruled about" id="about">
+				<h2 class="ruled-title">About</h2>
+				<div class="about-text">
+					{about.map((text) => <p>{text}</p>)}
+				</div>
+				<Timeline />
 			</section>
+
+			<div class="last">
+				<section class="ruled">
+					<h2 class="ruled-title">Activities</h2>
+					<ul>
+						{activities.map(({ when, title, text }) => (
+							<li class="activity">
+								<span class="soft">{when}</span>
+								<span><b>{title}</b><span class="soft">{text}</span></span>
+							</li>
+						))}
+					</ul>
+				</section>
+
+				<section class="ruled">
+					<h2 class="ruled-title">Blog</h2>
+					<ul>
+						{latestPosts.map((post) => <li><BlogCard post={post} /></li>)}
+					</ul>
+					{latestPosts.length === 0 && <p class="soft empty">No posts yet.</p>}
+				</section>
+			</div>
 		</main>
 		<Footer />
 	</body>
@@ -234,8 +269,46 @@ const sideFigures = [
 		color: var(--brown);
 	}
 
-	.blog {
-		max-width: 860px;
+	.cases {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 32px;
+		margin: 40px 0 88px;
+	}
+
+	.about {
+		margin-bottom: 52px;
+	}
+
+	.about-text {
+		max-width: 44em;
+		padding: 4px 10px 0;
+	}
+
+	.about-text p + p {
+		margin-top: 0.9em;
+	}
+
+	.about :global(.timeline) {
+		margin-right: 10px;
+		margin-left: 10px;
+	}
+
+	.last {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.activity {
+		display: grid;
+		grid-template-columns: 64px minmax(0, 1fr);
+		align-items: baseline;
+		padding: 9px 10px;
+	}
+
+	.activity b,
+	.activity b + .soft {
+		display: block;
 	}
 
 	.empty {
@@ -268,12 +341,18 @@ const sideFigures = [
 		}
 
 		.works,
+		.cases,
+		.last,
 		.figures {
 			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.work {
 			padding: 11px 10px;
+		}
+
+		.cases {
+			margin: 24px 0 64px;
 		}
 
 		.figures {
