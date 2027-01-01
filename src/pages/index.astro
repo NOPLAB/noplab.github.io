@@ -48,6 +48,7 @@ const sideFigures = [
 			<div class="intro-block">
 				<img class="disk" src={icon.src} width={icon.width} height={icon.height} alt="" />
 				<h1>nop</h1>
+				<p class="full-name">Keita Takakura</p>
 				<p class="intro">{SITE_DESCRIPTION}</p>
 				<nav aria-label="Profiles">
 					{LINKS.map(({ label, href }) => <a href={href} class="invert">{label}</a>)}
@@ -192,9 +193,18 @@ const sideFigures = [
 		letter-spacing: -0.045em;
 	}
 
+	/* Starts at the stem of the n */
+	.full-name {
+		grid-column: 2;
+		margin: 6px 0 0 9px;
+		color: var(--grey);
+		font-size: 16px;
+		line-height: 1.5;
+	}
+
 	.intro {
 		grid-column: 1 / -1;
-		margin-top: 34px;
+		margin-top: 30px;
 		max-width: 27em;
 		font-size: 16px;
 		line-height: 1.75;
@@ -345,6 +355,10 @@ const sideFigures = [
 
 		h1 {
 			font-size: 100px;
+		}
+
+		.full-name {
+			margin-left: 7px;
 		}
 
 		nav a {
