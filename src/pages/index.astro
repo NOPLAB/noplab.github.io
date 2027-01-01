@@ -2,8 +2,8 @@
 import * as contentful from 'contentful';
 import burgerchan from '../assets/halftone/burgerchan.png';
 import lamelab from '../assets/halftone/lamelab.png';
-import nop from '../assets/halftone/nop.png';
 import raytracing from '../assets/halftone/raytracing.png';
+import icon from '../assets/icon.png';
 import BaseHead from '../components/BaseHead.astro';
 import BlogCard from '../components/BlogCard.astro';
 import Footer from '../components/Footer.astro';
@@ -46,7 +46,7 @@ const sideFigures = [
 		<Header />
 		<section id="hero">
 			<div>
-				<img class="disk halftone" src={nop.src} width="144" height="144" alt="" />
+				<img class="disk" src={icon.src} width={icon.width} height={icon.height} alt="" />
 				<h1>nop</h1>
 				<p class="intro">{SITE_DESCRIPTION}</p>
 				<nav aria-label="Profiles">
@@ -175,9 +175,8 @@ const sideFigures = [
 	}
 
 	.disk {
-		width: 144px;
-		height: 144px;
-		margin: 0 0 28px -12px;
+		width: 176px;
+		margin-bottom: 32px;
 	}
 
 	h1 {
@@ -277,6 +276,7 @@ const sideFigures = [
 	}
 
 	.about {
+		scroll-margin-top: 40px;
 		margin-bottom: 52px;
 	}
 
@@ -327,9 +327,8 @@ const sideFigures = [
 		}
 
 		.disk {
-			width: 112px;
-			height: 112px;
-			margin-bottom: 20px;
+			width: 136px;
+			margin-bottom: 26px;
 		}
 
 		h1 {

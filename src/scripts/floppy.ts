@@ -37,8 +37,8 @@ const box = (x: number, y: number, w: number, h: number): P2[] => [
 
 const SHELL: P2[] = [[-45, -47], [40, -47], [45, -42], [45, 47], [-45, 47]];
 const SLOT = box(-5, 20, 10, 24);
-/** Bottom to top: shell, liner, disk, liner, shell, shutter */
-const PARTS: Part[] = [
+/** Bottom to top: shell, liner, disk, liner, shell, shutter. Written with the shutter at +y. */
+const PARTS_FACING: Part[] = [
 	{ t: 1.4, out: SHELL, in: [circle(14), SLOT] },
 	{ t: 0.3, out: circle(43.5), in: [circle(15)], thin: true },
 	{ t: 0.3, out: circle(43), in: [circle(39), circle(34), circle(29), circle(24)], hub: true },
@@ -46,6 +46,10 @@ const PARTS: Part[] = [
 	{ t: 1.4, out: SHELL, in: [box(-35, -45, 70, 52), SLOT] },
 	{ t: 0.8, out: box(-24, 15, 46, 32), in: [box(-15, 19, 11, 24)] },
 ];
+
+/** Turned half way round, so that the shutter is at the back and the label faces the reader */
+const turned = (pts: P2[]): P2[] => pts.map(([x, y]) => [-x, -y]);
+const PARTS: Part[] = PARTS_FACING.map((part) => ({ ...part, out: turned(part.out), in: part.in.map(turned) }));
 
 export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement) {
 	const g = canvas.getContext('2d');
@@ -124,10 +128,10 @@ export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement) {
 				g.strokeStyle = BROWN;
 				g.lineWidth = 1;
 				g.setLineDash([9, 3, 2, 3]);
-				for (const x of [-24, 22]) {
+				for (const x of [-22, 24]) {
 					g.beginPath();
-					g.moveTo(...at(x, 47, below));
-					g.lineTo(...at(x, 47, z));
+					g.moveTo(...at(x, -47, below));
+					g.lineTo(...at(x, -47, z));
 					g.stroke();
 				}
 				g.setLineDash([]);
@@ -182,9 +186,9 @@ export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement) {
 			});
 			if (d === 1) g.fillText(label, ...at(...put(0, away + 16 / k)));
 		};
-		dimension('90', 45, [47, 47], 62, (along, away) => [along, away]);
-		// The far corner is cut off by 5 mm, so its extension line starts where the edge ends
-		dimension('94', 47, [45, 40], 60, (along, away) => [away, -along]);
+		// The left corner is cut off by 5 mm, so its extension line starts where the edge ends
+		dimension('90', 45, [42, 47], 62, (along, away) => [along, away]);
+		dimension('94', 47, [45, 45], 60, (along, away) => [away, -along]);
 	}
 
 	const wake = () => {

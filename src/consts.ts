@@ -3,10 +3,11 @@ export const SITE_DESCRIPTION =
 	'I like both software and hardware, from low level to high level. Lately I have also been studying mathematics and the architecture of buildings.';
 
 export const NAV = [
-	{ label: 'Home', href: '/' },
-	{ label: 'Blog', href: '/blog' },
+	{ label: 'Top', href: '/' },
+	{ label: 'About', href: '/#about' },
 	// Every page ends with the contact links in the footer
 	{ label: 'Contact', href: '#contact' },
+	{ label: 'Blog', href: '/blog' },
 ];
 
 export const EMAIL = 'noplab90@gmail.com';
