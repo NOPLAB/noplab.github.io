@@ -1,11 +1,12 @@
 ---
-import { LINKS } from '../consts';
+import { EMAIL, LINKS } from '../consts';
 ---
 
 <footer id="contact">
 	<div>
 		<h2>Contact</h2>
 		<ul>
+			<li><a href={`mailto:${EMAIL}`} class="invert">{EMAIL}</a></li>
 			{LINKS.map(({ label, href }) => <li><a href={href} class="invert">{label}</a></li>)}
 		</ul>
 	</div>
@@ -37,6 +38,7 @@ import { LINKS } from '../consts';
 
 	ul {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 4px;
 	}
 
@@ -44,5 +46,15 @@ import { LINKS } from '../consts';
 		display: block;
 		padding: 9px 10px;
 		font-weight: 500;
+	}
+
+	@media (max-width: 800px) {
+		div {
+			display: block;
+		}
+
+		ul {
+			margin-left: -10px;
+		}
 	}
 </style>

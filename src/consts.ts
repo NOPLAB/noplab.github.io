@@ -9,6 +9,8 @@ export const NAV = [
 	{ label: 'Contact', href: '#contact' },
 ];
 
+export const EMAIL = 'noplab90@gmail.com';
+
 export const LINKS = [
 	{ label: 'GitHub', href: 'https://github.com/NOPLAB' },
 	{ label: 'X', href: 'https://x.com/nopp_dev' },
