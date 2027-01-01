@@ -1,0 +1,299 @@
+---
+/**
+ * Line drawing of a work, moving once when it scrolls into view and again on hover.
+ * Without scripts or with reduced motion it is simply the finished drawing.
+ * `labels` adds lettering for the large version.
+ */
+import { G4, NV, REST, g4State, nvAt, nvState, routeAt, rvlnState, svpwm } from '../scripts/drawings';
+
+interface Props {
+	name: string;
+	alt: string;
+	labels?: boolean;
+}
+
+const { name, alt, labels = false } = Astro.props;
+const nv = nvState(REST.nv1);
+const g4 = g4State(REST.g4);
+const rv = rvlnState(REST.rvln);
+const points = (list: number[][]) => list.map((p) => p.join(',')).join(' ');
+const [cx, cy] = NV.centre;
+const wheel = NV.wheelRadius * 2 * NV.scale;
+const { plot } = G4;
+const corner = (i: number) => [
+	G4.centre[0] + G4.radius * Math.cos((i * Math.PI) / 3),
+	G4.centre[1] - G4.radius * Math.sin((i * Math.PI) / 3),
+];
+const wave = (phase: number) =>
+	points(
+		Array.from({ length: 121 }, (_, i) => {
+			const a = (i / 120) * 2 * Math.PI;
+			const duty = svpwm(G4.amplitude * Math.cos(a), G4.amplitude * Math.sin(a))[phase];
+			return [(plot.x + (plot.w * i) / 120).toFixed(1), (plot.y + plot.h * (1 - duty)).toFixed(1)].map(Number);
+		})
+	);
+---
+
+<svg class:list={['drawing', { large: labels }]} data-drawing={name} viewBox="0 0 640 360" role="img" aria-label={alt}>
+	{name === 'nv1' && (
+		<Fragment>
+			<path class="guide" d={`M${cx - 190} ${cy}H${cx + 190}M${cx} 4V356`} />
+			<circle class="guide" cx={cx} cy={cy} r="158" />
+			<circle class="ink" pathLength="1" cx={cx} cy={cy} r="124" />
+			{NV.wheels.map((angle) => {
+				const [x, y] = nvAt(angle, 110);
+				return (
+					<g transform={`translate(${x} ${y}) rotate(${-angle})`}>
+						<rect class="paper ink" pathLength="1" x={-wheel / 2} y="-9" width={wheel} height="18" />
+						<path class="thin" d={[-19, -9.5, 0, 9.5, 19].map((q) => `M${q - 3} -9L${q + 3} 9`).join('')} />
+					</g>
+				);
+			})}
+			{Array.from({ length: NV.lineSensors }, (_, i) => {
+				const [x, y] = nvAt((i * 360) / NV.lineSensors, 84);
+				return <circle class="thin" cx={x} cy={y} r="2.6" />;
+			})}
+			{nv.infrared.map((on, i) => {
+				const [x, y] = nvAt((i * 360) / NV.irSensors, 58);
+				return <circle class:list={['infrared', { on }]} cx={x} cy={y} r="5.5" />;
+			})}
+			{nv.wheels.map(({ from, to }) => (
+				<g class="wheel-speed">
+					<line class="brown" x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} />
+					<circle class="brown-dot" cx={to[0]} cy={to[1]} r="3.5" />
+				</g>
+			))}
+			<line class="velocity bold" x1={cx} y1={cy} x2={nv.velocity[0]} y2={nv.velocity[1]} />
+			<circle class="dot" cx={cx} cy={cy} r="3.5" />
+			<circle class="ball paper bold" cx={nv.ball[0]} cy={nv.ball[1]} r="11" />
+			{labels && (
+				<g class="lettering">
+					<path class="thin" d={`M${nvAt(270, 84)}L512 120H520M${nvAt(247.5, 58)}L512 240H520M${nvAt(135, 110)}L140 300H128`} />
+					<text x="526" y="125">32 line sensors</text>
+					<text x="526" y="245">16 IR sensors</text>
+					<text x="122" y="305" text-anchor="end">Omni wheel, ⌀50</text>
+				</g>
+			)}
+		</Fragment>
+	)}
+
+	{name === 'rvln' && (
+		<Fragment>
+			<path class="guide" d="M4 20H636M4 340H636M20 4V356M620 4V356M404 4V356" />
+			<path class="wall" d="M20 20H620V340H20ZM28 28V332H400V212H408V332H612V28H408V132H400V28Z" />
+			<path class="ink" pathLength="1" d="M404 132H484" />
+			<path class="thin" d="M484 132A80 80 0 0 1 404 212" />
+			<path class="thin" d="M150 62h96v54h-96ZM166 50h22v12h-22ZM208 50h22v12h-22ZM166 116h22v12h-22ZM208 116h22v12h-22ZM40 180h34v64H40ZM300 262h72v58h-72ZM300 282h72M520 236h80v92h-80ZM528 244h28v20h-28ZM564 244h28v20h-28Z" />
+			<polyline class="brown dashed" points={points(Array.from({ length: 41 }, (_, i) => routeAt(i / 40)))} />
+			<g class="robot" transform={`translate(${rv.at}) rotate(${rv.heading})`}>
+				<path class="thin view" d="M0 0L92 -50M0 0L92 50" />
+				<circle class="paper bold" r="15" />
+				<path class="bold" d="M4 0H15" />
+			</g>
+			{rv.waypoints.map(([x, y]) => <circle class="waypoint dot" cx={x} cy={y} r="3.8" />)}
+			<path class="bold" d="M540 112L556 128M556 112L540 128" />
+			{labels && <text class="lettering" x="564" y="112">Goal</text>}
+		</Fragment>
+	)}
+
+	{name === 'g4-driver' && (
+		<Fragment>
+			<path class="guide" d={`M8 180H312M160 28V332M${plot.x - 12} ${plot.y}H${plot.x + plot.w + 12}M${plot.x - 12} 180H${plot.x + plot.w + 12}`} />
+			<polygon class="ink" pathLength="1" points={points([0, 1, 2, 3, 4, 5].map(corner))} />
+			<path class="thin" d={[0, 1, 2].map((i) => `M${corner(i)}L${corner(i + 3)}`).join('')} />
+			<circle class="guide" cx="160" cy="180" r={G4.radius * 0.866 * G4.amplitude} />
+			<path class="ink" pathLength="1" d={`M${plot.x} ${plot.y - 14}V${plot.y + plot.h + 14}`} />
+			<path class="ink" pathLength="1" d={`M${plot.x - 14} ${plot.y + plot.h}H${plot.x + plot.w + 14}`} />
+			<polyline class="grey" points={wave(2)} />
+			<polyline class="brown" points={wave(1)} />
+			<polyline class="bold" points={wave(0)} />
+			<line class="cursor thin" x1={g4.x} x2={g4.x} y1={plot.y} y2={plot.y + plot.h} />
+			{g4.phases.map(([x, y], i) => <circle class:list={['phase', ['dot', 'brown-dot', 'grey-dot'][i]]} cx={x} cy={y} r="4.5" />)}
+			<line class="vector bold" x1="160" y1="180" x2={g4.vector[0]} y2={g4.vector[1]} />
+			<circle class="vector-tip dot" cx={g4.vector[0]} cy={g4.vector[1]} r="5" />
+			{labels && (
+				<g class="lettering">
+					{[1, 2, 3, 4, 5, 6].map((n) => {
+						const a = ((n - 0.5) * Math.PI) / 3;
+						return <text x={160 + 82 * Math.cos(a)} y={185 - 82 * Math.sin(a)} text-anchor="middle">{n}</text>;
+					})}
+					<text x={plot.x + plot.w} y={plot.y + plot.h + 30} text-anchor="end">One turn</text>
+					<text x={plot.x - 10} y={plot.y + 5} text-anchor="end">1</text>
+					<text x={plot.x - 18} y={plot.y + plot.h + 5} text-anchor="end">0</text>
+				</g>
+			)}
+		</Fragment>
+	)}
+</svg>
+
+<style>
+	.drawing {
+		--w: 1.7;
+		display: block;
+		width: 100%;
+		height: auto;
+		fill: none;
+		stroke-width: var(--w);
+	}
+
+	.large {
+		--w: 1;
+	}
+
+	.ink,
+	.bold,
+	.infrared {
+		stroke: var(--ink);
+	}
+
+	.bold {
+		stroke-width: calc(var(--w) * 1.6);
+	}
+
+	.thin,
+	.grey {
+		stroke: #a5a19b;
+	}
+
+	.grey,
+	.brown {
+		stroke-width: calc(var(--w) * 1.4);
+	}
+
+	.guide {
+		stroke: var(--line);
+	}
+
+	.brown {
+		stroke: var(--brown);
+	}
+
+	.dashed {
+		stroke-width: var(--w);
+		stroke-dasharray: 9 3 2 3;
+	}
+
+	.paper,
+	.infrared {
+		fill: var(--bg);
+	}
+
+	.dot,
+	.infrared.on,
+	.wall {
+		fill: var(--ink);
+	}
+
+	.wall {
+		fill-rule: evenodd;
+	}
+
+	.brown-dot {
+		fill: var(--brown);
+	}
+
+	.grey-dot {
+		fill: #a5a19b;
+	}
+
+	text {
+		fill: var(--ink);
+		font-size: 13px;
+		font-weight: 500;
+	}
+
+	@media (max-width: 800px) {
+		.large {
+			--w: 1.6;
+		}
+
+		/* Too small to read here; the caption says the same */
+		.lettering {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) .ink {
+			stroke-dasharray: 1;
+			stroke-dashoffset: 1;
+			transition: stroke-dashoffset 1.2s var(--draw);
+		}
+
+		:global(.js) .is-drawn .ink {
+			stroke-dashoffset: 0;
+		}
+	}
+</style>
+
+<script>
+	import { REST, g4State, nvState, rvlnState } from '../scripts/drawings';
+
+	const set = (el: Element | undefined | null, attrs: Record<string, string | number>) => {
+		for (const [key, value] of Object.entries(attrs)) el?.setAttribute(key, String(value));
+	};
+	const ease = (t: number) => t * t * (3 - 2 * t);
+
+	/** Returns a function that shows progress t, from 0 to the resting state at 1 */
+	function player(svg: SVGSVGElement): [number, (t: number) => void] | undefined {
+		const all = (selector: string) => [...svg.querySelectorAll(selector)];
+		const one = (selector: string) => svg.querySelector(selector);
+		if (svg.dataset.drawing === 'nv1') {
+			const [ball, velocity, infrared, wheels] = [one('.ball'), one('.velocity'), all('.infrared'), all('.wheel-speed')];
+			return [8000, (t) => {
+				const s = nvState(REST.nv1 - 360 * (1 - ease(t)));
+				set(ball, { cx: s.ball[0], cy: s.ball[1] });
+				set(velocity, { x2: s.velocity[0], y2: s.velocity[1] });
+				s.infrared.forEach((on, i) => infrared[i].classList.toggle('on', on));
+				s.wheels.forEach(({ to: [x, y] }, i) => {
+					set(wheels[i].firstElementChild, { x2: x, y2: y });
+					set(wheels[i].lastElementChild, { cx: x, cy: y });
+				});
+			}];
+		}
+		if (svg.dataset.drawing === 'rvln') {
+			const [robot, waypoints] = [one('.robot'), all('.waypoint')];
+			return [7000, (t) => {
+				const s = rvlnState(REST.rvln * ease(t));
+				set(robot, { transform: `translate(${s.at}) rotate(${s.heading})` });
+				s.waypoints.forEach(([cx, cy], i) => set(waypoints[i], { cx, cy }));
+			}];
+		}
+		if (svg.dataset.drawing === 'g4-driver') {
+			const [vector, tip, cursor, phases] = [one('.vector'), one('.vector-tip'), one('.cursor'), all('.phase')];
+			return [8000, (t) => {
+				const s = g4State(REST.g4 - 720 * (1 - ease(t)));
+				set(vector, { x2: s.vector[0], y2: s.vector[1] });
+				set(tip, { cx: s.vector[0], cy: s.vector[1] });
+				set(cursor, { x1: s.x, x2: s.x });
+				s.phases.forEach(([cx, cy], i) => set(phases[i], { cx, cy }));
+			}];
+		}
+	}
+
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		document.querySelectorAll<SVGSVGElement>('[data-drawing]').forEach((svg) => {
+			const found = player(svg);
+			if (!found) return;
+			const [duration, show] = found;
+			let start = 0;
+			const frame = (now: number) => {
+				const t = Math.min(1, (now - start) / duration);
+				show(t);
+				if (t < 1) requestAnimationFrame(frame);
+				else start = 0;
+			};
+			const play = () => {
+				if (start) return;
+				start = performance.now();
+				requestAnimationFrame(frame);
+			};
+			new IntersectionObserver(([entry], observer) => {
+				if (!entry.isIntersecting) return;
+				observer.disconnect();
+				play();
+			}, { threshold: 0.4 }).observe(svg);
+			(svg.closest('a') ?? svg).addEventListener('pointerenter', play);
+		});
+	}
+</script>

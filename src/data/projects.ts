@@ -26,7 +26,7 @@ export const works: { field: string; items: Project[] }[] = [
 	{
 		field: 'Electronics and low level',
 		items: [
-			{ name: 'g4-driver', description: 'Brushless motor driver', language: 'Rust', year: 2025 },
+			{ name: 'g4-driver', description: 'Brushless motor driver with its own simulator', language: 'Rust', year: 2025 },
 			{ name: 'simple-risc-v', description: 'RISC-V emulator written to be easy to read', language: 'Rust', year: 2023 },
 			{ name: 'sikios', description: 'A small operating system', language: 'Rust', year: 2023 },
 		],
