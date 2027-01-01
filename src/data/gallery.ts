@@ -4,6 +4,10 @@ export interface GalleryItem {
 	year: number;
 	caption: string;
 	alt: string;
+	/** Repository under github.com/NOPLAB, linked from the caption */
+	project?: string;
+	/** Appears row by row, the way a ray tracer fills in its image */
+	scan?: boolean;
 	/** Shown at twice the size */
 	large?: boolean;
 	/** Also shown on the landing page, in this order */
@@ -15,8 +19,13 @@ export const gallery: GalleryItem[] = [
 	{ file: 'tsukuba-street', year: 2026, caption: 'Tsukuba Challenge robot, out on the street', alt: 'Small wheeled robot seen from behind on a paved street between trees and a glass building', large: true },
 	{ file: 'tsukuba-course', year: 2026, caption: 'Passing a cone at the Tsukuba Challenge', alt: 'Small wheeled robot and a traffic cone casting long shadows on the pavement', top: 3 },
 	{ file: 'tsukuba-pit', year: 2026, caption: 'The same robot, waiting by the table', alt: 'Close view of a wheeled robot with a screen, a gamepad and electronics in a clear case' },
-	{ file: 'leg-stand', year: 2025, caption: 'Test stand for a robot leg, in CAD', alt: 'CAD model of a folded robot leg mounted on an aluminium frame' },
+	{ file: 'burgerchan', year: 2026, project: 'burgerchan', caption: 'Sensor mount designed for a TurtleBot3', alt: 'Axonometric view of a small wheeled robot with a curved sensor mount on its front' },
 	{ file: 'small-robot', year: 2025, caption: 'Small robot, driving across the floor', alt: 'Two-wheeled robot with an open circuit board, seen from above', large: true },
+	{ file: 'leg-stand', year: 2025, caption: 'Test stand for a robot leg, in CAD', alt: 'CAD model of a folded robot leg mounted on an aluminium frame' },
+	{ file: 'leg', year: 2025, caption: 'The robot leg, in CAD', alt: 'CAD model of a folded robot leg with round joints' },
+	{ file: 'leg-side', year: 2025, caption: 'The leg from above', alt: 'CAD model of the robot leg seen from above' },
+	{ file: 'legs', year: 2025, caption: 'Two legs side by side', alt: 'CAD model of two folded robot legs next to each other' },
+	{ file: 'leg-stress', year: 2025, caption: 'Stress analysis of a leg part', alt: 'Simulated part of the leg, darker where the stress is higher' },
 	{ file: 'nv1-goal', year: 2024, caption: 'nv1 pushing the ball', alt: 'Round soccer robot moving towards a ball on a field with white lines', large: true },
 	{ file: 'nv1-floppy', year: 2024, caption: 'nv1, wearing my floppy', alt: 'Round soccer robot with a smiling floppy disk on a round plate in front', top: 1 },
 	{ file: 'nv1-robot', year: 2024, caption: 'nv1 on the field', alt: 'Round soccer robot with omni wheels and a handle on top' },
@@ -27,6 +36,8 @@ export const gallery: GalleryItem[] = [
 	{ file: 'laptop-robot', year: 2024, caption: 'Laptop robot from behind, with its lidar', alt: 'Back of a laptop standing on a small wheeled frame with a laser scanner' },
 	{ file: 'lidar-cart', year: 2024, caption: 'Frame of the laptop robot', alt: 'Wheeled aluminium frame with a laser scanner and a circuit board' },
 	{ file: 'pendulum', year: 2023, caption: 'Inverted pendulum, balancing on two wheels', alt: 'Two-wheeled robot with a small screen for a face, standing upright by itself', large: true, top: 0 },
+	{ file: 'raytracing', year: 2023, project: 'raytracing', caption: 'Rendered by my ray tracer', alt: 'A sphere resting on a horizon', large: true, scan: true },
+	{ file: 'lamelab', year: 2023, project: 'lamelab', caption: 'In-game view', alt: 'First-person view inside the game LameLab' },
 	{ file: 'pendulum-front', year: 2023, caption: 'The pendulum from the front', alt: 'Black box-shaped robot with two large wheels and a small screen on top' },
 	{ file: 'motor-test', year: 2023, caption: 'Driving a motor, watched on an oscilloscope', alt: 'Motor and driver board on a desk, wired to an oscilloscope and a power supply' },
 	{ file: 'workbench', year: 2022, caption: 'Workbench', alt: 'Workbench with tools on a rack, measuring instruments and parts' },

@@ -1,8 +1,5 @@
 ---
 import * as contentful from 'contentful';
-import burgerchan from '../assets/halftone/burgerchan.png';
-import lamelab from '../assets/halftone/lamelab.png';
-import raytracing from '../assets/halftone/raytracing.png';
 import icon from '../assets/icon.png';
 import BaseHead from '../components/BaseHead.astro';
 import BlogCard from '../components/BlogCard.astro';
@@ -32,11 +29,6 @@ try {
 } catch (error) {
 	console.error('Failed to fetch blog posts:', error);
 }
-
-const sideFigures = [
-	{ name: 'burgerchan', image: burgerchan, caption: 'Sensor mount designed for a TurtleBot3', alt: 'Axonometric view of a small wheeled robot with a curved sensor mount on its front' },
-	{ name: 'lamelab', image: lamelab, caption: 'In-game view', alt: 'First-person view inside the game LameLab' },
-];
 
 const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.top! - b.top!);
 ---
@@ -92,21 +84,6 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 				))}
 			</div>
 
-			<div class="figures">
-				<a href={projectUrl('raytracing')} class="figure">
-					<span class="frame"><img id="render" class="halftone" src={raytracing.src} width={raytracing.width} height={raytracing.height} alt="A sphere resting on a horizon" /></span>
-					<span class="soft"><b>raytracing</b> Rendered by my ray tracer</span>
-				</a>
-				<div>
-					{sideFigures.map(({ name, image, caption, alt }) => (
-						<a href={projectUrl(name)} class="figure">
-							<span class="frame"><img class="halftone" src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" /></span>
-							<span class="soft"><b>{name}</b> {caption}</span>
-						</a>
-					))}
-				</div>
-			</div>
-
 			<section class="ruled builds">
 				<h2 class="ruled-title">Gallery</h2>
 				<div class="builds-grid">
@@ -157,30 +134,6 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 	const canvas = document.querySelector<HTMLCanvasElement>('#floppy');
 	const hero = document.querySelector<HTMLElement>('#hero');
 	if (canvas && hero) mountFloppy(canvas, hero);
-
-	// The rendered image appears row by row, the way the ray tracer fills it in
-	const render = document.querySelector<HTMLElement>('#render');
-	if (render && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		const scan = render.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0)' }], {
-			duration: 2600,
-			easing: 'steps(125)',
-			fill: 'backwards',
-		});
-		scan.pause();
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (!entry.isIntersecting) return;
-				observer.disconnect();
-				scan.play();
-				render.closest('a')?.addEventListener('pointerenter', () => {
-					if (scan.playState === 'finished') scan.play();
-				});
-			},
-			{ threshold: 0.25 }
-		);
-		// Watch the frame: the image itself is clipped away until it starts
-		if (render.parentElement) observer.observe(render.parentElement);
-	}
 </script>
 
 <style>
@@ -270,26 +223,8 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 		grid-column: 1 / -1;
 	}
 
-	.figures {
-		display: grid;
-		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-		gap: 32px;
-		align-items: start;
-		margin: 72px 0 88px;
-	}
-
-	.figures > div {
-		display: grid;
-		gap: 22px;
-	}
-
-	.figure,
-	.frame {
+	.figure {
 		display: block;
-	}
-
-	.frame {
-		border: 1px solid var(--ink);
 	}
 
 	.figure > .soft {
@@ -318,7 +253,7 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 		margin-bottom: 52px;
 	}
 
-	/* The clip takes two columns and two rows, on the right to mirror the figures above */
+	/* The clip takes two columns and two rows, on the right */
 	.builds-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -438,8 +373,7 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 		.works,
 		.builds-grid,
 		.cases,
-		.last,
-		.figures {
+		.last {
 			grid-template-columns: minmax(0, 1fr);
 		}
 
@@ -449,10 +383,6 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 
 		.cases {
 			margin: 24px 0 64px;
-		}
-
-		.figures {
-			margin: 32px 0 56px;
 		}
 	}
 </style>

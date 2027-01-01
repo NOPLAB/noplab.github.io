@@ -66,7 +66,7 @@ The interface is in English. Posts come from Contentful and are mostly Japanese,
 - `src/components/HalftoneVideo.astro` — plays a small grey clip (400x250, 15 fps, no sound) as a 1-bit halftone on a canvas. The poster must come from the first frame of the clip.
 - `src/data/profile.ts` — About text, timeline and activities. Name the university and the companies listed there, but not the lab.
 - `src/assets/icon.png` — the floppy icon in the hero, traced from `nop.png` (enlarge, blur slightly, threshold at 55%, trim). Smooth edges, not a halftone.
-- `src/assets/halftone/` — 1-bit images. Made with ImageMagick: resize to 320x200 (400x250 for the large one), then `-colorspace Gray -normalize -ordered-dither o4x4`. Show them through a plain `<img class="halftone">`, because re-encoding blurs the dots.
+- `src/assets/gallery/` — the 1-bit images and clips of the gallery. Made with ImageMagick: resize to 320x200 (400x250 for large ones), then `-colorspace Gray -normalize -ordered-dither o4x4`. Show them through a plain `<img class="halftone">`, because re-encoding blurs the dots.
 - `src/pages/blog/index.astro` — full post list; renders `SearchBar` plus a list of `BlogCard`s.
 - `src/components/SearchBar.astro` — **client-side only** title filtering, querying `#postsList .post-item`, `.blog-card-title` and `#noResults`. If you rename those, the search breaks.
 - `src/components/Header.astro` is on every page and reads `NAV` from `src/consts.ts`. Contact jumps to `#contact`, the links in `Footer.astro`, which are `EMAIL` plus the same `LINKS` as in the hero.
