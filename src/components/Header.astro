@@ -1,14 +1,14 @@
 ---
-import { LINKS } from '../consts';
+import { NAV } from '../consts';
 
-const isBlogIndex = Astro.url.pathname.replace(/\/$/, '') === '/blog';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header>
-	<a href="/" class="name invert">nop</a>
+	{path !== '/' && <a href="/" class="name invert">nop</a>}
 	<nav aria-label="Main">
-		{LINKS.map(({ label, href }) => (
-			<a href={href} class="invert" aria-current={href === '/blog' && isBlogIndex ? 'page' : undefined}>{label}</a>
+		{NAV.map(({ label, href }) => (
+			<a href={href} class="invert" aria-current={href === path ? 'page' : undefined}>{label}</a>
 		))}
 	</nav>
 </header>
@@ -32,6 +32,7 @@ const isBlogIndex = Astro.url.pathname.replace(/\/$/, '') === '/blog';
 
 	nav {
 		display: flex;
+		margin-left: auto;
 		gap: 4px;
 	}
 

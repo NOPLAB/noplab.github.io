@@ -2,8 +2,14 @@ export const SITE_TITLE = 'nop - System Developer';
 export const SITE_DESCRIPTION =
 	'I like both software and hardware, from low level to high level. Lately I have also been studying mathematics and the architecture of buildings.';
 
+export const NAV = [
+	{ label: 'Home', href: '/' },
+	{ label: 'Blog', href: '/blog' },
+	// Every page ends with the contact links in the footer
+	{ label: 'Contact', href: '#contact' },
+];
+
 export const LINKS = [
 	{ label: 'GitHub', href: 'https://github.com/NOPLAB' },
 	{ label: 'X', href: 'https://x.com/nopp_dev' },
-	{ label: 'Blog', href: '/blog' },
 ];

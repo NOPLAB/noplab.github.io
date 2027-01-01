@@ -1,8 +1,48 @@
-<footer class="soft">&copy; {new Date().getFullYear()} nop</footer>
+---
+import { LINKS } from '../consts';
+---
+
+<footer id="contact">
+	<div>
+		<h2>Contact</h2>
+		<ul>
+			{LINKS.map(({ label, href }) => <li><a href={href} class="invert">{label}</a></li>)}
+		</ul>
+	</div>
+	<p class="soft">&copy; {new Date().getFullYear()} nop</p>
+</footer>
 
 <style>
 	footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 12px 24px;
 		margin-top: 88px;
 		padding-bottom: 40px;
+	}
+
+	div {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+	}
+
+	h2 {
+		color: var(--brown);
+		font-size: 15px;
+		font-weight: 500;
+	}
+
+	ul {
+		display: flex;
+		gap: 4px;
+	}
+
+	a {
+		display: block;
+		padding: 9px 10px;
+		font-weight: 500;
 	}
 </style>

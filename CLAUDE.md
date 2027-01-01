@@ -63,7 +63,7 @@ The interface is in English. Posts come from Contentful and are mostly Japanese,
 - `src/assets/halftone/` — 1-bit images. Made with ImageMagick: resize to 320x200 (400x250 for the large one), then `-colorspace Gray -normalize -ordered-dither o4x4`. Show them through a plain `<img class="halftone">`, because re-encoding blurs the dots.
 - `src/pages/blog/index.astro` — full post list; renders `SearchBar` plus a list of `BlogCard`s.
 - `src/components/SearchBar.astro` — **client-side only** title filtering, querying `#postsList .post-item`, `.blog-card-title` and `#noResults`. If you rename those, the search breaks.
-- `src/components/Header.astro` is for the blog pages only; the landing page has its links in the hero. Both read `LINKS` from `src/consts.ts`.
+- `src/components/Header.astro` is on every page and reads `NAV` from `src/consts.ts`. Contact jumps to `#contact`, the links in `Footer.astro`, which come from `LINKS` like the ones in the hero.
 - `src/styles/global.css` — design tokens plus the shared `.ruled` (lines drawn on scroll), `.invert` (black on hover) and `.halftone` classes.
 
 ### Design rules

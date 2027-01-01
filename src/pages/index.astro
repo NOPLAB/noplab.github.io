@@ -7,6 +7,7 @@ import raytracing from '../assets/halftone/raytracing.png';
 import BaseHead from '../components/BaseHead.astro';
 import BlogCard from '../components/BlogCard.astro';
 import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
 import { LINKS, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { projectUrl, works } from '../data/projects';
 
@@ -38,17 +39,18 @@ const sideFigures = [
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
-		<header id="hero">
+		<Header />
+		<section id="hero">
 			<div>
 				<img class="disk halftone" src={nop.src} width="144" height="144" alt="" />
 				<h1>nop</h1>
 				<p class="intro">{SITE_DESCRIPTION}</p>
-				<nav aria-label="Main">
+				<nav aria-label="Profiles">
 					{LINKS.map(({ label, href }) => <a href={href} class="invert">{label}</a>)}
 				</nav>
 			</div>
 			<canvas id="floppy" role="img" aria-label="Exploded drawing of a 3.5-inch floppy disk, 90 by 94 millimetres"></canvas>
-		</header>
+		</section>
 
 		<main>
 			<div class="works">
@@ -130,11 +132,11 @@ const sideFigures = [
 </script>
 
 <style>
-	header {
+	#hero {
 		display: grid;
 		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 		align-items: center;
-		min-height: min(680px, 92vh);
+		min-height: min(680px, calc(92vh - 92px));
 	}
 
 	.disk {
@@ -170,7 +172,7 @@ const sideFigures = [
 
 	#floppy {
 		width: 100%;
-		height: min(640px, 86vh);
+		height: min(640px, calc(92vh - 92px));
 	}
 
 	.works {
@@ -241,10 +243,9 @@ const sideFigures = [
 	}
 
 	@media (max-width: 800px) {
-		header {
+		#hero {
 			grid-template-columns: minmax(0, 1fr);
 			min-height: 0;
-			padding-top: 40px;
 		}
 
 		#floppy {
