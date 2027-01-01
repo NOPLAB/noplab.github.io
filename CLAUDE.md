@@ -57,6 +57,7 @@ When adding new blog functionality, follow the Contentful pattern in the existin
 ### Pages and components
 
 - `src/pages/index.astro` — portfolio landing page; pulls latest 3 Contentful posts for the "Latest Blog Posts" section. Projects/skills are a hardcoded array inside the frontmatter.
+- `src/components/AvatarDraw.astro` — the avatar on the landing page, drawn stroke by stroke with CSS by masking `src/assets/nop.png`. The mask paths are traced from that image, so replace them together.
 - `src/pages/blog/index.astro` — full post list; renders `SearchBar` plus a list of `BlogCard`s.
 - `src/components/SearchBar.astro` — **client-side only** title filtering. It runs in a `<script>` block on the rendered page, querying `#postsList .post-item .blog-card-title` text. If you rename those classes/IDs, the search breaks.
 - `src/components/BaseHead.astro`, `Header.astro`, `Footer.astro`, `HeaderLink.astro`, `FormattedDate.astro` — generic shell components.

@@ -1,13 +1,11 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import BootIntro from '../components/BootIntro.astro';
+import AvatarDraw from '../components/AvatarDraw.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import BlogCard from '../components/BlogCard.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
-import { Image } from 'astro:assets';
-import nopImage from '../assets/nop.png';
 import * as contentful from 'contentful';
 
 // Contentfulクライアントの設定
@@ -81,7 +79,6 @@ const projects = [
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
-		<BootIntro />
 		<Header />
 		<main>
 			<!-- Hero Section -->
@@ -104,8 +101,8 @@ const projects = [
 							<a href="/blog" class="btn">Blog</a>
 						</div>
 					</div>
-					<div class="hero-portrait" data-reveal>
-						<Image src={nopImage} alt="nop" width="300" height="300" class="portrait-image" />
+					<div class="hero-portrait">
+						<AvatarDraw />
 					</div>
 				</div>
 
@@ -342,21 +339,8 @@ const projects = [
 	/* ===== Portrait ===== */
 	.hero-portrait {
 		flex: 0 0 auto;
+		width: clamp(10rem, 20vw, 14rem);
 		margin-inline: auto;
-	}
-
-	/* Thin double ring — the one bit of decoration the hero gets */
-	.portrait-image {
-		display: block;
-		width: clamp(9.4rem, 18vw, 12.5rem);
-		height: clamp(9.4rem, 18vw, 12.5rem);
-		border-radius: var(--r-full);
-		background: var(--card-bg);
-		object-fit: cover;
-		box-shadow:
-			0 0 0 1px var(--border-strong),
-			0 0 0 0.45rem var(--bg),
-			0 0 0 0.5rem var(--border);
 	}
 
 	/* ===== Stats ===== */
@@ -655,14 +639,6 @@ const projects = [
 
 		.skills-grid {
 			gap: 1.8rem;
-		}
-	}
-
-	/* Small phones in portrait: shrink the avatar too, since the hero stacks */
-	@media (max-height: 720px) and (max-width: 768px) {
-		.portrait-image {
-			width: clamp(6rem, 18vh, 12.5rem);
-			height: clamp(6rem, 18vh, 12.5rem);
 		}
 	}
 </style>

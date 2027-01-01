@@ -1,0 +1,136 @@
+---
+/**
+ * The avatar, drawn stroke by stroke on load.
+ *
+ * nop.png is a crayon sketch of a floppy disk. Each mask path below traces one
+ * of its strokes, so what appears is the original drawing, not a redrawn copy.
+ * The eyes sit outside the mask because they open last and blink on hover.
+ *
+ * CSS only, and it never covers the page or delays the text beside it.
+ * The resting state is the finished drawing, which reduced motion shows as is.
+ */
+import nopImage from '../assets/nop.png';
+
+// Traced on the 180x180 source: path, stroke width, start and duration (s)
+const STROKES = [
+	{ d: 'M32 24 L31 90 L30 168', w: 15, at: 0.1, dur: 0.2 },
+	{ d: 'M26 28 L90 26 L145 28 L160 56', w: 14, at: 0.28, dur: 0.24 },
+	{ d: 'M153 46 L154 100 L153 160', w: 14, at: 0.5, dur: 0.17 },
+	{ d: 'M165 154 L90 155 L26 155', w: 14, at: 0.65, dur: 0.18 },
+	{ d: 'M62 36 L63 75 L122 74 L118 39 L58 40', w: 13, at: 0.83, dur: 0.3 },
+	{ d: 'M95 44 L110 46 L95 51 L110 55 L96 59 L111 62', w: 7, at: 1.08, dur: 0.18 },
+	{ d: 'M61 154 L61 98 L121 98 L119 152', w: 12, at: 1.2, dur: 0.26 },
+	{ d: 'M78 130 Q82 144 91 144 Q101 143 103 131', w: 9, at: 1.72, dur: 0.22 },
+];
+
+const EYES = [
+	{ cx: 77, cy: 117 },
+	{ cx: 101, cy: 117 },
+];
+---
+
+<svg class="avatar" viewBox="0 0 180 180" role="img" aria-label="nop">
+	<defs>
+		<mask id="avatar-ink" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180">
+			{
+				STROKES.map(({ d, w, at, dur }) => (
+					<path
+						class="avatar-stroke"
+						d={d}
+						pathLength="1"
+						stroke-width={w}
+						style={`--at: ${at}s; --stroke-dur: ${dur}s`}
+					/>
+				))
+			}
+			<!-- Picks up the stray crayon grain outside the traced strokes -->
+			<rect class="avatar-rest" width="180" height="180" fill="#fff"></rect>
+			{EYES.map(({ cx, cy }) => <circle cx={cx} cy={cy} r="7" fill="#000" />)}
+		</mask>
+		<clipPath id="avatar-eyes">
+			{EYES.map(({ cx, cy }) => <circle cx={cx} cy={cy} r="7" />)}
+		</clipPath>
+	</defs>
+	<image href={nopImage.src} width="180" height="180" mask="url(#avatar-ink)"></image>
+	<g class="avatar-open">
+		<g class="avatar-blink">
+			<image href={nopImage.src} width="180" height="180" clip-path="url(#avatar-eyes)"></image>
+		</g>
+	</g>
+</svg>
+
+<style>
+	.avatar {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--r-full);
+		/* The paper colour of nop.png, so undrawn areas look like blank paper */
+		background: #d6cdc4;
+	}
+
+	.avatar-stroke {
+		fill: none;
+		stroke: #fff;
+		stroke-linejoin: round;
+		stroke-dasharray: 1 2;
+	}
+
+	.avatar-open,
+	.avatar-blink {
+		transform-box: view-box;
+		transform-origin: 90px 117px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.avatar-stroke {
+			animation: avatar-draw var(--stroke-dur) cubic-bezier(0.45, 0.05, 0.4, 1) var(--at) both;
+		}
+
+		.avatar-rest {
+			animation: avatar-fade 0.25s linear 1.95s both;
+		}
+
+		.avatar-open {
+			animation: avatar-open 0.14s ease-out 1.6s both;
+		}
+
+		.avatar:hover .avatar-blink {
+			animation: avatar-blink 0.42s ease-in-out;
+		}
+	}
+
+	@keyframes avatar-draw {
+		from {
+			stroke-dashoffset: 1;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@keyframes avatar-fade {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes avatar-open {
+		from {
+			transform: scaleY(0);
+		}
+	}
+
+	@keyframes avatar-blink {
+		0%,
+		45%,
+		55%,
+		100% {
+			transform: scaleY(1);
+		}
+		22%,
+		78% {
+			transform: scaleY(0.1);
+		}
+	}
+</style>
