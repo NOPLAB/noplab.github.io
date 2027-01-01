@@ -4,15 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Package manager is **pnpm**.
+Package manager and runtime are **bun**; Node is not needed (`bunx --bun` in the scripts makes Astro run on bun). On NixOS, enter `nix-shell` first so that sharp finds libstdc++.
 
 | Command | Purpose |
 | --- | --- |
-| `pnpm install` | Install dependencies |
-| `pnpm dev` | Run dev server at `localhost:4321` |
-| `pnpm build` | Static build to `./dist/` (requires Contentful env vars) |
-| `pnpm preview` | Preview the production build locally |
-| `pnpm astro check` | Type-check Astro + TypeScript (no separate lint/test setup) |
+| `bun install` | Install dependencies |
+| `bun dev` | Run dev server at `localhost:4321` |
+| `bun run build` | Static build to `./dist/` (requires Contentful env vars) |
+| `bun preview` | Preview the production build locally |
+| `bun astro check` | Type-check Astro + TypeScript (no separate lint/test setup) |
 
 There is no test suite, linter, or formatter configured.
 
@@ -29,7 +29,7 @@ CONTENTFUL_ENVIROMENT    # NOTE: misspelled "ENVIROMENT" on purpose — matches 
                          # and the repo's GHA secret.
 ```
 
-Without these, `pnpm build` and `pnpm dev` will fail when rendering any page that calls Contentful.
+Without these, `bun run build` and `bun dev` will fail when rendering any page that calls Contentful.
 
 ## Architecture
 
@@ -63,7 +63,7 @@ The interface is in English. Posts come from Contentful and are mostly Japanese,
 - `src/assets/halftone/` — 1-bit images. Made with ImageMagick: resize to 320x200 (400x250 for the large one), then `-colorspace Gray -normalize -ordered-dither o4x4`. Show them through a plain `<img class="halftone">`, because re-encoding blurs the dots.
 - `src/pages/blog/index.astro` — full post list; renders `SearchBar` plus a list of `BlogCard`s.
 - `src/components/SearchBar.astro` — **client-side only** title filtering, querying `#postsList .post-item`, `.blog-card-title` and `#noResults`. If you rename those, the search breaks.
-- `src/components/Header.astro` is on every page and reads `NAV` from `src/consts.ts`. Contact jumps to `#contact`, the links in `Footer.astro`, which come from `LINKS` like the ones in the hero.
+- `src/components/Header.astro` is on every page and reads `NAV` from `src/consts.ts`. Contact jumps to `#contact`, the links in `Footer.astro`, which are `EMAIL` plus the same `LINKS` as in the hero.
 - `src/styles/global.css` — design tokens plus the shared `.ruled` (lines drawn on scroll), `.invert` (black on hover) and `.halftone` classes.
 
 ### Design rules
@@ -77,4 +77,4 @@ White, black, grey and brown only. Normal typefaces, no pixel fonts. No vanity n
 
 ### Deployment
 
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main` (and via `workflow_dispatch`). Node 18, pnpm latest. The three `CONTENTFUL_*` repository secrets are required for the build job to succeed.
+`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main` (and via `workflow_dispatch`). Runs on bun; keep `bun-version` there in step with the local one. The three `CONTENTFUL_*` repository secrets are required for the build job to succeed.
