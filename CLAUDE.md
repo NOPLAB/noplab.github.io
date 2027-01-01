@@ -62,11 +62,12 @@ The interface is in English. Posts come from Contentful and are mostly Japanese,
 - `src/scripts/floppy.ts` — the exploded floppy disk in the hero, drawn on a canvas. Sizes are real millimetres; the dimension lines live in the same plane as the disk, so they follow when the view turns. Scrolling closes the disk.
 - `src/pages/works/[name].astro` — one page per entry in `src/data/cases.ts`. Works listed there link to their page from the index instead of GitHub. Keep the text to what the repository shows.
 - `src/components/WorkDrawing.astro` with `src/scripts/drawings.ts` — the SVG drawings of those works. The geometry and formulas are copied from the repositories (wheel angles, space vector PWM) and shared by the static drawing and its motion.
-- `src/pages/gallery.astro` — every entry of `src/data/gallery.ts`, grouped by year. Each has a 320x200 halftone PNG in `src/assets/gallery/`, plus an `.mp4` of the same name if it is a clip. Large clips are 400x250, the others 320x200; never lay them out smaller than that, because shrinking a halftone makes blotches. Entries with `top` also appear on the landing page; works can show some through `photos` in `cases.ts`.
+- `src/pages/gallery.astro` — every entry of `src/data/gallery.ts`, grouped by year, in colour. Files are plain 8:5 pictures in `src/assets/gallery-color/` (800x500 webp, 1280x800 for large ones, plus an `.mp4` of the same name for clips, with its first frame as the webp).
+- `src/components/ColorDots.astro` — turns those into fine coloured dots in the browser, matched to the screen pixels. `LEVELS` sets the number of colours.
 - `src/components/HalftoneVideo.astro` — plays a small grey clip (400x250, 15 fps, no sound) as a 1-bit halftone on a canvas. The poster must come from the first frame of the clip.
 - `src/data/profile.ts` — About text, timeline and activities. Name the university and the companies listed there, but not the lab.
 - `src/assets/icon.png` — the floppy icon in the hero, traced from `nop.png` (enlarge, blur slightly, threshold at 55%, trim). Smooth edges, not a halftone.
-- `src/assets/gallery/` — the 1-bit images and clips of the gallery. Made with ImageMagick: resize to 320x200 (400x250 for large ones), then `-colorspace Gray -normalize -ordered-dither o4x4`. Show them through a plain `<img class="halftone">`, because re-encoding blurs the dots.
+- `src/assets/gallery/` — black and white halftones, only for entries shown outside the gallery page (`top`, or `photos` in `cases.ts`). Made with ImageMagick: resize to 320x200 (400x250 for large ones), then `-colorspace Gray -normalize -ordered-dither o4x4`. Show them through a plain `<img class="halftone">`, because re-encoding blurs the dots, and never smaller than they are, because shrinking makes blotches.
 - `src/pages/blog/index.astro` — full post list; renders `SearchBar` plus a list of `BlogCard`s.
 - `src/components/SearchBar.astro` — **client-side only** title filtering, querying `#postsList .post-item`, `.blog-card-title` and `#noResults`. If you rename those, the search breaks.
 - `src/components/Header.astro` is on every page and reads `NAV` from `src/consts.ts`. Contact jumps to `#contact`, the links in `Footer.astro`, which are `EMAIL` plus the same `LINKS` as in the hero.
@@ -74,7 +75,7 @@ The interface is in English. Posts come from Contentful and are mostly Japanese,
 
 ### Design rules
 
-White, black, grey and brown only. Normal typefaces, no pixel fonts. No vanity numbers. Motion draws the content itself, never hides text, and has a finished state for reduced motion.
+White, black, grey and brown only, except for the pictures on the gallery page, which are in colour. Normal typefaces, no pixel fonts. No vanity numbers. Motion draws the content itself, never hides text, and has a finished state for reduced motion.
 
 ### Site config
 

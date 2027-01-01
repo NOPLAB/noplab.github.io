@@ -23,7 +23,7 @@ const years = [...new Set(gallery.map(({ year }) => year))];
 					<h2 class="ruled-title">{year}</h2>
 					<div class="grid">
 						{gallery.filter((item) => item.year === year).map((item) => (
-							<div class:list={{ large: item.large }}><GalleryFigure item={item} /></div>
+							<div class:list={{ large: item.large }}><GalleryFigure item={item} color /></div>
 						))}
 					</div>
 				</section>
@@ -49,7 +49,6 @@ const years = [...new Set(gallery.map(({ year }) => year))];
 		margin-top: 20px;
 	}
 
-	/* Never narrower than the 320 px of the images: shrinking a halftone turns it into blotches */
 	.grid {
 		display: grid;
 		grid-auto-flow: dense;

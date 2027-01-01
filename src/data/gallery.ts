@@ -1,5 +1,5 @@
 export interface GalleryItem {
-	/** File name in src/assets/gallery; a clip has an .mp4 beside its .png */
+	/** File name in src/assets/gallery-color; a clip has an .mp4 beside its .webp */
 	file: string;
 	year: number;
 	caption: string;
@@ -10,7 +10,7 @@ export interface GalleryItem {
 	scan?: boolean;
 	/** Shown at twice the size */
 	large?: boolean;
-	/** Also shown on the landing page, in this order */
+	/** Also shown on the landing page, in this order. Needs a black and white version in src/assets/gallery */
 	top?: number;
 }
 

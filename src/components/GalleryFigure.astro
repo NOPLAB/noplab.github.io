@@ -2,29 +2,36 @@
 import type { ImageMetadata } from 'astro';
 import type { GalleryItem } from '../data/gallery';
 import { projectUrl } from '../data/projects';
+import ColorDots from './ColorDots.astro';
 import HalftoneVideo from './HalftoneVideo.astro';
 
 interface Props {
 	item: GalleryItem;
 	/** Put the year before the caption */
 	showYear?: boolean;
+	/** Fine coloured dots instead of black and white; only the gallery page uses it */
+	color?: boolean;
 }
 
 const images = import.meta.glob<ImageMetadata>('../assets/gallery/*.png', { eager: true, import: 'default' });
 const clips = import.meta.glob<string>('../assets/gallery/*.mp4', { eager: true, query: '?url', import: 'default' });
+const colorImages = import.meta.glob<ImageMetadata>('../assets/gallery-color/*.webp', { eager: true, import: 'default' });
+const colorClips = import.meta.glob<string>('../assets/gallery-color/*.mp4', { eager: true, query: '?url', import: 'default' });
 
-const { item, showYear = false } = Astro.props;
-const image = images[`../assets/gallery/${item.file}.png`];
-const clip = clips[`../assets/gallery/${item.file}.mp4`];
+const { item, showYear = false, color = false } = Astro.props;
+const image = color ? colorImages[`../assets/gallery-color/${item.file}.webp`] : images[`../assets/gallery/${item.file}.png`];
+const clip = color ? colorClips[`../assets/gallery-color/${item.file}.mp4`] : clips[`../assets/gallery/${item.file}.mp4`];
 if (!image) throw new Error(`No image for gallery item "${item.file}"`);
 ---
 
 <figure>
 	<div class="frame">
-		{clip ? (
+		{color ? (
+			<ColorDots image={image} clip={clip} alt={item.alt} scan={item.scan} />
+		) : clip ? (
 			<HalftoneVideo src={clip} poster={image} alt={item.alt} />
 		) : (
-			<img class:list={["halftone", { scan: item.scan }]} src={image.src} width={image.width} height={image.height} alt={item.alt} loading="lazy" />
+			<img class="halftone" src={image.src} width={image.width} height={image.height} alt={item.alt} loading="lazy" />
 		)}
 	</div>
 	<figcaption class="soft">{showYear && <b>{item.year}</b>} {item.project && <a href={projectUrl(item.project)}><b>{item.project}</b></a>} {item.caption}</figcaption>
@@ -56,7 +63,7 @@ if (!image) throw new Error(`No image for gallery item "${item.file}"`);
 
 <script>
 	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		document.querySelectorAll<HTMLElement>('img.scan').forEach((img) => {
+		document.querySelectorAll<HTMLElement>('.dots.scan').forEach((img) => {
 			const frame = img.parentElement;
 			if (!frame) return;
 			const scan = img.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0)' }], {

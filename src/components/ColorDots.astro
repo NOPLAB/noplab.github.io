@@ -1,0 +1,110 @@
+---
+/**
+ * An image or clip in fine coloured dots, for the gallery page. The files are plain
+ * pictures; the dots are made in the browser to match the pixels of the screen, so
+ * they stay even at any size. Without scripts the plain picture is shown.
+ */
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	image: ImageMetadata;
+	clip?: string;
+	alt: string;
+	scan?: boolean;
+}
+
+const { image, clip, alt, scan = false } = Astro.props;
+---
+
+<div class:list={['dots', { clip, scan }]}>
+	<img src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" />
+	{clip && <video src={clip} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>}
+	<canvas aria-hidden="true"></canvas>
+	{clip && <button type="button" class="clip-button" hidden>Play</button>}
+</div>
+
+<style>
+	.dots {
+		position: relative;
+		overflow: hidden;
+	}
+
+	img {
+		width: 100%;
+	}
+
+	/* Only the dots are seen, never the plain picture first */
+	:global(.js) img {
+		opacity: 0;
+	}
+
+	canvas {
+		position: absolute;
+		top: 0;
+		left: 0;
+		image-rendering: pixelated;
+	}
+</style>
+
+<script>
+	import { runClip } from '../scripts/clip';
+
+	/** Steps per colour channel: 3 gives 27 colours */
+	const LEVELS = 3;
+	const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+	/** Output value for each of the 16 thresholds and 256 input values */
+	const TABLE = new Uint8Array(16 * 256);
+	BAYER.forEach((b, i) => {
+		for (let v = 0; v < 256; v++) {
+			const step = Math.floor((v / 255) * (LEVELS - 1) + (b + 0.5) / 16);
+			TABLE[i * 256 + v] = (Math.min(step, LEVELS - 1) / (LEVELS - 1)) * 255;
+		}
+	});
+
+	document.querySelectorAll<HTMLElement>('.dots').forEach((root) => {
+		const img = root.querySelector('img');
+		const video = root.querySelector('video');
+		const canvas = root.querySelector('canvas');
+		const button = root.querySelector('button');
+		const g = canvas?.getContext('2d', { willReadFrequently: true });
+		if (!img || !canvas || !g) return;
+
+		const draw = () => {
+			const source = video && video.readyState >= 2 ? video : img;
+			if (source === img && !img.naturalWidth) return;
+			// One dot is a whole number of screen pixels, about half a CSS pixel wide
+			const box = root.getBoundingClientRect();
+			let dot = Math.max(1, Math.round(devicePixelRatio * 0.6));
+			// Keep clips light enough to play smoothly on dense screens
+			if (video && (box.width * devicePixelRatio) / dot > 1000) dot++;
+			const w = Math.ceil((box.width * devicePixelRatio) / dot);
+			const h = Math.ceil((box.height * devicePixelRatio) / dot);
+			if (!w || !h) return;
+			if (canvas.width !== w || canvas.height !== h) {
+				canvas.width = w;
+				canvas.height = h;
+				// Exact size, cut off by the box: stretching to fit would double a row of dots
+				canvas.style.width = `${(w * dot) / devicePixelRatio}px`;
+				canvas.style.height = `${(h * dot) / devicePixelRatio}px`;
+			}
+			g.imageSmoothingQuality = 'high';
+			g.drawImage(source, 0, 0, w, h);
+			const frame = g.getImageData(0, 0, w, h);
+			const px = frame.data;
+			for (let y = 0, i = 0; y < h; y++) {
+				for (let x = 0; x < w; x++, i += 4) {
+					const t = ((y & 3) * 4 + (x & 3)) << 8;
+					px[i] = TABLE[t + px[i]];
+					px[i + 1] = TABLE[t + px[i + 1]];
+					px[i + 2] = TABLE[t + px[i + 2]];
+				}
+			}
+			g.putImageData(frame, 0, 0);
+		};
+
+		if (!img.complete) img.addEventListener('load', draw);
+		// Also runs once at the start
+		new ResizeObserver(draw).observe(root);
+		if (video && button) runClip(root, video, button, draw);
+	});
+</script>

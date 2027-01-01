@@ -20,7 +20,7 @@ const { src, poster, alt } = Astro.props;
 	<img class="halftone" src={poster.src} width={poster.width} height={poster.height} alt={alt} loading="lazy" />
 	<video src={src} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
 	<canvas class="halftone" width={poster.width} height={poster.height} aria-hidden="true"></canvas>
-	<button type="button" hidden>Play</button>
+	<button type="button" class="clip-button" hidden>Play</button>
 </div>
 
 <style>
@@ -33,39 +33,11 @@ const { src, poster, alt } = Astro.props;
 		inset: 0;
 		height: 100%;
 	}
-
-	/* Kept in the page, because some browsers stall a video that is not rendered */
-	video {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		opacity: 0;
-		pointer-events: none;
-	}
-
-	button {
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		min-width: 64px;
-		padding: 7px 12px;
-		border: 0;
-		background: var(--bg);
-		color: var(--ink);
-		font: inherit;
-		font-size: 13px;
-		font-weight: 500;
-		cursor: pointer;
-	}
-
-	button:hover,
-	button:focus-visible {
-		background: var(--ink);
-		color: #fff;
-	}
 </style>
 
 <script>
+	import { runClip } from '../scripts/clip';
+
 	// The same 4 x 4 pattern as the still images
 	const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
@@ -76,15 +48,8 @@ const { src, poster, alt } = Astro.props;
 		const g = canvas?.getContext('2d', { willReadFrequently: true });
 		if (!video || !canvas || !button || !g) return;
 		const { width, height } = canvas;
-		let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-		let visible = false;
-		let shown = -1;
-		let raf = 0;
 
-		const draw = () => {
-			raf = video.paused ? 0 : requestAnimationFrame(draw);
-			if (video.readyState < 2 || video.currentTime === shown) return;
-			shown = video.currentTime;
+		runClip(clip, video, button, () => {
 			g.drawImage(video, 0, 0, width, height);
 			const frame = g.getImageData(0, 0, width, height);
 			const px = frame.data;
@@ -97,31 +62,6 @@ const { src, poster, alt } = Astro.props;
 				px[i * 4 + 2] = on ? 255 : 25;
 			}
 			g.putImageData(frame, 0, 0);
-		};
-		const label = () => {
-			button.textContent = video.paused ? 'Play' : 'Pause';
-		};
-		const update = () => {
-			if (wanted && visible) video.play().catch(label);
-			else video.pause();
-		};
-
-		video.addEventListener('play', () => {
-			label();
-			if (!raf) raf = requestAnimationFrame(draw);
 		});
-		video.addEventListener('pause', label);
-		button.addEventListener('click', () => {
-			wanted = video.paused;
-			update();
-		});
-		button.hidden = false;
-		new IntersectionObserver(
-			([entry]) => {
-				visible = entry.isIntersecting;
-				update();
-			},
-			{ threshold: 0.3 }
-		).observe(clip);
 	});
 </script>
