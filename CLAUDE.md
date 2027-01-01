@@ -62,6 +62,7 @@ The interface is in English. Posts come from Contentful and are mostly Japanese,
 - `src/scripts/floppy.ts` — the exploded floppy disk in the hero, drawn on a canvas. Sizes are real millimetres; the dimension lines live in the same plane as the disk, so they follow when the view turns. Scrolling closes the disk.
 - `src/pages/works/[name].astro` — one page per entry in `src/data/cases.ts`. Works listed there link to their page from the index instead of GitHub. Keep the text to what the repository shows.
 - `src/components/WorkDrawing.astro` with `src/scripts/drawings.ts` — the SVG drawings of those works. The geometry and formulas are copied from the repositories (wheel angles, space vector PWM) and shared by the static drawing and its motion.
+- `src/components/HalftoneVideo.astro` — plays a small grey clip (400x250, 15 fps, no sound) as a 1-bit halftone on a canvas. The poster must come from the first frame of the clip.
 - `src/data/profile.ts` — About text, timeline and activities. Name the university and the companies listed there, but not the lab.
 - `src/assets/icon.png` — the floppy icon in the hero, traced from `nop.png` (enlarge, blur slightly, threshold at 55%, trim). Smooth edges, not a halftone.
 - `src/assets/halftone/` — 1-bit images. Made with ImageMagick: resize to 320x200 (400x250 for the large one), then `-colorspace Gray -normalize -ordered-dither o4x4`. Show them through a plain `<img class="halftone">`, because re-encoding blurs the dots.

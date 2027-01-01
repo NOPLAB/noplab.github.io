@@ -1,0 +1,127 @@
+---
+/**
+ * A short clip shown as a 1-bit halftone. The file is a small grey video and the
+ * dots are added while it plays, which keeps them sharp and the file small.
+ * It plays while in view; the button pauses it. Without scripts, or with reduced
+ * motion until the button is pressed, the poster is shown.
+ */
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	src: string;
+	poster: ImageMetadata;
+	alt: string;
+}
+
+const { src, poster, alt } = Astro.props;
+---
+
+<div class="clip">
+	<img class="halftone" src={poster.src} width={poster.width} height={poster.height} alt={alt} loading="lazy" />
+	<video src={src} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+	<canvas class="halftone" width={poster.width} height={poster.height} aria-hidden="true"></canvas>
+	<button type="button" hidden>Play</button>
+</div>
+
+<style>
+	.clip {
+		position: relative;
+	}
+
+	canvas {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+	}
+
+	/* Kept in the page, because some browsers stall a video that is not rendered */
+	video {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	button {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		min-width: 64px;
+		padding: 7px 12px;
+		border: 0;
+		background: var(--bg);
+		color: var(--ink);
+		font: inherit;
+		font-size: 13px;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	button:hover,
+	button:focus-visible {
+		background: var(--ink);
+		color: #fff;
+	}
+</style>
+
+<script>
+	// The same 4 x 4 pattern as the still images
+	const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+
+	document.querySelectorAll<HTMLElement>('.clip').forEach((clip) => {
+		const video = clip.querySelector('video');
+		const canvas = clip.querySelector('canvas');
+		const button = clip.querySelector('button');
+		const g = canvas?.getContext('2d', { willReadFrequently: true });
+		if (!video || !canvas || !button || !g) return;
+		const { width, height } = canvas;
+		let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let visible = false;
+		let shown = -1;
+		let raf = 0;
+
+		const draw = () => {
+			raf = video.paused ? 0 : requestAnimationFrame(draw);
+			if (video.readyState < 2 || video.currentTime === shown) return;
+			shown = video.currentTime;
+			g.drawImage(video, 0, 0, width, height);
+			const frame = g.getImageData(0, 0, width, height);
+			const px = frame.data;
+			for (let i = 0; i < width * height; i++) {
+				const x = i % width;
+				const y = (i / width) | 0;
+				const on = px[i * 4] > (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) * 16;
+				px[i * 4] = on ? 255 : 27;
+				px[i * 4 + 1] = on ? 255 : 26;
+				px[i * 4 + 2] = on ? 255 : 25;
+			}
+			g.putImageData(frame, 0, 0);
+		};
+		const label = () => {
+			button.textContent = video.paused ? 'Play' : 'Pause';
+		};
+		const update = () => {
+			if (wanted && visible) video.play().catch(label);
+			else video.pause();
+		};
+
+		video.addEventListener('play', () => {
+			label();
+			if (!raf) raf = requestAnimationFrame(draw);
+		});
+		video.addEventListener('pause', label);
+		button.addEventListener('click', () => {
+			wanted = video.paused;
+			update();
+		});
+		button.hidden = false;
+		new IntersectionObserver(
+			([entry]) => {
+				visible = entry.isIntersecting;
+				update();
+			},
+			{ threshold: 0.3 }
+		).observe(clip);
+	});
+</script>

@@ -1,12 +1,20 @@
 ---
 import * as contentful from 'contentful';
 import burgerchan from '../assets/halftone/burgerchan.png';
+import circuitBoard from '../assets/halftone/circuit-board.png';
+import hardDisk from '../assets/halftone/hard-disk.png';
 import lamelab from '../assets/halftone/lamelab.png';
+import motorTest from '../assets/halftone/motor-test.png';
+import pendulum from '../assets/halftone/pendulum.png';
+import piRobot from '../assets/halftone/pi-robot.png';
 import raytracing from '../assets/halftone/raytracing.png';
+import trackedVehicle from '../assets/halftone/tracked-vehicle.png';
 import icon from '../assets/icon.png';
+import pendulumClip from '../assets/pendulum.mp4';
 import BaseHead from '../components/BaseHead.astro';
 import BlogCard from '../components/BlogCard.astro';
 import Footer from '../components/Footer.astro';
+import HalftoneVideo from '../components/HalftoneVideo.astro';
 import Header from '../components/Header.astro';
 import { LINKS, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Timeline from '../components/Timeline.astro';
@@ -34,6 +42,14 @@ try {
 const sideFigures = [
 	{ name: 'burgerchan', image: burgerchan, caption: 'Sensor mount designed for a TurtleBot3', alt: 'Axonometric view of a small wheeled robot with a curved sensor mount on its front' },
 	{ name: 'lamelab', image: lamelab, caption: 'In-game view', alt: 'First-person view inside the game LameLab' },
+];
+
+const builds = [
+	{ image: circuitBoard, year: 2021, caption: 'Circuit board with my floppy on it', alt: 'Close-up of a circuit board. A smiling floppy disk and the words Made By NOP are printed beside the chip' },
+	{ image: motorTest, year: 2023, caption: 'Driving a motor, watched on an oscilloscope', alt: 'Motor and driver board on a desk, wired to an oscilloscope and a power supply' },
+	{ image: piRobot, year: 2018, caption: 'Robot with a Raspberry Pi on top', alt: 'Small robot built from perforated plates, covered in wires' },
+	{ image: trackedVehicle, year: 2018, caption: 'Tracked vehicle, controlled from a tablet', alt: 'Toy-sized tracked vehicle wired to a breadboard, with a tablet in front' },
+	{ image: hardDisk, year: 2019, caption: 'Hard disk, opened up', alt: 'Open hard disk with its platter showing, next to a soldering iron' },
 ];
 ---
 
@@ -102,6 +118,24 @@ const sideFigures = [
 					))}
 				</div>
 			</div>
+
+			<section class="ruled builds">
+				<h2 class="ruled-title">Earlier builds</h2>
+				<div class="builds-grid">
+					<div class="figure wide">
+						<div class="frame">
+							<HalftoneVideo src={pendulumClip} poster={pendulum} alt="Two-wheeled robot with a small screen for a face, standing upright by itself" />
+						</div>
+						<a href={projectUrl('M5StackInvertedPendulumV2.2')} class="soft"><b>2023</b> Inverted pendulum, balancing on two wheels</a>
+					</div>
+					{builds.map(({ image, year, caption, alt }) => (
+						<div class="figure">
+							<span class="frame"><img class="halftone" src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" /></span>
+							<span class="soft"><b>{year}</b> {caption}</span>
+						</div>
+					))}
+				</div>
+			</section>
 
 			<section class="ruled about" id="about">
 				<h2 class="ruled-title">About</h2>
@@ -288,8 +322,10 @@ const sideFigures = [
 		color: var(--ink);
 	}
 
-	.figure:hover b,
-	.figure:focus-visible b {
+	a.figure:hover b,
+	a.figure:focus-visible b,
+	.figure a:hover b,
+	.figure a:focus-visible b {
 		color: var(--brown);
 	}
 
@@ -298,6 +334,24 @@ const sideFigures = [
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 32px;
 		margin: 40px 0 88px;
+	}
+
+	.builds {
+		margin-bottom: 52px;
+	}
+
+	/* The clip takes two columns and two rows, on the right to mirror the figures above */
+	.builds-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 22px 32px;
+		align-items: start;
+		padding: 18px 0 0 10px;
+	}
+
+	.wide {
+		grid-row: 1 / 3;
+		grid-column: 2 / 4;
 	}
 
 	.about {
@@ -375,7 +429,13 @@ const sideFigures = [
 			padding: 12px 10px;
 		}
 
+		.wide {
+			grid-row: auto;
+			grid-column: auto;
+		}
+
 		.works,
+		.builds-grid,
 		.cases,
 		.last,
 		.figures {
