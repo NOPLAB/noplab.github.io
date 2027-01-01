@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import BlogCard from '../components/BlogCard.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
+import { featured, projectUrl, works } from '../data/projects';
 import * as contentful from 'contentful';
 
 // Contentfulクライアントの設定
@@ -26,51 +27,6 @@ try {
 } catch (error) {
 	console.error('ブログ記事の取得に失敗しました:', error);
 }
-
-const projects = [
-	{
-		name: "simple-risc-v",
-		description: "Rustで書かれたシンプルなRISC-Vエミュレータ",
-		language: "Rust",
-		stars: 2,
-		url: "https://github.com/NOPLAB/simple-risc-v"
-	},
-	{
-		name: "rust-othello",
-		description: "Rustで作られたオセロゲーム",
-		language: "Rust",
-		stars: 2,
-		url: "https://github.com/NOPLAB/rust-othello"
-	},
-	{
-		name: "raytracing",
-		description: "Rustで実装したレイトレーシングエンジン",
-		language: "Rust",
-		stars: 1,
-		url: "https://github.com/NOPLAB/raytracing"
-	},
-	{
-		name: "sikios",
-		description: "Rustを使ったOS開発プロジェクト",
-		language: "Rust",
-		stars: 1,
-		url: "https://github.com/NOPLAB/sikios"
-	},
-	{
-		name: "M5StackInvertedPendulumV2.2",
-		description: "M5Stackを使った倒立振子制御システム",
-		language: "C++",
-		stars: 1,
-		url: "https://github.com/NOPLAB/M5StackInvertedPendulumV2.2"
-	},
-	{
-		name: "robocup-rl",
-		description: "RoboCup用強化学習プロジェクト",
-		language: "Python",
-		stars: 1,
-		url: "https://github.com/NOPLAB/robocup-rl"
-	}
-];
 ---
 
 <!doctype html>
@@ -105,23 +61,6 @@ const projects = [
 						<AvatarDraw />
 					</div>
 				</div>
-
-				<div class="wrap">
-					<dl class="stats" data-reveal style="--reveal-delay: 0.24s">
-						<div class="stat">
-							<dt class="stat-label">Projects</dt>
-							<dd class="stat-number">60</dd>
-						</div>
-						<div class="stat">
-							<dt class="stat-label">Followers</dt>
-							<dd class="stat-number">35</dd>
-						</div>
-						<div class="stat">
-							<dt class="stat-label">X Followers</dt>
-							<dd class="stat-number">2.6K</dd>
-						</div>
-					</dl>
-				</div>
 			</section>
 
 			<!-- Featured Projects Section -->
@@ -134,21 +73,15 @@ const projects = [
 						</a>
 					</div>
 					<div class="projects-grid">
-						{projects.map((project, i) => (
+						{featured.map((project, i) => (
 							<a
-								href={project.url}
+								href={projectUrl(project.name)}
 								target="_blank"
 								class="project-card"
 								data-reveal
 								style={`--reveal-delay: ${(i % 3) * 0.06}s`}
 							>
-								<div class="project-header">
-									<h3 class="project-name">{project.name}</h3>
-									<span class="stars">
-										<svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.2l6.6-.9z"/></svg>
-										{project.stars}<span class="sr-only"> stars</span>
-									</span>
-								</div>
+								<h3 class="project-name">{project.name}</h3>
 								<p class="project-description">{project.description}</p>
 								<div class="project-footer">
 									<span class="language">
@@ -160,6 +93,31 @@ const projects = [
 							</a>
 						))}
 					</div>
+				</div>
+			</section>
+
+			<!-- Everything else, by field -->
+			<section class="section">
+				<div class="wrap">
+					<div class="section-head" data-reveal>
+						<h2 class="section-title">More Works</h2>
+					</div>
+					{works.map(({ field, items }) => (
+						<div class="works-group" data-reveal>
+							<h3 class="works-field">{field}</h3>
+							<ul class="works-list">
+								{items.map((item) => (
+									<li>
+										<a href={projectUrl(item.name)} target="_blank" class="work">
+											<span class="work-name">{item.name}</span>
+											<span class="work-description">{item.description}</span>
+											<span class="work-language">{item.language}</span>
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					))}
 				</div>
 			</section>
 
@@ -228,17 +186,9 @@ const projects = [
 </html>
 <style>
 	/* ===== Hero =====
-	   Sized to the viewport minus the header so the intro and the stats row
-	   land in the first screen; it still grows if the content needs more. */
+	   Kept short so the projects start in the first screen. */
 	.hero {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		/* Capped so the hero doesn't turn into a field of empty space on tall
-		   or very large displays */
-		min-height: min(calc(100vh - var(--header-h)), 46rem);
-		min-height: min(calc(100svh - var(--header-h)), 46rem);
-		padding: clamp(1.5rem, 5vh, 3.5rem) 0 clamp(1.25rem, 4vh, 2.5rem);
+		padding: clamp(2rem, 7vh, 4.5rem) 0 clamp(1.5rem, 5vh, 3rem);
 	}
 
 	.hero-inner {
@@ -343,38 +293,6 @@ const projects = [
 		margin-inline: auto;
 	}
 
-	/* ===== Stats ===== */
-	.stats {
-		display: flex;
-		gap: 2.6rem;
-		flex-wrap: wrap;
-		margin: clamp(1.6rem, 4.5vh, 3rem) 0 0;
-		padding-top: clamp(1.1rem, 2vh, 1.5rem);
-		border-top: 1px solid var(--border);
-	}
-
-	/* Reversed so the number reads first while the markup keeps the dt → dd order */
-	.stat {
-		display: flex;
-		flex-direction: column-reverse;
-	}
-
-	.stat-number {
-		display: block;
-		margin: 0;
-		font-size: 1.6rem;
-		font-weight: 700;
-		line-height: 1.2;
-		letter-spacing: -0.02em;
-		font-feature-settings: 'tnum';
-	}
-
-	.stat-label {
-		font-size: 0.78rem;
-		color: var(--muted);
-		letter-spacing: 0.04em;
-	}
-
 	/* ===== Sections ===== */
 	.section {
 		padding: 2.6rem 0;
@@ -433,39 +351,14 @@ const projects = [
 		box-shadow: var(--shadow-md);
 	}
 
-	.project-header {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		margin-bottom: 0.45rem;
-		gap: 0.8rem;
-	}
-
 	.project-name {
 		font-size: 1rem;
 		color: var(--text);
-		margin: 0;
+		margin: 0 0 0.45rem;
 		word-break: break-word;
 		font-weight: 700;
 		letter-spacing: -0.005em;
 		line-height: 1.5;
-	}
-
-	.stars {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		flex-shrink: 0;
-		font-size: 0.78rem;
-		font-weight: 500;
-		color: var(--muted);
-		white-space: nowrap;
-	}
-
-	.star-icon {
-		width: 0.75rem;
-		height: 0.75rem;
-		fill: #d9ac57;
 	}
 
 	.project-description {
@@ -533,6 +426,56 @@ const projects = [
 		transform: translateX(3px);
 	}
 
+	/* ===== More works ===== */
+	.works-group {
+		display: grid;
+		grid-template-columns: 9rem 1fr;
+		gap: 0 2rem;
+		padding: 1.1rem 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.works-field {
+		margin: 0;
+		padding: 0.45rem 0;
+		font-size: 0.88rem;
+		line-height: 1.7;
+		letter-spacing: 0;
+	}
+
+	.works-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.work {
+		display: grid;
+		grid-template-columns: 15.5rem 1fr auto;
+		align-items: baseline;
+		gap: 0 1.2rem;
+		padding: 0.45rem 0;
+		font-size: 0.88rem;
+		line-height: 1.7;
+		color: var(--sub-text);
+	}
+
+	.work-name {
+		font-weight: 700;
+		color: var(--text);
+		overflow-wrap: anywhere;
+		transition: color var(--dur) var(--ease);
+	}
+
+	.work:hover .work-name {
+		color: var(--accent-strong);
+	}
+
+	.work-language {
+		font-size: 0.78rem;
+		color: var(--muted);
+	}
+
 	/* ===== Skills ===== */
 	.skills-grid {
 		display: grid;
@@ -588,30 +531,6 @@ const projects = [
 
 	/* ===== Responsive ===== */
 
-	/* Short viewports: tighten the hero so the stats row still makes the fold */
-	@media (max-height: 720px) {
-		.hero {
-			padding: clamp(1rem, 4vh, 2.5rem) 0 clamp(1rem, 3vh, 2rem);
-		}
-
-		.eyebrow {
-			margin-bottom: 0.7rem;
-		}
-
-		.hero-title {
-			margin-bottom: 0.6rem;
-		}
-
-		.hero-description {
-			margin-bottom: 1.4rem;
-		}
-
-		.stats {
-			margin-top: clamp(1.1rem, 3.5vh, 3rem);
-			padding-top: clamp(0.9rem, 1.8vh, 1.5rem);
-		}
-	}
-
 	@media (max-width: 768px) {
 		.hero-inner {
 			gap: clamp(1.2rem, 3vh, 2rem);
@@ -622,11 +541,21 @@ const projects = [
 		}
 
 		.hero-portrait {
+			width: 9rem;
 			margin-inline: 0;
 		}
 
-		.stats {
-			gap: 2rem;
+		.works-group {
+			grid-template-columns: 1fr;
+		}
+
+		.work {
+			grid-template-columns: 1fr auto;
+		}
+
+		.work-description {
+			grid-column: 1 / -1;
+			grid-row: 2;
 		}
 
 		.section {
