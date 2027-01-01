@@ -1,32 +1,35 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import AvatarDraw from '../components/AvatarDraw.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import BlogCard from '../components/BlogCard.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-
-import { featured, projectUrl, works } from '../data/projects';
 import * as contentful from 'contentful';
+import burgerchan from '../assets/halftone/burgerchan.png';
+import lamelab from '../assets/halftone/lamelab.png';
+import nop from '../assets/halftone/nop.png';
+import raytracing from '../assets/halftone/raytracing.png';
+import BaseHead from '../components/BaseHead.astro';
+import BlogCard from '../components/BlogCard.astro';
+import Footer from '../components/Footer.astro';
+import { LINKS, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { projectUrl, works } from '../data/projects';
 
-// Contentfulクライアントの設定
 const client = contentful.createClient({
 	space: import.meta.env.CONTENTFUL_SPACE,
 	accessToken: import.meta.env.CONTENTFUL_ACCESSTOKEN,
-	environment: import.meta.env.CONTENTFUL_ENVIROMENT
+	environment: import.meta.env.CONTENTFUL_ENVIROMENT,
 });
 
-// 最新のブログ記事を取得（最大3件）
-let latestPosts: any[] = [];
+let latestPosts: Awaited<ReturnType<typeof client.getEntries>>['items'] = [];
 try {
 	const entries = await client.getEntries();
-	const items = entries.items;
-	latestPosts = items
-		.sort((a, b) => new Date(b.sys.updatedAt).valueOf() - new Date(a.sys.updatedAt).valueOf())
+	latestPosts = entries.items
+		.sort((a, b) => new Date(b.sys.createdAt).valueOf() - new Date(a.sys.createdAt).valueOf())
 		.slice(0, 3);
 } catch (error) {
-	console.error('ブログ記事の取得に失敗しました:', error);
+	console.error('Failed to fetch blog posts:', error);
 }
+
+const sideFigures = [
+	{ name: 'burgerchan', image: burgerchan, caption: 'Sensor mount designed for a TurtleBot3', alt: 'Axonometric view of a small wheeled robot with a curved sensor mount on its front' },
+	{ name: 'lamelab', image: lamelab, caption: 'In-game view', alt: 'First-person view inside the game LameLab' },
+];
 ---
 
 <!doctype html>
@@ -35,539 +38,245 @@ try {
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
-		<Header />
+		<header id="hero">
+			<div>
+				<img class="disk halftone" src={nop.src} width="144" height="144" alt="" />
+				<h1>nop</h1>
+				<p class="intro">{SITE_DESCRIPTION}</p>
+				<nav aria-label="Main">
+					{LINKS.map(({ label, href }) => <a href={href} class="invert">{label}</a>)}
+				</nav>
+			</div>
+			<canvas id="floppy" role="img" aria-label="Exploded drawing of a 3.5-inch floppy disk, 90 by 94 millimetres"></canvas>
+		</header>
+
 		<main>
-			<!-- Hero Section -->
-			<section class="hero">
-				<div class="wrap hero-inner">
-					<div class="hero-text">
-						<p class="eyebrow" data-reveal>
-							<span class="eyebrow-dot" aria-hidden="true"></span>
-							System Developer &amp; Computer Science Enthusiast
-						</p>
-						<h1 class="hero-title" data-reveal style="--reveal-delay: 0.06s">
-							Hi! I'm <span class="hero-name">nop</span>
-						</h1>
-						<p class="hero-description" data-reveal style="--reveal-delay: 0.12s">
-							Rustを中心とした低レベルプログラミングとハードウェア開発に興味があります。
-						</p>
-						<div class="hero-links" data-reveal style="--reveal-delay: 0.18s">
-							<a href="https://github.com/NOPLAB" target="_blank" class="btn btn-primary">GitHub</a>
-							<a href="https://x.com/nopp_dev" target="_blank" class="btn">X</a>
-							<a href="/blog" class="btn">Blog</a>
-						</div>
-					</div>
-					<div class="hero-portrait">
-						<AvatarDraw />
-					</div>
-				</div>
-			</section>
+			<div class="works">
+				{works.map(({ field, items }) => (
+					<section class="ruled">
+						<h2 class="ruled-title">{field}</h2>
+						<ul>
+							{items.map(({ name, description, language, year }) => (
+								<li>
+									<a href={projectUrl(name)} class="work invert">
+										<b>{name}</b>
+										<span class="soft">{language}, {year}</span>
+										<span class="soft description">{description}</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				))}
+			</div>
 
-			<!-- Featured Projects Section -->
-			<section class="section">
-				<div class="wrap">
-					<div class="section-head" data-reveal>
-						<h2 class="section-title">Featured Projects</h2>
-						<a href="https://github.com/NOPLAB" target="_blank" class="section-link">
-							GitHub <span aria-hidden="true">→</span>
+			<div class="figures">
+				<a href={projectUrl('raytracing')} class="figure">
+					<span class="frame"><img id="render" class="halftone" src={raytracing.src} width={raytracing.width} height={raytracing.height} alt="A sphere resting on a horizon" /></span>
+					<span class="soft"><b>raytracing</b> Rendered by my ray tracer</span>
+				</a>
+				<div>
+					{sideFigures.map(({ name, image, caption, alt }) => (
+						<a href={projectUrl(name)} class="figure">
+							<span class="frame"><img class="halftone" src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" /></span>
+							<span class="soft"><b>{name}</b> {caption}</span>
 						</a>
-					</div>
-					<div class="projects-grid">
-						{featured.map((project, i) => (
-							<a
-								href={projectUrl(project.name)}
-								target="_blank"
-								class="project-card"
-								data-reveal
-								style={`--reveal-delay: ${(i % 3) * 0.06}s`}
-							>
-								<h3 class="project-name">{project.name}</h3>
-								<p class="project-description">{project.description}</p>
-								<div class="project-footer">
-									<span class="language">
-										<span class="language-dot" data-language={project.language.toLowerCase()} aria-hidden="true"></span>
-										{project.language}
-									</span>
-									<span class="project-arrow" aria-hidden="true">→</span>
-								</div>
-							</a>
-						))}
-					</div>
-				</div>
-			</section>
-
-			<!-- Everything else, by field -->
-			<section class="section">
-				<div class="wrap">
-					<div class="section-head" data-reveal>
-						<h2 class="section-title">More Works</h2>
-					</div>
-					{works.map(({ field, items }) => (
-						<div class="works-group" data-reveal>
-							<h3 class="works-field">{field}</h3>
-							<ul class="works-list">
-								{items.map((item) => (
-									<li>
-										<a href={projectUrl(item.name)} target="_blank" class="work">
-											<span class="work-name">{item.name}</span>
-											<span class="work-description">{item.description}</span>
-											<span class="work-language">{item.language}</span>
-										</a>
-									</li>
-								))}
-							</ul>
-						</div>
 					))}
 				</div>
-			</section>
+			</div>
 
-			<!-- Skills Section -->
-			<section class="section">
-				<div class="wrap">
-					<div class="section-head" data-reveal>
-						<h2 class="section-title">Tech Stack</h2>
-					</div>
-					<div class="skills-grid" data-reveal>
-						<div class="skill-category">
-							<h3 class="skill-heading">Languages</h3>
-							<div class="skill-tags">
-								<span class="skill-tag">Rust</span>
-								<span class="skill-tag">C</span>
-								<span class="skill-tag">C++</span>
-								<span class="skill-tag">Python</span>
-								<span class="skill-tag">TypeScript</span>
-								<span class="skill-tag">MATLAB</span>
-								<span class="skill-tag">Lua</span>
-								<span class="skill-tag">TeX</span>
-							</div>
-						</div>
-						<div class="skill-category">
-							<h3 class="skill-heading">Specialties</h3>
-							<div class="skill-tags">
-								<span class="skill-tag">Systems Programming</span>
-								<span class="skill-tag">Control Systems</span>
-								<span class="skill-tag">Robotics</span>
-								<span class="skill-tag">Emulators</span>
-								<span class="skill-tag">Ray Tracing</span>
-								<span class="skill-tag">OS Development</span>
-								<span class="skill-tag">Machine Design</span>
-								<span class="skill-tag">Hardware Development</span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- Latest Blog Posts Section -->
-			<section class="section">
-				<div class="wrap">
-					<div class="section-head" data-reveal>
-						<h2 class="section-title">Latest Blog Posts</h2>
-						<a href="/blog" class="section-link">
-							すべての記事 <span aria-hidden="true">→</span>
-						</a>
-					</div>
-					{latestPosts.length > 0 ? (
-						<div class="blog-posts">
-							{latestPosts.map((post, i) => (
-								<div data-reveal style={`--reveal-delay: ${i * 0.06}s`}>
-									<BlogCard post={post} />
-								</div>
-							))}
-						</div>
-					) : (
-						<p class="blog-no-posts" data-reveal>ブログ記事はまだありません。</p>
-					)}
-				</div>
+			<section class="ruled blog">
+				<h2 class="ruled-title">Blog</h2>
+				<ul>
+					{latestPosts.map((post) => <li><BlogCard post={post} /></li>)}
+				</ul>
+				{latestPosts.length === 0 && <p class="soft empty">No posts yet.</p>}
 			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<script>
+	import { mountFloppy } from '../scripts/floppy';
+
+	const canvas = document.querySelector<HTMLCanvasElement>('#floppy');
+	const hero = document.querySelector<HTMLElement>('#hero');
+	if (canvas && hero) mountFloppy(canvas, hero);
+
+	// The rendered image appears row by row, the way the ray tracer fills it in
+	const render = document.querySelector<HTMLElement>('#render');
+	if (render && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const scan = render.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0)' }], {
+			duration: 2600,
+			easing: 'steps(125)',
+			fill: 'backwards',
+		});
+		scan.pause();
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (!entry.isIntersecting) return;
+				observer.disconnect();
+				scan.play();
+				render.closest('a')?.addEventListener('pointerenter', () => {
+					if (scan.playState === 'finished') scan.play();
+				});
+			},
+			{ threshold: 0.25 }
+		);
+		// Watch the frame: the image itself is clipped away until it starts
+		if (render.parentElement) observer.observe(render.parentElement);
+	}
+</script>
+
 <style>
-	/* ===== Hero =====
-	   Kept short so the projects start in the first screen. */
-	.hero {
-		padding: clamp(2rem, 7vh, 4.5rem) 0 clamp(1.5rem, 5vh, 3rem);
-	}
-
-	.hero-inner {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 3rem;
-		flex-wrap: wrap-reverse;
-	}
-
-	.hero-text {
-		flex: 1 1 24rem;
-		max-width: 34rem;
-	}
-
-	.eyebrow {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.5rem;
-		margin: 0 0 1rem;
-		font-size: 0.78rem;
-		font-weight: 500;
-		line-height: 1.6;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--muted);
-	}
-
-	/* Nudged to sit on the middle of the first line even when the label wraps */
-	.eyebrow-dot {
-		flex-shrink: 0;
-		width: 0.4rem;
-		height: 0.4rem;
-		margin-top: 0.55em;
-		border-radius: var(--r-full);
-		background: var(--accent);
-	}
-
-	.hero-title {
-		font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3rem);
-		font-weight: 700;
-		letter-spacing: -0.02em;
-		line-height: 1.25;
-		margin-bottom: 0.9rem;
-	}
-
-	.hero-name {
-		color: var(--accent-strong);
-	}
-
-	.hero-description {
-		font-size: 1rem;
-		color: var(--sub-text);
-		line-height: 1.9;
-		margin-bottom: 2rem;
-		max-width: 30em;
-	}
-
-	.hero-links {
-		display: flex;
-		gap: 0.6rem;
-		flex-wrap: wrap;
-	}
-
-	.btn {
-		padding: 0.6rem 1.4rem;
-		background: var(--card-bg);
-		color: var(--text);
-		text-decoration: none;
-		border: 1px solid var(--border-strong);
-		border-radius: var(--r-full);
-		font-weight: 500;
-		font-size: 0.9rem;
-		transition:
-			background var(--dur) var(--ease),
-			border-color var(--dur) var(--ease),
-			color var(--dur) var(--ease);
-	}
-
-	.btn:hover {
-		background: var(--bg-tint);
-		border-color: var(--border-strong);
-		color: var(--text);
-	}
-
-	.btn-primary {
-		background: var(--accent);
-		border-color: var(--accent);
-		color: #fff;
-	}
-
-	.btn-primary:hover {
-		background: var(--accent-strong);
-		border-color: var(--accent-strong);
-		color: #fff;
-	}
-
-	/* ===== Portrait ===== */
-	.hero-portrait {
-		flex: 0 0 auto;
-		width: clamp(10rem, 20vw, 14rem);
-		margin-inline: auto;
-	}
-
-	/* ===== Sections ===== */
-	.section {
-		padding: 2.6rem 0;
-	}
-
-	.section-link {
-		flex-shrink: 0;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.3rem;
-		font-size: 0.85rem;
-		font-weight: 500;
-		color: var(--sub-text);
-		text-decoration: none;
-		transition: color var(--dur) var(--ease);
-	}
-
-	.section-link span {
-		display: inline-block;
-		transition: transform var(--dur) var(--ease);
-	}
-
-	.section-link:hover {
-		color: var(--accent-strong);
-	}
-
-	.section-link:hover span {
-		transform: translateX(3px);
-	}
-
-	/* ===== Projects ===== */
-	.projects-grid {
+	header {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-		gap: 0.9rem;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		align-items: center;
+		min-height: min(680px, 92vh);
 	}
 
-	.project-card {
-		display: flex;
-		flex-direction: column;
-		background: var(--card-bg);
-		border: 1px solid var(--border);
-		border-radius: var(--r-lg);
-		padding: 1.4rem 1.5rem 1.2rem;
-		color: inherit;
-		text-decoration: none;
-		transition:
-			transform var(--dur) var(--ease),
-			border-color var(--dur) var(--ease),
-			box-shadow var(--dur) var(--ease);
+	.disk {
+		width: 144px;
+		height: 144px;
+		margin: 0 0 28px -12px;
 	}
 
-	.project-card:hover {
-		transform: translateY(-2px);
-		border-color: var(--border-strong);
-		box-shadow: var(--shadow-md);
+	h1 {
+		margin-bottom: 22px;
+		font-size: 56px;
+		line-height: 1;
+		letter-spacing: -0.03em;
 	}
 
-	.project-name {
-		font-size: 1rem;
-		color: var(--text);
-		margin: 0 0 0.45rem;
-		word-break: break-word;
-		font-weight: 700;
-		letter-spacing: -0.005em;
-		line-height: 1.5;
-	}
-
-	.project-description {
-		font-size: 0.88rem;
-		color: var(--sub-text);
+	.intro {
+		max-width: 27em;
+		font-size: 16px;
 		line-height: 1.75;
-		margin: 0 0 1.3rem;
+		text-wrap: pretty;
 	}
 
-	.project-footer {
+	nav {
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.8rem;
-		margin-top: auto;
+		gap: 4px;
+		margin: 22px 0 0 -10px;
 	}
 
-	.language {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		font-size: 0.78rem;
+	nav a {
+		padding: 9px 10px;
 		font-weight: 500;
-		color: var(--sub-text);
 	}
 
-	/* One small dot of language color — cheaper than a full colored pill */
-	.language-dot {
-		width: 0.5rem;
-		height: 0.5rem;
-		border-radius: var(--r-full);
-		background: var(--muted);
+	#floppy {
+		width: 100%;
+		height: min(640px, 86vh);
 	}
 
-	.language-dot[data-language='rust'] {
-		background: #c9603f;
-	}
-
-	.language-dot[data-language='python'] {
-		background: #4b82b0;
-	}
-
-	.language-dot[data-language='c++'] {
-		background: #6a8fbf;
-	}
-
-	.language-dot[data-language='c'] {
-		background: #8d8d8d;
-	}
-
-	.language-dot[data-language='lua'] {
-		background: #5b5ba8;
-	}
-
-	.project-arrow {
-		font-size: 0.9rem;
-		color: var(--muted);
-		transition:
-			transform var(--dur) var(--ease),
-			color var(--dur) var(--ease);
-	}
-
-	.project-card:hover .project-arrow {
-		color: var(--accent-strong);
-		transform: translateX(3px);
-	}
-
-	/* ===== More works ===== */
-	.works-group {
+	.works {
 		display: grid;
-		grid-template-columns: 9rem 1fr;
-		gap: 0 2rem;
-		padding: 1.1rem 0;
-		border-top: 1px solid var(--border);
-	}
-
-	.works-field {
-		margin: 0;
-		padding: 0.45rem 0;
-		font-size: 0.88rem;
-		line-height: 1.7;
-		letter-spacing: 0;
-	}
-
-	.works-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		margin-top: 40px;
 	}
 
 	.work {
 		display: grid;
-		grid-template-columns: 15.5rem 1fr auto;
+		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: baseline;
-		gap: 0 1.2rem;
-		padding: 0.45rem 0;
-		font-size: 0.88rem;
-		line-height: 1.7;
-		color: var(--sub-text);
+		gap: 0 12px;
+		padding: 9px 10px;
 	}
 
-	.work-name {
-		font-weight: 700;
-		color: var(--text);
+	.work b {
 		overflow-wrap: anywhere;
-		transition: color var(--dur) var(--ease);
 	}
 
-	.work:hover .work-name {
-		color: var(--accent-strong);
+	.description {
+		grid-column: 1 / -1;
 	}
 
-	.work-language {
-		font-size: 0.78rem;
-		color: var(--muted);
-	}
-
-	/* ===== Skills ===== */
-	.skills-grid {
+	.figures {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
-		gap: 2.2rem;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+		gap: 32px;
+		align-items: start;
+		margin: 72px 0 88px;
 	}
 
-	.skill-heading {
-		color: var(--muted);
-		margin-bottom: 0.9rem;
-		font-size: 0.78rem;
-		font-weight: 500;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+	.figures > div {
+		display: grid;
+		gap: 22px;
 	}
 
-	.skill-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.45rem;
+	.figure,
+	.frame {
+		display: block;
 	}
 
-	.skill-tag {
-		padding: 0.38rem 0.9rem;
-		background: var(--bg-tint);
-		color: var(--sub-text);
-		border-radius: var(--r-full);
-		font-weight: 500;
-		font-size: 0.83rem;
-		cursor: default;
-		transition:
-			background var(--dur) var(--ease),
-			color var(--dur) var(--ease);
+	.frame {
+		border: 1px solid var(--ink);
 	}
 
-	.skill-tag:hover {
-		background: var(--accent-soft);
-		color: var(--accent-strong);
+	.figure > .soft {
+		display: block;
+		padding-top: 8px;
 	}
 
-	/* ===== Blog ===== */
-	.blog-posts {
-		display: flex;
-		flex-direction: column;
-		gap: 0.6rem;
+	.figure b {
+		margin-right: 6px;
+		color: var(--ink);
 	}
 
-	.blog-no-posts {
-		margin: 0;
-		color: var(--sub-text);
-		font-size: 0.92rem;
+	.figure:hover b,
+	.figure:focus-visible b {
+		color: var(--brown);
 	}
 
-	/* ===== Responsive ===== */
+	.blog {
+		max-width: 860px;
+	}
 
-	@media (max-width: 768px) {
-		.hero-inner {
-			gap: clamp(1.2rem, 3vh, 2rem);
+	.empty {
+		padding: 11px 10px;
+	}
+
+	@media (max-width: 800px) {
+		header {
+			grid-template-columns: minmax(0, 1fr);
+			min-height: 0;
+			padding-top: 40px;
 		}
 
-		.hero-text {
-			flex: 1 1 auto;
+		#floppy {
+			height: 118vw;
+			margin-top: 8px;
 		}
 
-		.hero-portrait {
-			width: 9rem;
-			margin-inline: 0;
+		.disk {
+			width: 112px;
+			height: 112px;
+			margin-bottom: 20px;
 		}
 
-		.works-group {
-			grid-template-columns: 1fr;
+		h1 {
+			font-size: 46px;
+		}
+
+		nav a {
+			padding: 12px 10px;
+		}
+
+		.works,
+		.figures {
+			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.work {
-			grid-template-columns: 1fr auto;
+			padding: 11px 10px;
 		}
 
-		.work-description {
-			grid-column: 1 / -1;
-			grid-row: 2;
-		}
-
-		.section {
-			padding: 2.4rem 0;
-		}
-
-		.projects-grid {
-			grid-template-columns: 1fr;
-		}
-
-		.skills-grid {
-			gap: 1.8rem;
+		.figures {
+			margin: 32px 0 56px;
 		}
 	}
 </style>

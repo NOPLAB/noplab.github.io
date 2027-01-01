@@ -3,72 +3,42 @@ export interface Project {
 	name: string;
 	description: string;
 	language: string;
+	/** Year the repository was created */
+	year: number;
 }
 
 export const projectUrl = (name: string) => `https://github.com/NOPLAB/${name}`;
 
-/** Shown as cards at the top of the page, in this order. */
-export const featured: Project[] = [
-	{
-		name: 'rvln',
-		description: '「あそこまで行って」のような言葉の指示でロボットを走らせる、ROS 2 の Vision-Language Navigation。',
-		language: 'Python',
-	},
-	{
-		name: 'crane_x7_vla',
-		description: 'ロボットアーム CRANE-X7 を VLA で動かす。データ収集から学習、実機の制御まで。',
-		language: 'Python',
-	},
-	{
-		name: 'value_iteration3',
-		description: '価値反復でゴールまでの動きを計算する ROS 2 プランナー。ソルバーは Rust、FPGA 実装もあります。',
-		language: 'Rust',
-	},
-	{
-		name: 'g4-driver',
-		description: 'STSPIN32G4 を使ったブラシレスモータードライバー。FOC 制御のシミュレーターも自作。',
-		language: 'Rust',
-	},
-	{
-		name: 'inventor-on-linux',
-		description: 'Autodesk Inventor 2027 を Linux で動かすための Wine パッチと Nix パッケージ。',
-		language: 'Shell',
-	},
-	{
-		name: 'simple-risc-v',
-		description: 'Rust で書いた、読みやすさ重視の RISC-V (RV32I) エミュレーター。',
-		language: 'Rust',
-	},
-];
-
-/** The rest, grouped by field. */
+/** One column each on the landing page, in this order. */
 export const works: { field: string; items: Project[] }[] = [
 	{
-		field: 'ロボット',
+		field: 'Robots',
 		items: [
-			{ name: 'usim', description: 'Gazebo や Isaac Sim、MuJoCo をまとめて扱えるロボットシミュレーター', language: 'Python' },
-			{ name: 'emcl3d', description: '3D 点群地図の上で位置と姿勢を推定する ROS 2 パッケージ', language: 'C++' },
-			{ name: 'vq_map_server', description: '2D / 3D の地図を圧縮したまま配信、参照できる地図サーバー', language: 'C++' },
-			{ name: 'nv1', description: 'RoboCup ライトウェイトリーグのチーム Avance のロボット', language: 'Rust' },
-			{ name: 'robocup-rl', description: 'RoboCup 用の強化学習プロジェクト', language: 'Python' },
-			{ name: 'M5StackInvertedPendulumV2.2', description: 'M5Stack を使った倒立振子', language: 'C++' },
+			{ name: 'rvln', description: 'Drives a robot by natural language instructions', language: 'Python', year: 2026 },
+			{ name: 'usim', description: 'One simulator interface over several physics engines', language: 'Python', year: 2026 },
+			{ name: 'value_iteration3', description: 'Motion planner that solves the way to the goal by value iteration', language: 'Rust', year: 2026 },
+			{ name: 'emcl3d', description: 'Localization on a 3D point cloud map', language: 'C++', year: 2026 },
+			{ name: 'vq_map_server', description: '2D and 3D maps that stay compressed while in use', language: 'C++', year: 2026 },
+			{ name: 'crane_x7_vla', description: 'Moves a robot arm with a vision-language-action model', language: 'Python', year: 2025 },
+			{ name: 'nv1', description: 'Robot for the RoboCup lightweight league', language: 'Rust', year: 2025 },
 		],
 	},
 	{
-		field: '低レイヤー・CG',
+		field: 'Electronics and low level',
 		items: [
-			{ name: 'sikios', description: 'Rust で作る OS', language: 'Rust' },
-			{ name: 'raytracing', description: 'Rust で実装したレイトレーサー', language: 'Rust' },
-			{ name: 'rk', description: 'Rust 製の 3D CAD エディター', language: 'Rust' },
+			{ name: 'g4-driver', description: 'Brushless motor driver', language: 'Rust', year: 2025 },
+			{ name: 'simple-risc-v', description: 'RISC-V emulator written to be easy to read', language: 'Rust', year: 2023 },
+			{ name: 'sikios', description: 'A small operating system', language: 'Rust', year: 2023 },
 		],
 	},
 	{
-		field: 'アプリ・ゲーム',
+		field: 'Tools, graphics and play',
 		items: [
-			{ name: 'tab-relay', description: '別の PC の Firefox に、開いていたウィンドウを引き継ぐ', language: 'JavaScript' },
-			{ name: 'pdf4you', description: 'Slack / Discord に貼った論文 PDF を翻訳、要約する Bot', language: 'Python' },
-			{ name: 'lamelab', description: 'Unity1Week で作った FPS ゲーム', language: 'Unity' },
-			{ name: 'rust-othello', description: 'Rust で作ったオセロ', language: 'Rust' },
+			{ name: 'inventor-on-linux', description: 'Runs Autodesk Inventor on Linux', language: 'Nix', year: 2026 },
+			{ name: 'tab-relay', description: 'Hands Firefox windows over to another PC', language: 'JavaScript', year: 2026 },
+			{ name: 'rk', description: '3D CAD editor', language: 'Rust', year: 2025 },
+			{ name: 'raytracing', description: 'Ray tracer', language: 'Rust', year: 2023 },
+			{ name: 'lamelab', description: 'First-person shooter made for Unity1Week', language: 'Unity', year: 2023 },
 		],
 	},
 ];

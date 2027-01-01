@@ -1,53 +1,18 @@
 :root {
 	color-scheme: light;
 
-	/* Warm paper neutrals — the rounded typeface carries the softness, so the
-	   surfaces stay quiet */
-	--bg: #faf8f5;
-	--bg-tint: #f3efe9;
-	--card-bg: #ffffff;
-	--text: #272220;
-	--sub-text: #6e665f;
-	--muted: #9c948c;
+	/* White, black, grey and brown only */
+	--bg: #fff;
+	--ink: #1b1a19;
+	--grey: #77736e;
+	--line: #d9d6d1;
+	--tint: #f4f3f1;
+	--brown: #6b5444;
 
-	/* A single accent, spent sparingly */
-	--accent: #3fa2cb;
-	--accent-strong: #217fa4;
-	--accent-soft: #e4f1f7;
-
-	/* Hairlines */
-	--border: #ece6de;
-	--border-strong: #ddd5cb;
-
-	/* Shadows — warm, and barely there */
-	--shadow-sm: 0 1px 2px rgba(62, 46, 36, 0.04);
-	--shadow-md: 0 6px 18px rgba(62, 46, 36, 0.07);
-	--shadow-lg: 0 14px 36px rgba(62, 46, 36, 0.09);
-
-	/* Radii */
-	--r-sm: 0.5rem;
-	--r-md: 0.75rem;
-	--r-lg: 1rem;
-	--r-xl: 1.375rem;
-	--r-full: 999px;
-
-	/* Motion — smooth, no overshoot */
-	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-	--dur: 0.22s;
-	--dur-slow: 0.5s;
-
-	/* Layout — kept in rem so everything scales with the root font size below */
-	--wrap: 68rem;
-	--gutter: 1.6rem;
-	/* Fixed so the hero can size itself against the remaining viewport */
-	--header-h: 3.75rem;
-}
-
-/* Fluid root size: the whole page is authored in rem, so this is what keeps the
-   layout from looking tiny on WQHD / 4K displays. The rem values here resolve
-   against the user's own browser font-size setting, so that stays respected. */
-html {
-	font-size: clamp(1rem, 0.54vw + 0.52rem, 1.5rem);
+	/* How far drawn lines run past each other at a corner */
+	--over: 14px;
+	--gutter: 40px;
+	--draw: cubic-bezier(0.6, 0, 0.2, 1);
 }
 
 *,
@@ -56,66 +21,16 @@ html {
 	box-sizing: border-box;
 }
 
-/* M PLUS Rounded 1c is loaded via Google Fonts in BaseHead.astro */
+/* IBM Plex Sans JP is loaded in BaseHead.astro; it covers the Japanese posts too */
 body {
-	font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
-		"Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", sans-serif;
-	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: var(--bg);
-	word-wrap: break-word;
-	overflow-wrap: break-word;
-	color: var(--text);
-	font-size: 1.03rem;
-	font-weight: 400;
-	line-height: 1.85;
-	letter-spacing: 0.02em;
-	-webkit-font-smoothing: antialiased;
-	overflow-x: hidden;
-}
-
-main {
-	width: auto;
-	margin: auto;
-}
-
-/* Shared page container */
-.wrap {
-	width: 100%;
-	max-width: var(--wrap);
+	max-width: 1240px;
 	margin: 0 auto;
 	padding: 0 var(--gutter);
-}
-
-/* Section heading: a small accent dot, then the title. Left-aligned so the page
-   reads like a document instead of a stack of centered banners. */
-.section-head {
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 1rem;
-	margin-bottom: 1.8rem;
-}
-
-.section-title {
-	display: flex;
-	align-items: baseline;
-	gap: 0.6rem;
-	margin: 0;
-	font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
-	font-weight: 700;
-	letter-spacing: -0.005em;
-}
-
-.section-title::before {
-	content: "";
-	flex-shrink: 0;
-	width: 0.44rem;
-	height: 0.44rem;
-	border-radius: var(--r-full);
-	background: var(--accent);
-	transform: translateY(-0.12em);
+	background: var(--bg);
+	color: var(--ink);
+	font: 400 15px/1.7 'IBM Plex Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+	overflow-wrap: break-word;
+	overflow-x: hidden;
 }
 
 h1,
@@ -124,166 +39,147 @@ h3,
 h4,
 h5,
 h6 {
-	margin: 0 0 0.8rem 0;
-	color: var(--text);
+	margin: 0;
+	font-weight: 600;
 	line-height: 1.45;
-	font-weight: 700;
-	letter-spacing: -0.01em;
 }
-h1 {
-	font-size: clamp(1.8rem, 1.35rem + 2.2vw, 2.5rem);
-}
-h2 {
-	font-size: clamp(1.4rem, 1.2rem + 1.2vw, 1.8rem);
-}
-h3 {
-	font-size: clamp(1.15rem, 1.05rem + 0.6vw, 1.35rem);
-}
-h4 {
-	font-size: 1.1rem;
-}
-h5 {
-	font-size: 1rem;
-}
-strong,
-b {
-	font-weight: 700;
-}
-a {
-	color: var(--accent-strong);
-	text-decoration: none;
-	transition: color var(--dur) var(--ease);
-}
-a:hover {
-	color: var(--accent);
-}
+
 p {
-	margin-bottom: 1em;
+	margin: 0;
 }
-.prose p {
-	margin-bottom: 1.6em;
+
+ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
-textarea {
-	width: 100%;
-	font-size: 1rem;
-	font-family: inherit;
+
+a {
+	color: inherit;
+	text-decoration: none;
 }
-input {
-	font-size: 1rem;
-	font-family: inherit;
+
+b,
+strong {
+	font-weight: 600;
 }
-table {
-	width: 100%;
-	border-collapse: collapse;
-}
+
 img {
+	display: block;
 	max-width: 100%;
 	height: auto;
-	border-radius: var(--r-sm);
 }
-code {
-	padding: 0.15em 0.4em;
-	background-color: var(--bg-tint);
-	border-radius: 0.4rem;
-	font-family: "SFMono-Regular", "Menlo", "Consolas", "Ubuntu Mono", monospace;
-	font-size: 0.88em;
-	color: var(--accent-strong);
+
+/* 1-bit halftones keep their dots when scaled */
+.halftone {
+	width: 100%;
+	image-rendering: pixelated;
 }
-pre {
-	padding: 1.3em 1.5em;
-	border-radius: var(--r-md);
-	background: #2f2b28;
-	color: #f2ece5;
-	overflow-x: auto;
+
+::selection {
+	background: var(--ink);
+	color: #fff;
+}
+
+:focus-visible {
+	outline: 2px solid var(--brown);
+	outline-offset: 2px;
+}
+
+/* Text links and index rows invert, like a Classic Mac menu */
+.invert:hover,
+.invert:focus-visible {
+	background: var(--ink);
+	color: #fff;
+}
+
+.invert:hover .soft,
+.invert:focus-visible .soft {
+	color: #cfccc7;
+}
+
+.soft {
+	color: var(--grey);
+	font-size: 13px;
+}
+
+/* A ruled block: two lines that overrun where they cross, drawn when scrolled into view */
+.ruled {
+	position: relative;
+	padding: 0 18px 36px;
+}
+
+.ruled-title {
+	position: relative;
+	margin-bottom: 10px;
+	padding: 10px;
+	color: var(--brown);
+	font-size: 15px;
+	font-weight: 500;
 	line-height: 1.7;
 }
-pre > code {
-	all: unset;
-	font-family: "SFMono-Regular", "Menlo", "Consolas", "Ubuntu Mono", monospace;
-	font-size: 0.9em;
+
+.ruled::before,
+.ruled-title::before {
+	content: '';
+	position: absolute;
+	background: var(--ink);
 }
-blockquote {
-	border: none;
-	border-left: 2px solid var(--border-strong);
-	margin: 1.8rem 0;
-	font-size: 1em;
-	color: var(--sub-text);
-	padding: 0.2rem 0 0.2rem 1.3rem;
+
+.ruled::before {
+	top: calc(var(--over) * -1);
+	bottom: 0;
+	left: 0;
+	width: 1px;
+	transform-origin: top;
 }
-blockquote p:last-child {
-	margin-bottom: 0;
-}
-hr {
-	border: none;
+
+.ruled-title::before {
+	right: -18px;
+	bottom: 0;
+	left: calc(-18px - var(--over));
 	height: 1px;
-	background: var(--border);
-	margin: 2.5rem 0;
-}
-::selection {
-	background: var(--accent-soft);
-	color: var(--text);
-}
-:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 3px;
-	border-radius: 0.4rem;
+	transform-origin: left;
 }
 
-/* Scroll reveal — only armed when JS is present, so no-JS users see everything */
-.js-reveal [data-reveal] {
-	opacity: 0;
-	transform: translateY(0.75rem);
-}
-.js-reveal [data-reveal].is-revealed {
-	opacity: 1;
-	transform: none;
-	transition:
-		opacity 0.55s var(--ease),
-		transform 0.55s var(--ease);
-	transition-delay: var(--reveal-delay, 0s);
-}
+@media (prefers-reduced-motion: no-preference) {
+	/* .js is set in BaseHead, so the lines are simply there without scripts */
+	.js .ruled::before {
+		transform: scaleY(0);
+		transition: transform 1.1s var(--draw);
+	}
 
-@media (max-width: 720px) {
-	:root {
-		--gutter: 1.2rem;
+	.js .ruled-title::before {
+		transform: scaleX(0);
+		transition: transform 1.1s var(--draw) 0.25s;
 	}
-	body {
-		font-size: 1rem;
-	}
-	.section-head {
-		margin-bottom: 1.4rem;
-	}
-}
 
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.001ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.001ms !important;
-		scroll-behavior: auto !important;
-	}
-	.js-reveal [data-reveal] {
-		opacity: 1;
+	.js .ruled.is-drawn::before,
+	.js .is-drawn .ruled-title::before {
 		transform: none;
 	}
 }
 
+@media (max-width: 800px) {
+	:root {
+		--gutter: 20px;
+	}
+
+	.ruled {
+		padding: 0 0 32px 10px;
+	}
+
+	.ruled-title::before {
+		right: 0;
+		left: calc(-10px - var(--over));
+	}
+}
+
 .sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
-	position: absolute !important;
-	height: 1px;
+	position: absolute;
 	width: 1px;
+	height: 1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
-	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }

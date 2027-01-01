@@ -11,204 +11,178 @@ type Props = CollectionEntry<'blog'>['data'];
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: 100%;
-				margin: 0;
-				padding: 3.5rem 1.6rem 2rem;
-			}
-			.post {
-				max-width: 44rem;
-				margin: 0 auto;
-			}
-			.post-head {
-				margin-bottom: 2rem;
-				padding-bottom: 1.6rem;
-				border-bottom: 1px solid var(--border);
-			}
-			.date {
-				display: flex;
-				align-items: center;
-				gap: 0.45rem;
-				margin: 0 0 0.7rem;
-				font-size: 0.78rem;
-				letter-spacing: 0.06em;
-				text-transform: uppercase;
-				color: var(--muted);
-			}
-			.date-dot {
-				width: 0.4rem;
-				height: 0.4rem;
-				border-radius: var(--r-full);
-				background: var(--accent);
-			}
-			.post-head h1 {
-				margin: 0;
-				font-size: clamp(1.6rem, 1.3rem + 1.8vw, 2.2rem);
-				line-height: 1.5;
-				letter-spacing: -0.02em;
-			}
-			.last-updated-on {
-				margin: 0.9rem 0 0;
-				font-size: 0.8rem;
-				color: var(--muted);
-			}
-			.hero-image {
-				margin: 0 0 2.2rem;
-			}
-			.hero-image img {
-				display: block;
-				width: 100%;
-				height: auto;
-				max-height: 24rem;
-				object-fit: cover;
-				border-radius: var(--r-lg);
-				border: 1px solid var(--border);
-			}
-			.prose {
-				color: var(--text);
-			}
-
-			/* Markdown comes in through set:html, so these need :global to reach it */
-			.prose :global(h2),
-			.prose :global(h3),
-			.prose :global(h4) {
-				margin-top: 2.6rem;
-				scroll-margin-top: 5rem;
-			}
-			.prose :global(h2) {
-				font-size: 1.3rem;
-				padding-bottom: 0.5rem;
-				border-bottom: 1px solid var(--border);
-			}
-			.prose :global(h3) {
-				font-size: 1.12rem;
-				color: var(--text);
-			}
-			.prose :global(a) {
-				color: var(--accent-strong);
-				text-decoration: underline;
-				text-decoration-color: rgba(63, 162, 203, 0.35);
-				text-underline-offset: 3px;
-				text-decoration-thickness: 1px;
-				transition: text-decoration-color var(--dur) var(--ease);
-			}
-			.prose :global(a:hover) {
-				text-decoration-color: var(--accent);
-			}
-			.prose :global(img) {
-				display: block;
-				margin: 2rem auto;
-				border-radius: var(--r-md);
-				border: 1px solid var(--border);
-			}
-			.prose :global(ul),
-			.prose :global(ol) {
-				padding-left: 1.3rem;
-				margin-bottom: 1.6em;
-			}
-			.prose :global(li) {
-				margin-bottom: 0.4em;
-			}
-			.prose :global(li)::marker {
-				color: var(--muted);
-			}
-			.prose :global(th),
-			.prose :global(td) {
-				padding: 0.6rem 0.9rem;
-				border: 1px solid var(--border);
-				text-align: left;
-			}
-			.prose :global(th) {
-				background: var(--bg-tint);
-				font-weight: 700;
-			}
-			.prose :global(table) {
-				margin-bottom: 1.6em;
-				font-size: 0.94em;
-			}
-
-			.post-nav {
-				max-width: 44rem;
-				margin: 3rem auto 0;
-				padding-top: 1.6rem;
-				border-top: 1px solid var(--border);
-			}
-			.back-link {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.4rem;
-				color: var(--sub-text);
-				text-decoration: none;
-				font-weight: 500;
-				font-size: 0.88rem;
-				transition: color var(--dur) var(--ease);
-			}
-			.back-link span {
-				display: inline-block;
-				transition: transform var(--dur) var(--ease);
-			}
-			.back-link:hover {
-				color: var(--accent-strong);
-			}
-			.back-link:hover span {
-				transform: translateX(-3px);
-			}
-
-			@media (max-width: 768px) {
-				main {
-					padding: 2.2rem 1.2rem 1rem;
-				}
-				.hero-image {
-					margin-bottom: 1.8rem;
-				}
-				.hero-image img {
-					max-height: 15rem;
-					border-radius: var(--r-md);
-				}
-				.prose :global(h2) {
-					font-size: 1.2rem;
-				}
-			}
-		</style>
 	</head>
 
 	<body>
 		<Header />
 		<main>
-			<article class="post">
-				<div class="post-head">
-					<p class="date">
-						<span class="date-dot" aria-hidden="true"></span>
-						<FormattedDate date={pubDate} />
-					</p>
-					<h1>{title}</h1>
-					{
-						updatedDate && (
-							<p class="last-updated-on">
-								Last updated on <FormattedDate date={updatedDate} />
-							</p>
-						)
-					}
-				</div>
-				{
-					heroImage && (
-						<div class="hero-image">
-							<Image width={800} height={400} src={heroImage} alt="" />
-						</div>
-					)
-				}
-				<div class="prose">
+			<article>
+				<h1 lang="ja">{title}</h1>
+				<p class="soft">
+					<FormattedDate date={pubDate} />
+					{updatedDate && updatedDate.toDateString() !== pubDate.toDateString() && (
+						<>, updated <FormattedDate date={updatedDate} /></>
+					)}
+				</p>
+				{heroImage && (
+					<div class="hero-image">
+						<Image width={800} height={400} src={heroImage} alt="" />
+					</div>
+				)}
+				<div class="prose" lang="ja">
 					<slot />
 				</div>
 			</article>
-			<div class="post-nav">
-				<a href="/blog" class="back-link"><span aria-hidden="true">←</span> ブログ一覧へ</a>
-			</div>
+			<a href="/blog" class="back invert">All posts</a>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main {
+		max-width: 720px;
+		margin: 0 auto;
+		padding-top: 56px;
+	}
+
+	h1 {
+		margin-bottom: 14px;
+		font-size: clamp(24px, 3.4vw, 34px);
+		letter-spacing: -0.01em;
+		word-break: auto-phrase;
+	}
+
+	.hero-image {
+		margin-top: 36px;
+	}
+
+	/* The cover joins the monotone page; images inside the post keep their colour */
+	.hero-image img {
+		width: 100%;
+		max-height: 380px;
+		object-fit: cover;
+		filter: grayscale(1);
+	}
+
+	.prose {
+		margin-top: 44px;
+		font-size: 16px;
+		line-height: 1.95;
+	}
+
+	/* Markdown comes in through set:html, so these need :global to reach it */
+	.prose :global(p),
+	.prose :global(ul),
+	.prose :global(ol),
+	.prose :global(table),
+	.prose :global(pre),
+	.prose :global(blockquote) {
+		margin: 0 0 1.6em;
+	}
+
+	.prose :global(h1),
+	.prose :global(h2),
+	.prose :global(h3),
+	.prose :global(h4) {
+		margin: 2.2em 0 0.8em;
+		font-size: 17px;
+	}
+
+	.prose :global(h1),
+	.prose :global(h2) {
+		padding-bottom: 8px;
+		border-bottom: 1px solid var(--ink);
+		font-size: 21px;
+	}
+
+	.prose :global(a) {
+		color: var(--brown);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+	}
+
+	.prose :global(a:hover),
+	.prose :global(a:focus-visible) {
+		background: var(--ink);
+		color: #fff;
+	}
+
+	.prose :global(img) {
+		margin: 2em auto;
+	}
+
+	.prose :global(ul),
+	.prose :global(ol) {
+		padding-left: 1.4em;
+		list-style: disc;
+	}
+
+	.prose :global(ol) {
+		list-style: decimal;
+	}
+
+	.prose :global(table) {
+		display: block;
+		overflow-x: auto;
+		border-collapse: collapse;
+		font-size: 15px;
+	}
+
+	.prose :global(th),
+	.prose :global(td) {
+		padding: 8px 14px;
+		border: 1px solid var(--line);
+		text-align: left;
+	}
+
+	.prose :global(blockquote) {
+		padding-left: 20px;
+		border-left: 1px solid var(--ink);
+		color: var(--grey);
+	}
+
+	.prose :global(hr) {
+		margin: 2.5em 0;
+		border: 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.prose :global(code) {
+		padding: 2px 5px;
+		background: var(--tint);
+		font-family: 'SFMono-Regular', Menlo, Consolas, 'Ubuntu Mono', monospace;
+		font-size: 0.88em;
+	}
+
+	.prose :global(pre) {
+		padding: 20px 22px;
+		overflow-x: auto;
+		background: var(--ink);
+		color: #fff;
+		line-height: 1.7;
+	}
+
+	.prose :global(pre code) {
+		padding: 0;
+		background: none;
+	}
+
+	.back {
+		display: inline-block;
+		margin: 48px 0 0 -10px;
+		padding: 9px 10px;
+		font-weight: 500;
+	}
+
+	@media (max-width: 800px) {
+		main {
+			padding-top: 24px;
+		}
+	}
+</style>

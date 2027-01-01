@@ -17,103 +17,66 @@ const entries = await client.getEntries();
 const items = entries.items;
 
 const posts = items.sort(
-	(a, b) => new Date(b.sys.updatedAt).valueOf() - new Date(a.sys.updatedAt).valueOf(),
+	(a, b) => new Date(b.sys.createdAt).valueOf() - new Date(a.sys.createdAt).valueOf(),
 	);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			/* padding-block only — the horizontal gutter comes from .wrap */
-			main {
-				padding-block: 3.5rem 1rem;
-			}
-
-			.blog-header {
-				display: flex;
-				align-items: flex-end;
-				justify-content: space-between;
-				gap: 1.5rem;
-				flex-wrap: wrap;
-				margin-bottom: 2.2rem;
-				padding-bottom: 1.6rem;
-				border-bottom: 1px solid var(--border);
-			}
-
-			.blog-title {
-				margin: 0;
-				font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.1rem);
-				font-weight: 700;
-				letter-spacing: -0.02em;
-				line-height: 1.3;
-			}
-
-			.blog-count {
-				margin: 0.2rem 0 0;
-				font-size: 0.8rem;
-				color: var(--muted);
-				letter-spacing: 0.04em;
-			}
-
-			.posts-list {
-				list-style: none;
-				margin: 0;
-				padding: 0;
-				display: flex;
-				flex-direction: column;
-				gap: 0.6rem;
-			}
-
-			.post-item {
-				list-style: none;
-			}
-
-			.no-posts {
-				padding: 2.5rem 0;
-				color: var(--sub-text);
-				font-size: 0.95rem;
-			}
-
-			@media (max-width: 768px) {
-				main {
-					padding-block: 2.2rem 1rem;
-				}
-
-				.blog-header {
-					align-items: stretch;
-					gap: 1.2rem;
-				}
-			}
-		</style>
+		<BaseHead title={`Blog - ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
-		<main class="wrap">
+		<main>
 			<div class="blog-header">
-				<div data-reveal>
-					<h1 class="blog-title">Blog</h1>
-					<p class="blog-count">{posts.length} posts</p>
-				</div>
+				<h1>Blog</h1>
 				<SearchBar />
 			</div>
-
-			<ul class="posts-list" id="postsList">
-				{
-					posts.map((post, i) => (
-						<li class="post-item" data-reveal style={`--reveal-delay: ${Math.min(i, 6) * 0.04}s`}>
-							<BlogCard post={post} showFormattedDate={true} />
-						</li>
-					))
-				}
-			</ul>
-			{posts.length === 0 && (
-				<div class="no-posts">
-					記事が見つかりませんでした。
-				</div>
-			)}
+			<section class="ruled">
+				<h2 class="ruled-title">Posts</h2>
+				<ul id="postsList">
+					{posts.map((post) => (
+						<li class="post-item"><BlogCard post={post} /></li>
+					))}
+				</ul>
+				<p class="message" id="noResults" role="status" hidden>No posts match your search.</p>
+				{posts.length === 0 && <p class="message">No posts yet.</p>}
+			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main {
+		max-width: 860px;
+		padding-top: 56px;
+	}
+
+	.blog-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 20px;
+		margin-bottom: 48px;
+	}
+
+	h1 {
+		font-size: 44px;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+
+	.message {
+		padding: 11px 10px;
+		color: var(--grey);
+	}
+
+	@media (max-width: 800px) {
+		main {
+			padding-top: 24px;
+		}
+	}
+</style>

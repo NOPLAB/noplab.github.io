@@ -1,156 +1,34 @@
 ---
-import { Image } from 'astro:assets';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
-    post: {
-        sys: {
-            id: string;
-            createdAt: string;
-            updatedAt: string;
-        };
-        fields: {
-            title: string;
-            heroImage?: {
-                fields: {
-                    file: {
-                        url: string;
-                    };
-                };
-            };
-        };
-    };
-    showFormattedDate?: boolean;
+	/** Contentful entry */
+	post: {
+		sys: { id: string; createdAt: string };
+		fields: Record<string, unknown>;
+	};
 }
 
-const { post, showFormattedDate = false } = Astro.props;
+const { post } = Astro.props;
 ---
 
-<div class="blog-card">
-    <a href={`/blog/${post.sys.id}/`} class="blog-card-link">
-        {post.fields.heroImage?.fields?.file?.url && (
-            <div class="blog-card-thumb">
-                <Image
-                    width={60}
-                    height={60}
-                    src={post.fields.heroImage.fields.file.url}
-                    alt=""
-                />
-            </div>
-        )}
-        <div class="blog-card-content">
-            <h3 class="blog-card-title">{post.fields.title}</h3>
-            <p class="blog-card-date">
-                {showFormattedDate ? (
-                    <>
-                        作成日: <FormattedDate date={new Date(post.sys.createdAt)} />
-                    </>
-                ) : (
-                    new Date(post.sys.updatedAt).toLocaleDateString('ja-JP')
-                )}
-            </p>
-        </div>
-        <span class="blog-card-arrow" aria-hidden="true">→</span>
-    </a>
-</div>
+<a href={`/blog/${post.sys.id}/`} class="blog-card invert">
+	<b class="blog-card-title" lang="ja">{post.fields.title}</b>
+	<span class="soft"><FormattedDate date={new Date(post.sys.createdAt)} /></span>
+</a>
 
 <style>
-    .blog-card {
-        background: var(--card-bg);
-        border-radius: var(--r-lg);
-        border: 1px solid var(--border);
-        overflow: hidden;
-        transition:
-            transform var(--dur) var(--ease),
-            border-color var(--dur) var(--ease),
-            box-shadow var(--dur) var(--ease);
-    }
+	.blog-card {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: 0 24px;
+		padding: 11px 10px;
+	}
 
-    .blog-card:hover {
-        transform: translateY(-2px);
-        border-color: var(--border-strong);
-        box-shadow: var(--shadow-md);
-    }
-
-    .blog-card-link {
-        display: flex;
-        align-items: center;
-        padding: 1rem 1.3rem;
-        text-decoration: none;
-        color: inherit;
-        gap: 1rem;
-    }
-
-    .blog-card-thumb {
-        flex-shrink: 0;
-        width: 2.9rem;
-        height: 2.9rem;
-        border-radius: var(--r-md);
-        overflow: hidden;
-        background: var(--bg-tint);
-    }
-
-    .blog-card-thumb img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 0;
-    }
-
-    .blog-card-content {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .blog-card-title {
-        font-size: 1rem;
-        color: var(--text);
-        margin: 0 0 0.1rem;
-        font-weight: 700;
-        line-height: 1.55;
-        letter-spacing: -0.005em;
-        word-break: break-word;
-        transition: color var(--dur) var(--ease);
-    }
-
-    .blog-card:hover .blog-card-title {
-        color: var(--accent-strong);
-    }
-
-    .blog-card-date {
-        font-size: 0.78rem;
-        color: var(--muted);
-        margin: 0;
-        line-height: 1.5;
-    }
-
-    .blog-card-arrow {
-        flex-shrink: 0;
-        color: var(--muted);
-        font-size: 0.9rem;
-        transition:
-            transform var(--dur) var(--ease),
-            color var(--dur) var(--ease);
-    }
-
-    .blog-card:hover .blog-card-arrow {
-        color: var(--accent-strong);
-        transform: translateX(3px);
-    }
-
-    @media (max-width: 768px) {
-        .blog-card-link {
-            padding: 0.9rem 1rem;
-            gap: 0.8rem;
-        }
-
-        .blog-card-thumb {
-            width: 2.5rem;
-            height: 2.5rem;
-        }
-
-        .blog-card-title {
-            font-size: 0.95rem;
-        }
-    }
+	@media (max-width: 800px) {
+		.blog-card {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
 </style>

@@ -1,150 +1,43 @@
----
-
----
-
-<div class="search-container">
-	<svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-		<circle cx="11" cy="11" r="7"></circle>
-		<path d="M20 20l-3.6-3.6"></path>
-	</svg>
-	<input
-		type="text"
-		class="search-input"
-		placeholder="記事を検索..."
-		id="searchInput"
-	/>
-</div>
+<label class="search">
+	<span class="sr-only">Search posts</span>
+	<input type="search" id="searchInput" placeholder="Search posts" autocomplete="off" />
+</label>
 
 <style>
-	.search-container {
-		max-width: 21rem;
-		position: relative;
-		display: flex;
-		align-items: center;
-	}
-
-	.search-icon {
-		position: absolute;
-		left: 1.1rem;
-		width: 1rem;
-		height: 1rem;
-		color: var(--muted);
-		pointer-events: none;
-		transition: color var(--dur) var(--ease);
-	}
-
-	.search-input {
-		width: 100%;
-		padding: 0.6rem 1.2rem 0.6rem 2.6rem;
-		border: 1px solid var(--border-strong);
-		border-radius: var(--r-full);
-		background: var(--card-bg);
-		font-size: 0.9rem;
-		color: var(--text);
-		transition:
-			border-color var(--dur) var(--ease),
-			box-shadow var(--dur) var(--ease);
-	}
-
-	.search-input::placeholder {
-		color: var(--muted);
-	}
-
-	.search-input:focus {
-		outline: none;
-		border-color: var(--accent);
-		box-shadow: 0 0 0 3px var(--accent-soft);
-	}
-
-	.search-container:focus-within .search-icon {
-		color: var(--accent-strong);
-	}
-
-	@media (max-width: 768px) {
-		.search-container {
-			max-width: none;
-		}
-
+	input {
+		width: 260px;
+		max-width: 100%;
+		padding: 8px 2px;
+		border: 0;
+		border-bottom: 1px solid var(--ink);
+		border-radius: 0;
+		background: none;
+		color: var(--ink);
 		/* 16px keeps iOS Safari from zooming in on focus */
-		.search-input {
-			font-size: 16px;
-		}
+		font-size: 16px;
+		font-family: inherit;
+		appearance: none;
+	}
+
+	input::placeholder {
+		color: var(--grey);
+		opacity: 1;
 	}
 </style>
 
 <script>
-	// 検索機能の実装
-	const searchInput = document.getElementById('searchInput') as HTMLInputElement;
-	const postsList = document.getElementById('postsList') as HTMLElement;
-	const posts = Array.from(postsList?.querySelectorAll('.post-item') || []) as HTMLElement[];
+	const input = document.querySelector<HTMLInputElement>('#searchInput');
+	const posts = document.querySelectorAll<HTMLElement>('#postsList .post-item');
+	const empty = document.querySelector<HTMLElement>('#noResults');
 
-	// 検索処理
-	function filterPosts(searchTerm: string) {
-		const filtered = posts.filter(post => {
-			const titleElement = post.querySelector('.blog-card-title');
-			const title = titleElement?.textContent?.toLowerCase() || '';
-			return title.includes(searchTerm.toLowerCase());
+	input?.addEventListener('input', () => {
+		const term = input.value.trim().toLowerCase();
+		let shown = 0;
+		posts.forEach((post) => {
+			const title = post.querySelector('.blog-card-title')?.textContent?.toLowerCase() ?? '';
+			post.hidden = !title.includes(term);
+			if (!post.hidden) shown++;
 		});
-
-		// すべての投稿を非表示
-		posts.forEach(post => {
-			(post as HTMLElement).style.display = 'none';
-		});
-
-		// フィルターされた投稿のみ表示
-		// is-revealed も付けておく: スクロール前の記事はフェードイン待ちで透明なため、
-		// 検索で絞り込んだ結果が見えないままになるのを防ぐ
-		filtered.forEach(post => {
-			(post as HTMLElement).style.display = 'block';
-			post.classList.add('is-revealed');
-		});
-
-		// 結果がない場合のメッセージ表示
-		const noResultsMessage = document.querySelector('.no-results') as HTMLElement;
-		if (filtered.length === 0 && searchTerm) {
-			if (!noResultsMessage) {
-				const message = document.createElement('div');
-				message.className = 'no-results';
-				message.style.cssText = 'padding: 2.5rem 0; color: var(--sub-text); font-size: 0.95rem;';
-				message.textContent = '検索条件に一致する記事が見つかりませんでした。';
-				postsList?.parentNode?.appendChild(message);
-			} else {
-				noResultsMessage.style.display = 'block';
-			}
-		} else if (noResultsMessage) {
-			noResultsMessage.style.display = 'none';
-		}
-	}
-
-	// 検索入力イベント
-	searchInput?.addEventListener('input', (e) => {
-		const target = e.target as HTMLInputElement;
-		const searchTerm = target.value.trim();
-		
-		if (searchTerm === '') {
-			// 空の場合はすべて表示
-			posts.forEach(post => {
-				(post as HTMLElement).style.display = 'block';
-				post.classList.add('is-revealed');
-			});
-			const noResultsMessage = document.querySelector('.no-results') as HTMLElement;
-			if (noResultsMessage) {
-				noResultsMessage.style.display = 'none';
-			}
-		} else {
-			filterPosts(searchTerm);
-		}
-	});
-
-	// Enter キーでの検索
-	searchInput?.addEventListener('keypress', (e) => {
-		if (e.key === 'Enter') {
-			e.preventDefault();
-			const target = e.target as HTMLInputElement;
-			const searchTerm = target.value.trim();
-			if (searchTerm) {
-				filterPosts(searchTerm);
-			}
-		}
+		if (empty) empty.hidden = shown > 0 || !term;
 	});
 </script>

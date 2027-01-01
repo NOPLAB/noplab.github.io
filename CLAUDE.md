@@ -56,17 +56,24 @@ When adding new blog functionality, follow the Contentful pattern in the existin
 
 ### Pages and components
 
-- `src/pages/index.astro` — portfolio landing page; pulls latest 3 Contentful posts for the "Latest Blog Posts" section. Projects come from `src/data/projects.ts`; skills are hardcoded in the markup.
-- `src/components/AvatarDraw.astro` — the avatar on the landing page, drawn stroke by stroke with CSS by masking `src/assets/nop.png`. The mask paths are traced from that image, so replace them together.
+The interface is in English. Posts come from Contentful and are mostly Japanese, so their titles and bodies carry `lang="ja"`.
+
+- `src/pages/index.astro` — portfolio landing page; pulls the latest 3 Contentful posts. Works come from `src/data/projects.ts`, one column per field.
+- `src/scripts/floppy.ts` — the exploded floppy disk in the hero, drawn on a canvas. Sizes are real millimetres; the dimension lines live in the same plane as the disk, so they follow when the view turns. Scrolling closes the disk.
+- `src/assets/halftone/` — 1-bit images. Made with ImageMagick: resize to 320x200 (400x250 for the large one), then `-colorspace Gray -normalize -ordered-dither o4x4`. Show them through a plain `<img class="halftone">`, because re-encoding blurs the dots.
 - `src/pages/blog/index.astro` — full post list; renders `SearchBar` plus a list of `BlogCard`s.
-- `src/components/SearchBar.astro` — **client-side only** title filtering. It runs in a `<script>` block on the rendered page, querying `#postsList .post-item .blog-card-title` text. If you rename those classes/IDs, the search breaks.
-- `src/components/BaseHead.astro`, `Header.astro`, `Footer.astro`, `HeaderLink.astro`, `FormattedDate.astro` — generic shell components.
-- `src/styles/global.css` defines the CSS custom properties (`--text`, `--bg`, `--card-bg`, `--accent`, `--shadow-*`, etc.) that every component pulls from.
+- `src/components/SearchBar.astro` — **client-side only** title filtering, querying `#postsList .post-item`, `.blog-card-title` and `#noResults`. If you rename those, the search breaks.
+- `src/components/Header.astro` is for the blog pages only; the landing page has its links in the hero. Both read `LINKS` from `src/consts.ts`.
+- `src/styles/global.css` — design tokens plus the shared `.ruled` (lines drawn on scroll), `.invert` (black on hover) and `.halftone` classes.
+
+### Design rules
+
+White, black, grey and brown only. Normal typefaces, no pixel fonts. No vanity numbers. Motion draws the content itself, never hides text, and has a finished state for reduced motion.
 
 ### Site config
 
 - `astro.config.mjs` sets `site: 'https://noplab.github.io'` and enables `mdx()` and `sitemap()` integrations.
-- `src/consts.ts` holds `SITE_TITLE` / `SITE_DESCRIPTION` (Japanese; this is a Japanese-language portfolio).
+- `src/consts.ts` holds `SITE_TITLE` / `SITE_DESCRIPTION` (English).
 
 ### Deployment
 

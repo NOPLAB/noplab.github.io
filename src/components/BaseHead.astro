@@ -33,14 +33,14 @@ const { title, description, image = FallbackImage } = Astro.props;
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
 
 <!-- Theme -->
-<meta name="theme-color" content="#faf8f5" />
+<meta name="theme-color" content="#ffffff" />
 
-<!-- Arms the scroll-reveal styles only when JS runs, so no-JS users see all content -->
+<!-- Hides the lines to be drawn only when JS runs, so no-JS users see all of them -->
 <script is:inline>
-	document.documentElement.classList.add('js-reveal');
+	document.documentElement.classList.add('js');
 </script>
 
 <!-- Canonical URL -->
@@ -66,25 +66,16 @@ const { title, description, image = FallbackImage } = Astro.props;
 <meta property="twitter:image" content={new URL(image.src, Astro.url)} />
 
 <script>
-	// Fade elements up as they scroll into view. Bundled (not inline) so it runs
-	// after the DOM is parsed; `[data-reveal]` marks the opt-in elements.
-	const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-	if (reduceMotion || !('IntersectionObserver' in window)) {
-		targets.forEach((el) => el.classList.add('is-revealed'));
-	} else {
-		const observer = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (!entry.isIntersecting) return;
-					entry.target.classList.add('is-revealed');
-					observer.unobserve(entry.target);
-				});
-			},
-			{ rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
-		);
-
-		targets.forEach((el) => observer.observe(el));
-	}
+	// Draw the rules of each .ruled block when it scrolls into view
+	const observer = new IntersectionObserver(
+		(entries) => {
+			for (const { isIntersecting, target } of entries) {
+				if (!isIntersecting) continue;
+				target.classList.add('is-drawn');
+				observer.unobserve(target);
+			}
+		},
+		{ rootMargin: '0px 0px -10% 0px' }
+	);
+	document.querySelectorAll('.ruled').forEach((el) => observer.observe(el));
 </script>
