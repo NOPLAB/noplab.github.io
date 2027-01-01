@@ -47,8 +47,10 @@ const sideFigures = [
 		<section id="hero">
 			<div class="intro-block">
 				<img class="disk" src={icon.src} width={icon.width} height={icon.height} alt="" />
-				<h1>nop</h1>
-				<p class="full-name">Keita Takakura</p>
+				<div class="names">
+					<h1>nop</h1>
+					<p class="full-name">Keita Takakura</p>
+				</div>
 				<p class="intro">{SITE_DESCRIPTION}</p>
 				<nav aria-label="Profiles">
 					{LINKS.map(({ label, href }) => <a href={href} class="invert">{label}</a>)}
@@ -175,28 +177,32 @@ const sideFigures = [
 		min-height: min(680px, calc(92vh - 92px));
 	}
 
-	/* Icon and name stand side by side on one baseline; the text runs below both */
+	/* Icon and names side by side, centred on each other; the text runs below both */
 	.intro-block {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
-		align-items: baseline;
+		align-items: center;
 		column-gap: 26px;
 	}
 
 	.disk {
-		width: 128px;
+		width: 144px;
+	}
+
+	/* "nop" has no tall letters, so lift the block to centre what is visible */
+	.names {
+		margin-top: -20px;
 	}
 
 	h1 {
-		font-size: 124px;
+		font-size: 112px;
 		line-height: 1;
 		letter-spacing: -0.045em;
 	}
 
 	/* Starts at the stem of the n */
 	.full-name {
-		grid-column: 2;
-		margin: 6px 0 0 9px;
+		margin: 4px 0 0 8px;
 		color: var(--grey);
 		font-size: 16px;
 		line-height: 1.5;
@@ -350,15 +356,19 @@ const sideFigures = [
 		}
 
 		.disk {
-			width: 104px;
+			width: 116px;
+		}
+
+		.names {
+			margin-top: -14px;
 		}
 
 		h1 {
-			font-size: 100px;
+			font-size: 88px;
 		}
 
 		.full-name {
-			margin-left: 7px;
+			margin-left: 6px;
 		}
 
 		nav a {
