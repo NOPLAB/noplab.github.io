@@ -1,0 +1,81 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import GalleryFigure from '../components/GalleryFigure.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import { gallery } from '../data/gallery';
+
+const years = [...new Set(gallery.map(({ year }) => year))];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Gallery - ${SITE_TITLE}`} description="Photos and clips of robots, circuit boards and experiments, from 2018 to now." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Gallery</h1>
+			{years.map((year) => (
+				<section class="ruled">
+					<h2 class="ruled-title">{year}</h2>
+					<div class="grid">
+						{gallery.filter((item) => item.year === year).map((item) => (
+							<div class:list={{ large: item.large }}><GalleryFigure item={item} /></div>
+						))}
+					</div>
+				</section>
+			))}
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		padding-top: 56px;
+	}
+
+	h1 {
+		margin-bottom: 48px;
+		font-size: 44px;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+
+	.ruled + .ruled {
+		margin-top: 20px;
+	}
+
+	/* Never narrower than the 320 px of the images: shrinking a halftone turns it into blotches */
+	.grid {
+		display: grid;
+		grid-auto-flow: dense;
+		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		gap: 22px 24px;
+		align-items: start;
+		padding: 18px 0 0 10px;
+	}
+
+	.large {
+		grid-row: span 2;
+		grid-column: span 2;
+	}
+
+	@media (max-width: 800px) {
+		main {
+			padding-top: 24px;
+		}
+
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.large {
+			grid-row: auto;
+			grid-column: auto;
+		}
+	}
+</style>

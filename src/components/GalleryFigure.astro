@@ -1,0 +1,49 @@
+---
+import type { ImageMetadata } from 'astro';
+import type { GalleryItem } from '../data/gallery';
+import HalftoneVideo from './HalftoneVideo.astro';
+
+interface Props {
+	item: GalleryItem;
+	/** Put the year before the caption */
+	showYear?: boolean;
+}
+
+const images = import.meta.glob<ImageMetadata>('../assets/gallery/*.png', { eager: true, import: 'default' });
+const clips = import.meta.glob<string>('../assets/gallery/*.mp4', { eager: true, query: '?url', import: 'default' });
+
+const { item, showYear = false } = Astro.props;
+const image = images[`../assets/gallery/${item.file}.png`];
+const clip = clips[`../assets/gallery/${item.file}.mp4`];
+if (!image) throw new Error(`No image for gallery item "${item.file}"`);
+---
+
+<figure>
+	<div class="frame">
+		{clip ? (
+			<HalftoneVideo src={clip} poster={image} alt={item.alt} />
+		) : (
+			<img class="halftone" src={image.src} width={image.width} height={image.height} alt={item.alt} loading="lazy" />
+		)}
+	</div>
+	<figcaption class="soft">{showYear && <b>{item.year}</b>} {item.caption}</figcaption>
+</figure>
+
+<style>
+	figure {
+		margin: 0;
+	}
+
+	.frame {
+		border: 1px solid var(--ink);
+	}
+
+	figcaption {
+		padding-top: 8px;
+	}
+
+	b {
+		margin-right: 6px;
+		color: var(--ink);
+	}
+</style>

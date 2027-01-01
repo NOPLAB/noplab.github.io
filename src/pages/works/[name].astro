@@ -1,10 +1,12 @@
 ---
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
+import GalleryFigure from '../../components/GalleryFigure.astro';
 import Header from '../../components/Header.astro';
 import WorkDrawing from '../../components/WorkDrawing.astro';
 import { SITE_TITLE } from '../../consts';
 import { type CaseStudy, casePath, cases } from '../../data/cases';
+import { gallery } from '../../data/gallery';
 import { projectUrl } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -20,6 +22,7 @@ interface Props {
 }
 
 const { study, next } = Astro.props;
+const photos = gallery.filter(({ file }) => study.photos?.includes(file));
 ---
 
 <!doctype html>
@@ -39,10 +42,14 @@ const { study, next } = Astro.props;
 				</div>
 			</div>
 
-			<figure>
+			<figure class="main-figure">
 				<WorkDrawing name={study.name} alt={study.alt} labels />
 				<figcaption class="soft">{study.caption}</figcaption>
 			</figure>
+
+			{photos.length > 0 && (
+				<div class="photos">{photos.map((item) => <GalleryFigure item={item} />)}</div>
+			)}
 
 			<section class="ruled">
 				<h2 class="ruled-title">How it fits together</h2>
@@ -120,14 +127,21 @@ const { study, next } = Astro.props;
 		text-underline-offset: 5px;
 	}
 
-	figure {
+	.main-figure {
 		max-width: 960px;
 		margin: 40px auto 88px;
 	}
 
-	figcaption {
+	.main-figure figcaption {
 		max-width: 46em;
 		margin: 20px auto 0;
+	}
+
+	.photos {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 22px 32px;
+		margin-bottom: 88px;
 	}
 
 	.ruled + .ruled {
@@ -213,7 +227,7 @@ const { study, next } = Astro.props;
 			grid-template-columns: minmax(0, 1fr);
 		}
 
-		figure {
+		.main-figure {
 			margin: 28px 0 56px;
 		}
 

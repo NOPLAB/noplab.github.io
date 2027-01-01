@@ -7,6 +7,8 @@ export interface CaseStudy {
 	alt: string;
 	caption: string;
 	tools: string;
+	/** Files from the gallery to show below the drawing */
+	photos?: string[];
 	/** From input to output, in order */
 	flow: { title: string; text: string }[];
 	notes: { title: string; text: string }[];
@@ -22,6 +24,7 @@ export const cases: CaseStudy[] = [
 		caption:
 			'As the ball circles the robot, the infrared sensors facing it turn black and the brown lines show how fast each wheel has to turn to drive towards it. Wheel size, wheel angles and sensor counts come from the firmware; the rest is schematic.',
 		tools: 'Rust, Embassy, STM32, ROS 2',
+		photos: ['nv1-robot', 'nv1-goal'],
 		flow: [
 			{ title: 'Jetson', text: 'Finds the goals with its cameras and decides where to go.' },
 			{ title: 'Hub board', text: 'Reads the line, infrared and motion sensors, and turns the command into four wheel speeds.' },

@@ -41,6 +41,21 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 		font-weight: 500;
 	}
 
+	@media (max-width: 480px) {
+		header {
+			flex-wrap: wrap;
+		}
+
+		nav {
+			gap: 0;
+		}
+
+		nav a {
+			padding: 9px 7px;
+			font-size: 14px;
+		}
+	}
+
 	nav a[aria-current] {
 		color: var(--brown);
 	}

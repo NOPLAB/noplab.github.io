@@ -1,0 +1,42 @@
+export interface GalleryItem {
+	/** File name in src/assets/gallery; a clip has an .mp4 beside its .png */
+	file: string;
+	year: number;
+	caption: string;
+	alt: string;
+	/** Shown at twice the size */
+	large?: boolean;
+	/** Also shown on the landing page, in this order */
+	top?: number;
+}
+
+/** Newest first */
+export const gallery: GalleryItem[] = [
+	{ file: 'small-robot', year: 2025, caption: 'Small robot, driving across the floor', alt: 'Two-wheeled robot with an open circuit board, seen from above', large: true },
+	{ file: 'nv1-goal', year: 2024, caption: 'nv1 pushing the ball', alt: 'Round soccer robot moving towards a ball on a field with white lines', large: true },
+	{ file: 'nv1-floppy', year: 2024, caption: 'nv1, wearing my floppy', alt: 'Round soccer robot with a smiling floppy disk on a round plate in front', top: 1 },
+	{ file: 'nv1-robot', year: 2024, caption: 'nv1 on the field', alt: 'Round soccer robot with omni wheels and a handle on top' },
+	{ file: 'nv1-chase', year: 2024, caption: 'nv1 going after the ball', alt: 'Round soccer robot and a ball on a field, seen from above' },
+	{ file: 'training-fields', year: 2024, caption: 'Many soccer fields in Unity, side by side', alt: 'Rows of small soccer fields in a simulator, each with a robot and a ball', top: 2 },
+	{ file: 'drawing-robot', year: 2024, caption: 'Robot drawing a picture, four times as fast', alt: 'Small robot driving over a large sheet of paper and leaving a line', large: true },
+	{ file: 'laptop-drive', year: 2024, caption: 'Laptop on wheels, driven with a gamepad', alt: 'Hands holding a gamepad in front of an open laptop that moves over the floor' },
+	{ file: 'laptop-robot', year: 2024, caption: 'Laptop robot from behind, with its lidar', alt: 'Back of a laptop standing on a small wheeled frame with a laser scanner', top: 3 },
+	{ file: 'lidar-cart', year: 2024, caption: 'Frame of the laptop robot', alt: 'Wheeled aluminium frame with a laser scanner and a circuit board' },
+	{ file: 'pendulum', year: 2023, caption: 'Inverted pendulum, balancing on two wheels', alt: 'Two-wheeled robot with a small screen for a face, standing upright by itself', large: true, top: 0 },
+	{ file: 'pendulum-front', year: 2023, caption: 'The pendulum from the front', alt: 'Black box-shaped robot with two large wheels and a small screen on top' },
+	{ file: 'motor-test', year: 2023, caption: 'Driving a motor, watched on an oscilloscope', alt: 'Motor and driver board on a desk, wired to an oscilloscope and a power supply' },
+	{ file: 'workbench', year: 2022, caption: 'Workbench', alt: 'Workbench with tools on a rack, measuring instruments and parts' },
+	{ file: 'screen-face', year: 2022, caption: 'A face on a small screen', alt: 'Small cube with a screen that shows two eyes and a mouth' },
+	{ file: 'milling', year: 2022, caption: 'Milling wood', alt: 'Milling tool over a board covered in wood chips' },
+	{ file: 'circuit-board', year: 2021, caption: 'Circuit board with my floppy on it', alt: 'Close-up of a circuit board. A smiling floppy disk and the words Made By NOP are printed beside the chip', top: 4 },
+	{ file: 'board-arduino', year: 2021, caption: 'The board connected to an Arduino', alt: 'Arduino next to a white circuit board' },
+	{ file: 'pendulum-parts', year: 2021, caption: 'Servos, screen and board on the desk', alt: 'Small screen on top of two servos, with an Arduino and a circuit board in front' },
+	{ file: 'pendulum-wheels', year: 2021, caption: 'Early two-wheeled robot', alt: 'Small screen and battery between two thick tyres' },
+	{ file: 'first-pendulum', year: 2021, caption: 'Servo robot in a white frame', alt: 'Small white frame with servos, wheels and orange wires' },
+	{ file: 'stepper-breadboard', year: 2021, caption: 'Stepper motors on a breadboard', alt: 'Breadboard full of wires with a stepper motor behind it' },
+	{ file: 'hard-disk', year: 2019, caption: 'Hard disk, opened up', alt: 'Open hard disk with its platter showing, next to a soldering iron' },
+	{ file: 'tracked-vehicle', year: 2018, caption: 'Tracked vehicle, controlled from a tablet', alt: 'Toy-sized tracked vehicle wired to a breadboard, with a tablet in front' },
+	{ file: 'tracks', year: 2018, caption: 'The tracked vehicle from above', alt: 'Two rubber tracks with a gearbox between them' },
+	{ file: 'breadboard', year: 2018, caption: 'Wiring of the tracked vehicle', alt: 'Breadboard with coloured wires next to a Raspberry Pi Zero' },
+	{ file: 'pi-robot', year: 2018, caption: 'Robot with a Raspberry Pi on top', alt: 'Small robot built from perforated plates, covered in wires', top: 5 },
+];

@@ -1,25 +1,19 @@
 ---
 import * as contentful from 'contentful';
 import burgerchan from '../assets/halftone/burgerchan.png';
-import circuitBoard from '../assets/halftone/circuit-board.png';
-import hardDisk from '../assets/halftone/hard-disk.png';
 import lamelab from '../assets/halftone/lamelab.png';
-import motorTest from '../assets/halftone/motor-test.png';
-import pendulum from '../assets/halftone/pendulum.png';
-import piRobot from '../assets/halftone/pi-robot.png';
 import raytracing from '../assets/halftone/raytracing.png';
-import trackedVehicle from '../assets/halftone/tracked-vehicle.png';
 import icon from '../assets/icon.png';
-import pendulumClip from '../assets/pendulum.mp4';
 import BaseHead from '../components/BaseHead.astro';
 import BlogCard from '../components/BlogCard.astro';
 import Footer from '../components/Footer.astro';
-import HalftoneVideo from '../components/HalftoneVideo.astro';
+import GalleryFigure from '../components/GalleryFigure.astro';
 import Header from '../components/Header.astro';
 import { LINKS, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Timeline from '../components/Timeline.astro';
 import WorkDrawing from '../components/WorkDrawing.astro';
 import { casePath, cases, hasCase } from '../data/cases';
+import { gallery } from '../data/gallery';
 import { about, activities } from '../data/profile';
 import { projectUrl, works } from '../data/projects';
 
@@ -44,13 +38,7 @@ const sideFigures = [
 	{ name: 'lamelab', image: lamelab, caption: 'In-game view', alt: 'First-person view inside the game LameLab' },
 ];
 
-const builds = [
-	{ image: circuitBoard, year: 2021, caption: 'Circuit board with my floppy on it', alt: 'Close-up of a circuit board. A smiling floppy disk and the words Made By NOP are printed beside the chip' },
-	{ image: motorTest, year: 2023, caption: 'Driving a motor, watched on an oscilloscope', alt: 'Motor and driver board on a desk, wired to an oscilloscope and a power supply' },
-	{ image: piRobot, year: 2018, caption: 'Robot with a Raspberry Pi on top', alt: 'Small robot built from perforated plates, covered in wires' },
-	{ image: trackedVehicle, year: 2018, caption: 'Tracked vehicle, controlled from a tablet', alt: 'Toy-sized tracked vehicle wired to a breadboard, with a tablet in front' },
-	{ image: hardDisk, year: 2019, caption: 'Hard disk, opened up', alt: 'Open hard disk with its platter showing, next to a soldering iron' },
-];
+const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.top! - b.top!);
 ---
 
 <!doctype html>
@@ -120,21 +108,13 @@ const builds = [
 			</div>
 
 			<section class="ruled builds">
-				<h2 class="ruled-title">Earlier builds</h2>
+				<h2 class="ruled-title">Gallery</h2>
 				<div class="builds-grid">
-					<div class="figure wide">
-						<div class="frame">
-							<HalftoneVideo src={pendulumClip} poster={pendulum} alt="Two-wheeled robot with a small screen for a face, standing upright by itself" />
-						</div>
-						<a href={projectUrl('M5StackInvertedPendulumV2.2')} class="soft"><b>2023</b> Inverted pendulum, balancing on two wheels</a>
-					</div>
-					{builds.map(({ image, year, caption, alt }) => (
-						<div class="figure">
-							<span class="frame"><img class="halftone" src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" /></span>
-							<span class="soft"><b>{year}</b> {caption}</span>
-						</div>
+					{picks.map((item) => (
+						<div class:list={{ wide: item.large }}><GalleryFigure item={item} showYear /></div>
 					))}
 				</div>
+				<p class="more"><a href="/gallery/" class="invert">See the whole gallery</a></p>
 			</section>
 
 			<section class="ruled about" id="about">
@@ -322,10 +302,8 @@ const builds = [
 		color: var(--ink);
 	}
 
-	a.figure:hover b,
-	a.figure:focus-visible b,
-	.figure a:hover b,
-	.figure a:focus-visible b {
+	.figure:hover b,
+	.figure:focus-visible b {
 		color: var(--brown);
 	}
 
@@ -352,6 +330,16 @@ const builds = [
 	.wide {
 		grid-row: 1 / 3;
 		grid-column: 2 / 4;
+	}
+
+	.more a {
+		display: inline-block;
+		margin-top: 18px;
+		padding: 9px 10px;
+		font-weight: 500;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 5px;
 	}
 
 	.about {
@@ -392,6 +380,19 @@ const builds = [
 
 	.empty {
 		padding: 11px 10px;
+	}
+
+	/* Halftones turn blotchy when shown smaller than they are, so go to two columns early */
+	@media (max-width: 1100px) {
+		.builds-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.wide {
+			grid-row: auto;
+			grid-column: 1 / -1;
+			order: -1;
+		}
 	}
 
 	@media (max-width: 800px) {
