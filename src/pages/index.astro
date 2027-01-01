@@ -45,7 +45,7 @@ const sideFigures = [
 	<body>
 		<Header />
 		<section id="hero">
-			<div>
+			<div class="intro-block">
 				<img class="disk" src={icon.src} width={icon.width} height={icon.height} alt="" />
 				<h1>nop</h1>
 				<p class="intro">{SITE_DESCRIPTION}</p>
@@ -174,19 +174,27 @@ const sideFigures = [
 		min-height: min(680px, calc(92vh - 92px));
 	}
 
+	/* Icon and name stand side by side on one baseline; the text runs below both */
+	.intro-block {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: baseline;
+		column-gap: 26px;
+	}
+
 	.disk {
-		width: 176px;
-		margin-bottom: 32px;
+		width: 128px;
 	}
 
 	h1 {
-		margin-bottom: 22px;
-		font-size: 56px;
+		font-size: 124px;
 		line-height: 1;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.045em;
 	}
 
 	.intro {
+		grid-column: 1 / -1;
+		margin-top: 34px;
 		max-width: 27em;
 		font-size: 16px;
 		line-height: 1.75;
@@ -195,8 +203,9 @@ const sideFigures = [
 
 	nav {
 		display: flex;
+		grid-column: 1 / -1;
 		gap: 4px;
-		margin: 22px 0 0 -10px;
+		margin: 20px 0 0 -10px;
 	}
 
 	nav a {
@@ -326,13 +335,16 @@ const sideFigures = [
 			margin-top: 8px;
 		}
 
+		.intro-block {
+			column-gap: 20px;
+		}
+
 		.disk {
-			width: 136px;
-			margin-bottom: 26px;
+			width: 104px;
 		}
 
 		h1 {
-			font-size: 46px;
+			font-size: 100px;
 		}
 
 		nav a {
