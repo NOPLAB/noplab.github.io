@@ -9,7 +9,7 @@ export const activities: Activity[] = [
 	{ when: '2026', title: 'Tsukuba Challenge', text: 'Entered the autonomous robot challenge held on public walkways' },
 	{ when: '2024', title: 'NEST RoboCon, RoboCup lightweight division', text: 'Winner' },
 	{ when: '2024 –', title: 'Team Avance', text: 'RoboCup lightweight league' },
-	{ when: '2024 –', title: 'reRo', text: 'Robotics club' },
+	{ when: '2024 –', title: 'reRo', text: 'Robotics Lab' },
 	{ when: '2022 –', title: 'Mechanical Girl LLC', text: 'Joined as a helper; since 2025 an intern, working on the control of a life-size biped robot' },
 	{ when: '2022 – 2025', title: 'Tento, Inc.', text: 'Taught at its programming school and developed web applications' },
 ];
