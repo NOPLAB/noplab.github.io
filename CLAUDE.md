@@ -79,7 +79,8 @@ White, black, grey and brown only, except for the pictures on the gallery page, 
 
 ### Site config
 
-- `astro.config.mjs` sets `site: 'https://noplab.github.io'` and enables `mdx()` and `sitemap()` integrations.
+- `astro.config.mjs` sets `site: 'https://nopp.dev'` and enables `mdx()` and `sitemap()` integrations.
+- `public/og.png` (1200x630) is the picture shown when a page is shared. It is a screenshot of the hero, so renew it when the hero changes.
 - `src/consts.ts` holds `SITE_TITLE` / `SITE_DESCRIPTION` (English).
 
 ### Deployment

@@ -1,4 +1,4 @@
-export const SITE_TITLE = 'nop - System Developer';
+export const SITE_TITLE = 'nop';
 export const SITE_DESCRIPTION =
 	'I like both software and hardware, from low level to high level. Lately I have also been studying mathematics and the architecture of buildings.';
 
