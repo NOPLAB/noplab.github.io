@@ -9,7 +9,7 @@ import Header from '../components/Header.astro';
 import { LINKS, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Timeline from '../components/Timeline.astro';
 import WorkDrawing from '../components/WorkDrawing.astro';
-import { casePath, cases, hasCase } from '../data/cases';
+import { casePath, cases } from '../data/cases';
 import { gallery } from '../data/gallery';
 import { about, activities } from '../data/profile';
 import { projectUrl, works } from '../data/projects';
@@ -74,7 +74,7 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 						<ul>
 							{items.map(({ name, description, language, year }) => (
 								<li>
-									<a href={hasCase(name) ? casePath(name) : projectUrl(name)} class="work invert">
+									<a href={projectUrl(name)} class="work invert">
 										<b>{name}</b>
 										<span class="soft">{language}, {year}</span>
 										<span class="soft description">{description}</span>

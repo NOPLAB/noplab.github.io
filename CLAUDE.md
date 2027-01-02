@@ -58,9 +58,9 @@ When adding new blog functionality, follow the Contentful pattern in the existin
 
 The interface is in English. Posts come from Contentful and are mostly Japanese, so their titles and bodies carry `lang="ja"`.
 
-- `src/pages/index.astro` — portfolio landing page; pulls the latest 3 Contentful posts. Works come from `src/data/projects.ts`, one column per field.
+- `src/pages/index.astro` — portfolio landing page; pulls the latest 3 Contentful posts. Works come from `src/data/projects.ts`, a selection of three per field.
 - `src/scripts/floppy.ts` — the exploded floppy disk in the hero, drawn on a canvas. Sizes are real millimetres; the dimension lines live in the same plane as the disk, so they follow when the view turns. Scrolling closes the disk, brings out a 3.5-inch drive and pushes the disk into it. For this `#hero` is sticky inside `#stage`, which is one screen taller; reduced motion and no JavaScript get the plain hero.
-- `src/pages/works/[name].astro` — one page per entry in `src/data/cases.ts`. Works listed there link to their page from the index instead of GitHub. Keep the text to what the repository shows.
+- `src/pages/works/[name].astro` — one page per entry in `src/data/cases.ts`. They are drawn at the top of the landing page and left out of the list below it. Keep the text to what the repository shows.
 - `src/components/WorkDrawing.astro` with `src/scripts/drawings.ts` — the SVG drawings of those works. The geometry and formulas are copied from the repositories (wheel angles, space vector PWM) and shared by the static drawing and its motion.
 - `src/pages/gallery.astro` — every entry of `src/data/gallery.ts`, grouped by year, in colour. Files are plain 8:5 pictures in `src/assets/gallery-color/` (800x500 webp, 1280x800 for large ones, plus an `.mp4` of the same name for clips, with its first frame as the webp).
 - `src/components/ColorDots.astro` — turns those into fine coloured dots in the browser, matched to the screen pixels. `LEVELS` sets the number of colours.
