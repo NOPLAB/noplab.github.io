@@ -2,7 +2,8 @@
  * Exploded axonometric of a 3.5-inch floppy disk, drawn line by line.
  * All sizes are the real ones in millimetres. Scrolling closes the disk, brings a
  * drive out from the back and pushes the disk into it; scrolling back undoes it.
- * Reduced motion gets the finished drawing.
+ * Reduced motion drops what moves by itself (the drawing-in, the smoothing, the turn
+ * towards the pointer) and keeps what the reader moves by scrolling.
  */
 type P2 = [number, number];
 type P3 = [number, number, number];
@@ -277,8 +278,8 @@ export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement, stage:
 		raf = 0;
 		// From the top of the page until the hero is let go
 		const end = stage.offsetTop + stage.offsetHeight - hero.offsetHeight - pinTop;
-		const target = still ? 0 : clamp(scrollY / end);
-		at01 += (target - at01) * 0.16;
+		const target = clamp(scrollY / end);
+		at01 += (target - at01) * (still ? 1 : 0.16);
 		if (Math.abs(target - at01) < 0.0005) at01 = target;
 		turn += (aim - turn) * 0.1;
 		draw(now - t0);
@@ -307,9 +308,8 @@ export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement, stage:
 	addEventListener('resize', resize);
 	resize();
 	document.fonts.load('500 16px "IBM Plex Sans JP"', '90').then(wake, () => {});
-	if (still) return;
 	addEventListener('scroll', wake, { passive: true });
-	if (matchMedia('(hover: hover)').matches) {
+	if (!still && matchMedia('(hover: hover)').matches) {
 		hero.addEventListener('pointermove', (e) => {
 			aim = (e.clientX / innerWidth - 0.5) * 0.7;
 			wake();

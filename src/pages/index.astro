@@ -210,16 +210,14 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 	}
 
 	/* The hero stays in place for one more screen of scrolling while the disk goes into the drive */
-	@media (prefers-reduced-motion: no-preference) {
-		:global(.js) #hero {
-			position: sticky;
-		}
+	:global(.js) #hero {
+		position: sticky;
+	}
 
-		:global(.js) #stage::after {
-			content: '';
-			display: block;
-			height: 100svh;
-		}
+	:global(.js) #stage::after {
+		content: '';
+		display: block;
+		height: 100svh;
 	}
 
 	#floppy {
