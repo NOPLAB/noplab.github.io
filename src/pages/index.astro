@@ -166,20 +166,22 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 
 	/* "nop" has no tall letters, so lift the block; what is visible sits just below the centre */
 	.names {
+		--n: calc(98 * var(--u));
 		margin-top: calc(-6 * var(--u));
+		white-space: nowrap;
 	}
 
 	h1 {
-		font-size: calc(98 * var(--u));
+		font-size: var(--n);
 		line-height: 1;
 		letter-spacing: -0.045em;
 	}
 
-	/* Starts at the stem of the n */
+	/* As wide as "nop", from the stem of the n to the bowl of the p */
 	.full-name {
-		margin: 4px 0 0 calc(7 * var(--u));
+		margin: 4px 0 0 calc(0.0559 * var(--n));
 		color: var(--grey);
-		font-size: calc(16 * var(--u));
+		font-size: calc(0.238 * var(--n));
 		line-height: 1.5;
 	}
 
@@ -361,15 +363,8 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 		}
 
 		.names {
+			--n: 78px;
 			margin-top: -4px;
-		}
-
-		h1 {
-			font-size: 78px;
-		}
-
-		.full-name {
-			margin-left: 6px;
 		}
 
 		nav a {
