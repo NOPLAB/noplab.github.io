@@ -9,24 +9,20 @@
     "astro": "bunx --bun astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@astrojs/mdx": "^7.0.5",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.3",
-    "astro": "^7.1.6",
-    "contentful": "^11.12.2",
-    "marked": "^18.0.3",
-    "sharp": "^0.34.5"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^7.0.8",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.8",
+    "contentful": "^11.12.11",
+    "marked": "^18.4.5",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "rollup": "^4.59.0",
-    "fast-uri": "^3.1.2",
-    "ajv": "^8.18.0",
-    "mdast-util-to-hast": "^13.2.1",
-    "yaml": "^2.8.3",
-    "postcss": "^8.5.10"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0"
   }
 }
