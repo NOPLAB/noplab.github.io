@@ -20,9 +20,10 @@ const shareImage = new URL(image?.src ?? '/og.png', Astro.site);
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<!-- Raise v when an icon changes: the CDN and browsers keep the old file for hours -->
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/png" href="/icon-192.png?v=2" sizes="192x192" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link
 	rel="alternate"
