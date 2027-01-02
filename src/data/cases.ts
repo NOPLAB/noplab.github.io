@@ -103,4 +103,3 @@ export const cases: CaseStudy[] = [
 ];
 
 export const casePath = (name: string) => `/works/${name}/`;
-export const hasCase = (name: string) => cases.some((c) => c.name === name);
