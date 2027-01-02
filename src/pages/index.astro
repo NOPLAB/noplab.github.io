@@ -40,6 +40,7 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 	</head>
 	<body>
 		<Header />
+		<div id="stage">
 		<section id="hero">
 			<div class="intro-block">
 				<img class="disk" src={icon.src} width={icon.width} height={icon.height} alt="" />
@@ -52,8 +53,9 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 					{LINKS.map(({ label, href }) => <a href={href} class="invert">{label}</a>)}
 				</nav>
 			</div>
-			<canvas id="floppy" role="img" aria-label="Exploded drawing of a 3.5-inch floppy disk, 90 by 94 millimetres"></canvas>
+			<canvas id="floppy" role="img" aria-label="Exploded drawing of a 3.5-inch floppy disk, 90 by 94 millimetres. Scrolling closes it and pushes it into a drive."></canvas>
 		</section>
+		</div>
 
 		<main>
 			<div class="cases">
@@ -133,7 +135,8 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 
 	const canvas = document.querySelector<HTMLCanvasElement>('#floppy');
 	const hero = document.querySelector<HTMLElement>('#hero');
-	if (canvas && hero) mountFloppy(canvas, hero);
+	const stage = document.querySelector<HTMLElement>('#stage');
+	if (canvas && hero && stage) mountFloppy(canvas, hero, stage);
 </script>
 
 <style>
@@ -204,6 +207,19 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 	nav a {
 		padding: 9px 10px;
 		font-weight: 500;
+	}
+
+	/* The hero stays in place for one more screen of scrolling while the disk goes into the drive */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) #hero {
+			position: sticky;
+		}
+
+		:global(.js) #stage::after {
+			content: '';
+			display: block;
+			height: 100svh;
+		}
 	}
 
 	#floppy {

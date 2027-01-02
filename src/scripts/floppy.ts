@@ -1,9 +1,11 @@
 /**
  * Exploded axonometric of a 3.5-inch floppy disk, drawn line by line.
- * All sizes are the real ones in millimetres. Scrolling closes the disk.
+ * All sizes are the real ones in millimetres. Scrolling closes the disk, brings a
+ * drive out from the back and pushes the disk into it; scrolling back undoes it.
  * Reduced motion gets the finished drawing.
  */
 type P2 = [number, number];
+type P3 = [number, number, number];
 interface Part {
 	t: number;
 	out: P2[];
@@ -51,13 +53,34 @@ const PARTS_FACING: Part[] = [
 const turned = (pts: P2[]): P2[] => pts.map(([x, y]) => [-x, -y]);
 const PARTS: Part[] = PARTS_FACING.map((part) => ({ ...part, out: turned(part.out), in: part.in.map(turned) }));
 
-export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement) {
+/** 3.5-inch drive: width, depth, and the heights of its bottom and top around the slot */
+const DRIVE = { w: 101.6, d: 146, z0: -14, z1: 11.4 };
+/** Where the front of the drive stops, leaving 22 mm to the disk */
+const FRONT = -47 - 22;
+/** How far the disk travels until its near edge is just inside the slot */
+const TRAVEL = 47 - FRONT + 1;
+
+/** The part of a polygon in front of the line y = limit, which is what the drive does not hide */
+const inFront = (pts: P2[], limit: number): P2[] =>
+	pts.flatMap((p, i) => {
+		const q = pts[(i + 1) % pts.length];
+		const kept: P2[] = p[1] >= limit ? [p] : [];
+		if (p[1] >= limit !== q[1] >= limit) {
+			kept.push([p[0] + ((q[0] - p[0]) * (limit - p[1])) / (q[1] - p[1]), limit]);
+		}
+		return kept;
+	});
+
+export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement, stage: HTMLElement) {
 	const g = canvas.getContext('2d');
 	if (!g) return;
 	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	let W = 0;
 	let H = 0;
-	let open = 1;
+	/** Scroll progress through the stage, 0 to 1, slightly smoothed */
+	let at01 = 0;
+	let pinTop = 0;
+	let lastWidth = 0;
 	let turn = 0;
 	let aim = 0;
 	let raf = 0;
@@ -66,17 +89,26 @@ export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement) {
 	function draw(ms: number) {
 		if (!g) return;
 		const phase = (start: number, dur: number) => (still ? 1 : ease((ms / 1000 - start) / dur));
-		const k = Math.min(W / 215, H / 282);
-		const th = Math.PI / 4 + turn;
+		/** Progress of one step of the story, between two scroll positions */
+		const step = (from: number, to: number) => ease((at01 - from) / (to - from));
+		const fold = step(0, 0.34);
+		const arrive = step(0.36, 0.6);
+		const push = clamp((at01 - 0.62) / 0.26) ** 1.7;
+		const seated = step(0.88, 0.95);
+		const fit = Math.min(W / 215, H / 282);
+		// Step back to show disk and drive together, then close in on the drive
+		const k = fit * (1 - 0.34 * step(0.08, 0.36) + 0.28 * step(0.66, 0.95));
+		const focus = -92 * step(0.08, 0.38) + (FRONT - DRIVE.d / 2 + 92) * step(0.64, 0.95);
+		const th = Math.PI / 4 + turn * (1 - 0.6 * step(0.1, 0.4));
 		const c = Math.cos(th);
 		const s = Math.sin(th);
 		const ox = W / 2;
-		const oy = H - 78 * k;
-		const gap = 27 * open * phase(1.4, 1.1);
+		const oy = H - 78 * fit + (78 * fit - H / 2) * step(0, 0.5);
+		const gap = 27 * (1 - fold) * phase(1.4, 1.1);
 
 		const at = (x: number, y: number, z = 0): P2 => [
-			ox + (x * c - y * s) * k * 1.1,
-			oy + (x * s + y * c) * k * 0.6 - z * k,
+			ox + (x * c - (y - focus) * s) * k * 1.1,
+			oy + (x * s + (y - focus) * c) * k * 0.6 - z * k,
 		];
 		const path = (pts: P2[], z: number) => {
 			g.beginPath();
@@ -118,8 +150,52 @@ export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement) {
 			g.globalAlpha = 1;
 		}
 
+		// The drive stands behind the disk, so it is drawn first
+		if (arrive > 0) {
+			const front = FRONT - 26 * (1 - arrive);
+			const back = front - DRIVE.d;
+			const r = DRIVE.w / 2;
+			const face = (pts: P3[], fill: string, width = 1, color = INK) => {
+				g.beginPath();
+				pts.forEach((p, i) => (i ? g.lineTo(...at(...p)) : g.moveTo(...at(...p))));
+				g.closePath();
+				g.fillStyle = fill;
+				g.fill();
+				g.strokeStyle = color;
+				g.lineWidth = width;
+				g.stroke();
+			};
+			/** The three visible faces of a box: top, right and front */
+			const block = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, width: number) => {
+				face([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], '#fff', width);
+				face([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], '#fff', width);
+				face([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], '#fff', width);
+			};
+			const onFront = (x0: number, x1: number, z0: number, z1: number): P3[] => [
+				[x0, front, z0], [x1, front, z0], [x1, front, z1], [x0, front, z1],
+			];
+			g.globalAlpha = arrive;
+			block(-r, r, back, front, DRIVE.z0, DRIVE.z1, 1.5);
+			const lid = (x0: number, x1: number, y0: number, y1: number): P3[] => [
+				[x0, front - y0, DRIVE.z1], [x1, front - y0, DRIVE.z1], [x1, front - y1, DRIVE.z1], [x0, front - y1, DRIVE.z1],
+			];
+			face(lid(-r, r, 0, 5), '#fff');
+			face(lid(-r + 7, r - 7, 14, DRIVE.d - 12), '#fff', 1, GREY);
+			for (const x of [-r + 13, r - 13]) for (const y of [21, DRIVE.d - 19]) {
+				face(circle(2, 20).map(([a, b]): P3 => [x + a, front - y + b, DRIVE.z1]), '#fff', 1, GREY);
+			}
+			face(onFront(-46.5, 46.5, -0.6, 5.2), INK);
+			// The lamp lights up and the eject button comes out once the disk is in
+			face(onFront(-41, -35, -9.5, -7), seated > 0.5 ? BROWN : '#fff');
+			block(26, 41, front, front + 1 + 4 * seated, -10.5, -6, 1);
+			g.globalAlpha = 1;
+		}
+
+		const shift = -TRAVEL * push;
+		const moved = (pts: P2[]): P2[] => (shift ? inFront(pts.map(([x, y]) => [x, y + shift]), FRONT) : pts);
 		let below = 0;
-		PARTS.forEach((part, i) => {
+		PARTS.forEach((whole, i) => {
+			const part = { ...whole, out: moved(whole.out), in: whole.in.map(moved).filter((hole) => hole.length > 2) };
 			const z = i * (gap + 0.7);
 			const top = z + part.t;
 			const p = phase(0.5 + i * 0.1, 0.9);
@@ -137,7 +213,7 @@ export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement) {
 				g.setLineDash([]);
 			}
 			below = top;
-			if (p < 0.02) return;
+			if (p < 0.02 || part.out.length < 3) return;
 
 			g.fillStyle = '#fff';
 			g.globalAlpha = p;
@@ -152,12 +228,12 @@ export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement) {
 			if (part.hub) {
 				g.globalAlpha = p;
 				g.fillStyle = INK;
-				path(circle(13), top);
+				path(moved(circle(13)), top);
 				g.fill();
 				g.fillStyle = '#fff';
-				path(box(-2, -2, 4, 4), top);
+				path(moved(box(-2, -2, 4, 4)), top);
 				g.fill();
-				path(box(5, -1.5, 5, 3), top);
+				path(moved(box(5, -1.5, 5, 3)), top);
 				g.fill();
 				g.globalAlpha = 1;
 			}
@@ -165,7 +241,9 @@ export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement) {
 
 		// Dimensions. Everything lies in the ground plane, so it stays attached when the view turns.
 		const d = phase(1.1, 0.7);
-		if (d <= 0) return;
+		const shown = 1 - step(0, 0.14);
+		if (d <= 0 || shown <= 0) return;
+		g.globalAlpha = shown;
 		g.lineWidth = 1;
 		g.strokeStyle = g.fillStyle = INK;
 		g.font = '500 14px "IBM Plex Sans JP", sans-serif';
@@ -189,6 +267,7 @@ export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement) {
 		// The left corner is cut off by 5 mm, so its extension line starts where the edge ends
 		dimension('90', 45, [42, 47], 62, (along, away) => [along, away]);
 		dimension('94', 47, [45, 45], 60, (along, away) => [away, -along]);
+		g.globalAlpha = 1;
 	}
 
 	const wake = () => {
@@ -196,16 +275,27 @@ export function mountFloppy(canvas: HTMLCanvasElement, hero: HTMLElement) {
 	};
 	function frame(now: number) {
 		raf = 0;
-		const target = still ? 1 : 1 - 0.95 * clamp(scrollY / (hero.offsetHeight * 0.75));
-		open += (target - open) * (still ? 1 : 0.12);
+		// From the top of the page until the hero is let go
+		const end = stage.offsetTop + stage.offsetHeight - hero.offsetHeight - pinTop;
+		const target = still ? 0 : clamp(scrollY / end);
+		at01 += (target - at01) * 0.16;
+		if (Math.abs(target - at01) < 0.0005) at01 = target;
 		turn += (aim - turn) * 0.1;
 		draw(now - t0);
 		// Only keep drawing while something is moving
-		if (!still && (now - t0 < 2900 || Math.abs(target - open) > 0.002 || Math.abs(aim - turn) > 0.001)) wake();
+		if (!still && (now - t0 < 2900 || target !== at01 || Math.abs(aim - turn) > 0.001)) wake();
 	}
 	const resize = () => {
 		const r = canvas.getBoundingClientRect();
 		const dpr = Math.min(devicePixelRatio || 1, 2);
+		// Hold the hero in the middle of the window, or by its bottom edge when it is taller.
+		// Only when the width changes: on phones the height changes whenever the address bar hides.
+		if (innerWidth !== lastWidth) {
+			lastWidth = innerWidth;
+			const room = innerHeight - hero.offsetHeight;
+			pinTop = Math.round(room > 0 ? room / 2 : room);
+			hero.style.top = `${pinTop}px`;
+		}
 		W = r.width;
 		H = r.height;
 		canvas.width = W * dpr;
