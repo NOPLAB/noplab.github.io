@@ -59,7 +59,7 @@ export const gallery: GalleryItem[] = [
 	{ file: 'stepper-breadboard', year: 2021, caption: 'Stepper motors on a breadboard', alt: 'Breadboard full of wires with a stepper motor behind it' },
 	{ file: 'marshmallow', year: 2021, caption: 'Marshmallows over a fire', alt: 'Two marshmallows on sticks over a burning wood fire at night' },
 	{ file: 'web-servo', year: 2020, caption: 'Controlling a servo from a web page', alt: 'Hand on a laptop showing a list of links, with a Raspberry Pi and a servo wired up beside it' },
-	{ file: 'run-away', year: 2020, caption: 'Run Away, a side-scrolling game', alt: 'Title screen with the words Run Away, then a small figure running past the windows of a building' },
+	{ file: 'run-away', year: 2020, caption: 'Run Away, a game I made with classmates in junior high school', alt: 'Title screen with the words Run Away, then a small figure running past the windows of a building' },
 	{ file: 'books', year: 2020, caption: 'Books on operating systems, electronics and the web', alt: 'Shelf of Japanese programming books, with two thick books on writing an operating system on top' },
 	{ file: 'fuji', year: 2019, caption: 'Mount Fuji from Lake Yamanaka', alt: 'Snow-capped Mount Fuji reflected in a calm lake in the morning', large: true },
 	{ file: 'hard-disk', year: 2019, caption: 'Hard disk, opened up', alt: 'Open hard disk with its platter showing, next to a soldering iron' },
