@@ -15,7 +15,6 @@ export const works: { field: string; items: Project[] }[] = [
 		field: 'Robots',
 		items: [
 			{ name: 'rvln', description: 'Drives a robot by natural language instructions', language: 'Python', year: 2026 },
-			{ name: 'value_iteration3', description: 'Motion planner that solves the way to the goal by value iteration', language: 'Rust', year: 2026 },
 			{ name: 'emcl3d', description: 'Localization on a 3D point cloud map', language: 'C++', year: 2026 },
 			{ name: 'vq_map_server', description: '2D and 3D maps that stay compressed while in use', language: 'C++', year: 2026 },
 			{ name: 'burgerchan', description: 'Setup and printable sensor mounts for a TurtleBot3', language: 'Python', year: 2026 },
@@ -33,7 +32,6 @@ export const works: { field: string; items: Project[] }[] = [
 			{ name: 'MakerBase-ODrive', description: 'Sensorless firmware and tools for a motor driver', language: 'C', year: 2026 },
 			{ name: 'g4-driver', description: 'Brushless motor driver with its own simulator', language: 'Rust', year: 2025 },
 			{ name: 'chikurin', description: 'Drives maxon EPOS4 motors from ROS 2', language: 'C++', year: 2025 },
-			{ name: 'speed-timer', description: 'Timer with an LCD and Bluetooth on an ESP32', language: 'Rust', year: 2025 },
 			{ name: 'bno08x', description: 'STM32 library for the BNO08x motion sensor', language: 'C', year: 2024 },
 			{ name: 'kondo-ics-rs', description: 'Commands for Kondo ICS servos', language: 'Rust', year: 2024 },
 			{ name: 'rust-bldc', description: 'Turns a brushless motor with an STM32', language: 'Rust', year: 2024 },
@@ -55,7 +53,6 @@ export const works: { field: string; items: Project[] }[] = [
 			{ name: 'rk', description: '3D CAD editor', language: 'Rust', year: 2025 },
 			{ name: 'simple-pos-system', description: 'Cash register that runs in the browser', language: 'TypeScript', year: 2025 },
 			{ name: 'nyauro', description: 'Discord bot with a clock, weather and voice', language: 'Go', year: 2024 },
-			{ name: 'discord-connector', description: 'Discord bot that talks with VOICEVOX', language: 'Rust', year: 2023 },
 			{ name: 'generate-gomi-project', description: 'Creates throwaway projects for trying things out', language: 'Shell', year: 2023 },
 			{ name: 'voicevox-rust', description: 'Calls VOICEVOX from Rust', language: 'Rust', year: 2023 },
 			{ name: 'Discord-Command-Executer', description: 'Discord bot that runs ping and refuses sudo', language: 'JavaScript', year: 2022 },
@@ -72,7 +69,6 @@ export const works: { field: string; items: Project[] }[] = [
 			{ name: 'differental-drive-robot', description: 'Turns a picture into a path for a two-wheeled robot', language: 'MATLAB', year: 2024 },
 			{ name: 'quadruped-rl', description: 'Reinforcement learning for a simulated four-legged robot', language: 'Python', year: 2024 },
 			{ name: 'robot-trajectory-planner', description: 'Moves a point along a line drawn by hand', language: 'Rust', year: 2024 },
-			{ name: 'choreonoid-docker', description: 'The robot simulator Choreonoid in a container', language: 'Docker', year: 2023 },
 		],
 	},
 	{
