@@ -43,14 +43,14 @@ This is the most important thing to know: blog posts are **not** local Markdown 
 - `src/pages/blog/[...slug].astro` is the dynamic blog post route. `getStaticPaths()` pulls every Contentful entry and uses `post.sys.id` as the slug, so blog URLs are `/blog/<contentful-entry-id>/`.
 - Post body lives in the Contentful field `markdown` (with `content` as a legacy fallback). It is rendered to HTML with `marked` and injected via `set:html`. Per the recent commit (`236db9b Switch from Contentful rich text to markdown rendering`), the rich-text renderer was replaced — prefer the `markdown` field for new work.
 - `src/components/BlogCard.astro` expects the Contentful entry shape (`post.sys.id`, `post.fields.title`, `post.fields.heroImage.fields.file.url`), not Astro's `CollectionEntry<'blog'>`.
+- `src/pages/rss.xml.js` lists every Contentful post. `src/lib/excerpt.ts` turns the opening of a post into plain text for the feed and the share cards.
+- `src/layouts/BlogPost.astro` shows the whole cover image, never cropped. Share cards use the same image, padded to 1200x630 by the Contentful Images API.
 
 ### Vestigial Astro-blog-template pieces
 
 The project was scaffolded from `astro@latest --template blog`, and a few pieces of that template remain wired up but **do not match the Contentful pipeline**:
 
 - `src/content.config.ts` declares a `blog` collection pointing at `src/content/blog/**/*.{md,mdx}`. That directory does not exist; the schema is unused at runtime.
-- `src/pages/rss.xml.js` builds the RSS feed from `getCollection('blog')`, so the feed will currently be empty. Switch it to Contentful before relying on it.
-- `src/layouts/BlogPost.astro` is typed as `CollectionEntry<'blog'>['data']` but is actually called with props derived from a Contentful entry in `[...slug].astro`. The types don't line up — treat the layout's `Props` type as aspirational.
 
 When adding new blog functionality, follow the Contentful pattern in the existing pages rather than the Astro content-collection pattern from the template docs.
 

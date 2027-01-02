@@ -1,20 +1,29 @@
 ---
-import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 
-type Props = CollectionEntry<'blog'>['data'];
+interface Props {
+	title: string;
+	description: string;
+	pubDate: Date;
+	updatedDate?: Date;
+	/** The `file` field of a Contentful image asset */
+	heroImage?: { url: string; details: { image?: { width: number; height: number } } };
+}
 
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+// Contentful resizes images from the query string
+const cover = heroImage && `https:${heroImage.url}`;
+// Cards are 1.91:1, so pad the picture instead of cutting it
+const shareImage = cover && `${cover}?w=1200&h=630&fit=pad&bg=rgb:f4f3f1&fm=jpg&q=82`;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} image={shareImage} />
 	</head>
 
 	<body>
@@ -28,9 +37,14 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 						<>, updated <FormattedDate date={updatedDate} /></>
 					)}
 				</p>
-				{heroImage && (
+				{cover && (
 					<div class="hero-image">
-						<Image width={800} height={400} src={heroImage} alt="" />
+						<img
+							src={`${cover}?w=1720&fm=webp&q=82`}
+							width={heroImage.details.image?.width}
+							height={heroImage.details.image?.height}
+							alt=""
+						/>
 					</div>
 				)}
 				<div class="prose" lang="ja">
@@ -45,7 +59,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 
 <style>
 	main {
-		max-width: 720px;
+		max-width: 860px;
 		margin: 0 auto;
 		padding-top: 56px;
 	}
@@ -63,9 +77,11 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 
 	/* The cover joins the monotone page; images inside the post keep their colour */
 	.hero-image img {
-		width: 100%;
-		max-height: 380px;
-		object-fit: cover;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: 720px;
+		margin: 0 auto;
 		filter: grayscale(1);
 	}
 
