@@ -5,9 +5,6 @@ export const SITE_DESCRIPTION =
 export const NAV = [
 	{ label: 'Top', href: '/' },
 	{ label: 'Gallery', href: '/gallery' },
-	{ label: 'About', href: '/#about' },
-	// Every page ends with the contact links in the footer
-	{ label: 'Contact', href: '#contact' },
 	{ label: 'Blog', href: '/blog' },
 ];
 

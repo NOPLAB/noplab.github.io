@@ -70,7 +70,7 @@ The interface is in English. Posts come from Contentful and are mostly Japanese,
 - `src/assets/gallery/` — black and white halftones, only for entries shown outside the gallery page (`top`, or `photos` in `cases.ts`). Made with ImageMagick: resize to 320x200 (400x250 for large ones), then `-colorspace Gray -normalize -ordered-dither o4x4`. Show them through a plain `<img class="halftone">`, because re-encoding blurs the dots, and never smaller than they are, because shrinking makes blotches.
 - `src/pages/blog/index.astro` — full post list; renders `SearchBar` plus a list of `BlogCard`s.
 - `src/components/SearchBar.astro` — **client-side only** title filtering, querying `#postsList .post-item`, `.blog-card-title` and `#noResults`. If you rename those, the search breaks.
-- `src/components/Header.astro` is on every page and reads `NAV` from `src/consts.ts`. Contact jumps to `#contact`, the links in `Footer.astro`, which are `EMAIL` plus the same `LINKS` as in the hero.
+- `src/components/Header.astro` is on every page and reads `NAV` from `src/consts.ts`. nop wants only Top, Gallery and Blog there. The contact links are in `Footer.astro`: `EMAIL` plus the same `LINKS` as in the hero.
 - `src/styles/global.css` — design tokens plus the shared `.ruled` (lines drawn on scroll), `.invert` (black on hover) and `.halftone` classes.
 
 ### Design rules
