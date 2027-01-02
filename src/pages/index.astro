@@ -53,7 +53,7 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 					{LINKS.map(({ label, href }) => <a href={href} class="invert">{label}</a>)}
 				</nav>
 			</div>
-			<canvas id="floppy" role="img" aria-label="Exploded drawing of a 3.5-inch floppy disk, 90 by 94 millimetres. Scrolling closes it and pushes it into a drive."></canvas>
+			<canvas id="floppy" role="img" aria-label="Exploded drawing of a 3.5-inch floppy disk, 90 by 94 millimetres. Scrolling puts the layers together."></canvas>
 		</section>
 		</div>
 
@@ -209,7 +209,7 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 		font-weight: 500;
 	}
 
-	/* The hero stays in place for one more screen of scrolling while the disk goes into the drive */
+	/* The hero stays in place a little longer while the layers of the disk come together */
 	:global(.js) #hero {
 		position: sticky;
 	}
@@ -217,7 +217,7 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 	:global(.js) #stage::after {
 		content: '';
 		display: block;
-		height: 100svh;
+		height: 32svh;
 	}
 
 	#floppy {
