@@ -42,7 +42,6 @@ export const gallery: GalleryItem[] = [
 	{ file: 'laptop-robot', year: 2024, caption: 'Laptop robot from behind, with its lidar', alt: 'Back of a laptop standing on a small wheeled frame with a laser scanner' },
 	{ file: 'lidar-cart', year: 2024, caption: 'Frame of the laptop robot', alt: 'Wheeled aluminium frame with a laser scanner and a circuit board' },
 	{ file: 'ie-sunset', year: 2024, caption: 'Sunset behind Ie Island, Okinawa', alt: 'Sun setting over the sea behind an island, with a beach and palm trees in front', large: true },
-	{ file: 'emerald-beach', year: 2024, caption: 'Emerald Beach, Okinawa, after sunset', alt: 'Calm bay with a beach, and a round pool between palm trees' },
 	{ file: 'pendulum', year: 2023, project: 'M5StackInvertedPendulumV2.2', caption: 'Stack-chan, balancing on two wheels', alt: 'Stack-chan, a robot with a small screen for a face, standing upright on two wheels', large: true, top: 0 },
 	{ file: 'raytracing', year: 2023, project: 'raytracing', caption: 'Rendered by my ray tracer', alt: 'A sphere resting on a horizon', large: true, scan: true },
 	{ file: 'lamelab', year: 2023, project: 'lamelab', caption: 'In-game view', alt: 'First-person view inside the game LameLab' },
