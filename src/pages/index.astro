@@ -137,52 +137,57 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 </script>
 
 <style>
+	/* Fills the first screen below the 92px header. --u is one pixel of the layout, growing with the window */
 	#hero {
+		--u: clamp(1px, min(100vw / 1300, (100svh - 92px) / 680), 1.6px);
+		--w: min(100vw - 2 * var(--gutter), 1160 * var(--u));
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: 32px;
+		column-gap: calc(32 * var(--u));
 		align-items: center;
-		min-height: min(680px, calc(92vh - 92px));
+		width: var(--w);
+		min-height: calc(100svh - 92px);
+		margin-left: calc(50% - var(--w) / 2);
 	}
 
 	/* Icon and names side by side, centred on each other; the text runs below both */
 	.intro-block {
 		/* Nearer to the middle of the page than the drawing, so the name is seen first */
-		margin-left: clamp(0px, 50vw - 520px, 100px);
+		margin-left: clamp(0px, 50vw - 520px, 100 * var(--u));
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		align-items: center;
-		column-gap: 44px;
+		column-gap: calc(44 * var(--u));
 	}
 
 	.disk {
-		width: 144px;
+		width: calc(144 * var(--u));
 	}
 
 	/* "nop" has no tall letters, so lift the block; what is visible sits just below the centre */
 	.names {
-		margin-top: -6px;
+		margin-top: calc(-6 * var(--u));
 	}
 
 	h1 {
-		font-size: 98px;
+		font-size: calc(98 * var(--u));
 		line-height: 1;
 		letter-spacing: -0.045em;
 	}
 
 	/* Starts at the stem of the n */
 	.full-name {
-		margin: 4px 0 0 7px;
+		margin: 4px 0 0 calc(7 * var(--u));
 		color: var(--grey);
-		font-size: 16px;
+		font-size: calc(16 * var(--u));
 		line-height: 1.5;
 	}
 
 	.intro {
 		grid-column: 1 / -1;
-		margin-top: 30px;
+		margin-top: calc(30 * var(--u));
 		max-width: 27em;
-		font-size: 16px;
+		font-size: calc(16 * var(--u));
 		line-height: 1.75;
 		text-wrap: pretty;
 	}
@@ -201,7 +206,8 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 
 	#floppy {
 		width: 100%;
-		height: min(640px, calc(92vh - 92px));
+		height: calc(100svh - 92px);
+		max-height: 1100px;
 	}
 
 	.works {
@@ -336,6 +342,7 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 
 	@media (max-width: 800px) {
 		#hero {
+			--u: 1px;
 			grid-template-columns: minmax(0, 1fr);
 			min-height: 0;
 		}
