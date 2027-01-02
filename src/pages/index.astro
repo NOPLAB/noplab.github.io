@@ -216,7 +216,7 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		row-gap: 52px;
-		margin-top: 40px;
+		margin: 40px 0 52px;
 	}
 
 	.work {
@@ -311,6 +311,7 @@ const picks = gallery.filter(({ top }) => top !== undefined).sort((a, b) => a.to
 	.last {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		row-gap: 52px;
 	}
 
 	.activity {
