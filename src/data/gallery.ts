@@ -45,7 +45,6 @@ export const gallery: GalleryItem[] = [
 	{ file: 'pendulum', year: 2023, project: 'M5StackInvertedPendulumV2.2', caption: 'Stack-chan, balancing on two wheels', alt: 'Stack-chan, a robot with a small screen for a face, standing upright on two wheels', large: true, top: 0 },
 	{ file: 'raytracing', year: 2023, project: 'raytracing', caption: 'Rendered by my ray tracer', alt: 'A sphere resting on a horizon', large: true, scan: true },
 	{ file: 'lamelab', year: 2023, project: 'lamelab', caption: 'In-game view', alt: 'First-person view inside the game LameLab' },
-	{ file: 'pendulum-front', year: 2023, caption: 'Stack-chan from the front', alt: 'Black box-shaped robot with two large wheels and a small screen on top' },
 	{ file: 'motor-test', year: 2023, caption: 'Driving a motor, watched on an oscilloscope', alt: 'Motor and driver board on a desk, wired to an oscilloscope and a power supply' },
 	{ file: 'workbench', year: 2022, caption: 'Workbench', alt: 'Workbench with tools on a rack, measuring instruments and parts' },
 	{ file: 'screen-face', year: 2022, caption: 'A face on a small screen', alt: 'Small cube with a screen that shows two eyes and a mouth' },
